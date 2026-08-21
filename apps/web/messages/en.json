@@ -1,0 +1,890 @@
+{
+  "common": {
+    "siteName": "Karpan",
+    "tagline": "Air conditioning, heat pumps and heating with installation",
+    "skipToContent": "Skip to content",
+    "close": "Close",
+    "open": "Open",
+    "menu": "Menu",
+    "loading": "Loading…",
+    "back": "Back",
+    "more": "More",
+    "less": "Less",
+    "yes": "Yes",
+    "no": "No",
+    "withVat": "incl. VAT",
+    "withoutVat": "excl. VAT",
+    "phoneHours": "Mon–Fri 8:00–17:00",
+    "callUs": "Call us",
+    "call": "Call",
+    "home": "Home",
+    "breadcrumbs": "Breadcrumb",
+    "priceMode": "Price display",
+    "lowestPrice30d": "Lowest price in the last 30 days"
+  },
+  "topbar": {
+    "regionLabel": "Delivery, installation and contact",
+    "freeShippingAbove": "Free shipping over {amount}",
+    "freeShippingNone": "Shipping by weight",
+    "installationRegion": "Installation: {region}"
+  },
+  "nav": {
+    "catalog": "Catalogue",
+    "installation": "Installation",
+    "guides": "Guides",
+    "contact": "Contact",
+    "cart": "Cart",
+    "search": "Search",
+    "searchPlaceholder": "Search products, brands or SKU",
+    "language": "Language",
+    "languageCurrent": "Current language: {locale}",
+    "mainNavigation": "Main navigation",
+    "cartItems": "{count, plural, =0 {Cart is empty} =1 {1 item in cart} other {# items in cart}}",
+    "mobileNavigation": "Mobile navigation"
+  },
+  "locales": {
+    "sk": "Slovenčina",
+    "en": "English",
+    "de": "Deutsch",
+    "uk": "Українська"
+  },
+  "localeBanner": {
+    "title": "This page is also available in {language}.",
+    "switch": "Switch to {language}",
+    "dismiss": "Stay in English",
+    "region": "Language suggestion"
+  },
+  "home": {
+    "heroTitle": "Air conditioning sized for your room",
+    "heroSubtitle": "Enter the floor area and we calculate the capacity you need. No guesswork, no oversized unit.",
+    "calculator": {
+      "area": "Room area (m²)",
+      "roomType": "Room type",
+      "insulation": "Insulation",
+      "submit": "Calculate capacity",
+      "empty": "Fill in the three fields on the left. The calculation takes a second.",
+      "resultLabel": "recommended capacity",
+      "resultFor": "Recommended capacity for {area} m² · {roomType} · {insulation}",
+      "showAll": "Show all {count} models",
+      "roomTypes": {
+        "living": "Living room",
+        "bedroom": "Bedroom",
+        "office": "Office",
+        "attic": "Attic",
+        "server": "Server room"
+      },
+      "insulationLevels": {
+        "new": "New build",
+        "insulated": "Insulated house",
+        "uninsulated": "Uninsulated house"
+      },
+      "areaError": "Enter a floor area between 5 and 200 m². We size larger spaces individually by phone.",
+      "error": "The calculation failed. Please try again or give us a call.",
+      "noMatch": "We have no suitable model in stock for this capacity. Call us and we will propose a solution."
+    },
+    "axis": {
+      "cooling": "cooling",
+      "heating": "heating",
+      "label": "Categories by mode: from cooling to heating",
+      "browse": "Browse"
+    },
+    "inStock": {
+      "title": "In stock, delivered within 48 hours",
+      "subtitle": "Live stock levels, updated every hour.",
+      "all": "Everything in stock"
+    },
+    "installation": {
+      "title": "Installation by a certified company",
+      "body": "Only a technician with an F-gas certificate may open the refrigerant circuit. Our teams are certified and we quote the installation up front — materials included.",
+      "steps": {
+        "1": "Site visit or phone consultation",
+        "2": "Exact quote including materials",
+        "3": "Installation in 4–6 hours, one working day",
+        "4": "Handover, training and warranty certificate"
+      },
+      "cta": "Book a site visit",
+      "mapCaption": "Service area: installation and service within 48 hours"
+    },
+    "trust": {
+      "years": "years in business",
+      "installs": "completed installations",
+      "fgas": "F-gas certified",
+      "service": "Service within 48 h across the region"
+    },
+    "guides": {
+      "title": "Before you choose",
+      "all": "All guides",
+      "eyebrow": "Guide",
+      "read": "Read the guide"
+    },
+    "catalogCta": "Browse the catalogue"
+  },
+  "footer": {
+    "company": "Seller",
+    "legal": "Information",
+    "help": "Help and contact",
+    "ico": "Company ID",
+    "dic": "Tax ID",
+    "icDph": "VAT ID",
+    "registry": "Registered in",
+    "supervisor": "Supervisory authority",
+    "terms": "Terms and conditions",
+    "privacy": "Privacy policy",
+    "complaints": "Complaints procedure",
+    "shipping": "Shipping and payment",
+    "withdrawal": "Withdrawal from contract",
+    "cookies": "Cookies",
+    "cookieSettings": "Cookie settings",
+    "accessibility": "Accessibility statement",
+    "odr": "Dispute resolution (ADR)",
+    "contact": "Contact",
+    "copyright": "© {year} {company}. All prices include VAT.",
+    "reviewNotice": "Seller details will be completed before launch."
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "The address does not exist or has moved. Try the search or continue to the home page.",
+    "home": "Go to home page",
+    "search": "Search products"
+  },
+  "uiKit": {
+    "title": "Component library",
+    "intro": "Internal page for keyboard-testing the primitives. Not indexed and unavailable in production."
+  },
+  "form": {
+    "required": "Required",
+    "optional": "optional",
+    "errorSummary": "The form has {count, plural, =1 {1 error} other {# errors}}"
+  },
+  "stock": {
+    "inStock": "{count, plural, =1 {In stock: 1 pc} other {In stock: # pcs}}",
+    "delivery": "Delivery in {min}–{max} working days",
+    "backorder": "Made to order, {min}–{max} days",
+    "service": "Date within {min}–{max} days",
+    "soldOut": "Sold out"
+  },
+  "product": {
+    "forArea": "for {min}–{max} m²",
+    "from": "from",
+    "notifyShort": "Notify me when back in stock",
+    "color": "Indoor unit colour",
+    "variant": "Version",
+    "recyclingFee": "Includes recycling fee {amount}",
+    "addToCart": "Add to cart",
+    "priceWithInstallation": "Price with installation",
+    "orderWithInstallation": "Order with installation",
+    "warrantyLine": "{years, plural, =1 {1-year} other {#-year}} warranty when installed by a certified company",
+    "returnLine": "Return within 14 days, no reason needed",
+    "operatingRange": "Outdoor temperature range",
+    "stickyBar": "Quick purchase",
+    "together": "Often bought together",
+    "alternatives": "Alternatives with similar capacity",
+    "tabs": {
+      "description": "Description",
+      "parameters": "Parameters",
+      "documents": "Documents",
+      "installation": "Installation",
+      "faq": "Questions",
+      "reviews": "Reviews ({count})"
+    },
+    "safety": {
+      "title": "Safety information",
+      "body": "Install and use the unit according to the {brand} manual. Read the safety instructions before first use; only a certified technician may work on the refrigerant circuit.",
+      "importer": "Seller and distributor in Slovakia: {company}, {address}. The declaration of conformity and safety warnings are in the Documents tab.",
+      "manufacturer": "Manufacturer: {name}, {address}. Contact: {email}.",
+      "euResponsible": "EU responsible person (Regulation (EU) 2023/988): {name}, {address}. Contact: {email}.",
+      "manufacturerMissing": "Manufacturer details will be added before the product is published."
+    },
+    "warranty": {
+      "title": "Warranty and service",
+      "legal": "The statutory consumer warranty is 24 months from receipt of the goods.",
+      "commercial": "{brand} extends the warranty to {years, plural, =1 {1 year} other {# years}} when a certified company installs and registers the unit. In our service area we arrange a service visit within 48 hours."
+    },
+    "documents": {
+      "DECLARATION_CONFORMITY": "EU declaration of conformity",
+      "ENERGY_LABEL": "Energy label",
+      "DATASHEET": "Product information sheet",
+      "MANUAL": "User manual",
+      "none": "No documents are attached to this product."
+    },
+    "fgas": "This unit is pre-charged with {refrigerant}. Under EU regulation only a certified company may install it. At checkout you either book our installation or enter your own technician's certificate number.",
+    "notify": {
+      "title": "Notify me when back in stock",
+      "body": "Leave your e-mail and we will write as soon as the model is back in stock. Alternatives with similar capacity are listed below.",
+      "email": "E-mail",
+      "submit": "Notify me",
+      "done": "Done. We will e-mail {email} when the model is back in stock.",
+      "invalidEmail": "Enter a valid e-mail such as name@example.com.",
+      "emailPlaceholder": "name@example.com"
+    },
+    "gallery": {
+      "label": "Product gallery",
+      "slide": "Image {index} of {count}",
+      "previous": "Previous image",
+      "next": "Next image",
+      "thumbnails": "Thumbnails"
+    },
+    "attributeGroups": {
+      "general": "General",
+      "power": "Capacity",
+      "efficiency": "Consumption and efficiency",
+      "noise": "Noise",
+      "refrigerant": "Refrigerant",
+      "dimensions": "Dimensions and weight",
+      "features": "Features"
+    },
+    "attributes": {
+      "indoor_model": "Indoor unit",
+      "outdoor_model": "Outdoor unit",
+      "model": "Model",
+      "type": "Type",
+      "cooling_capacity": "Cooling capacity (nominal)",
+      "cooling_range": "Cooling capacity (range)",
+      "heating_capacity": "Heating capacity (nominal)",
+      "heating_range": "Heating capacity (range)",
+      "heating_capacity_a7w35": "Heating capacity A7/W35",
+      "heating_capacity_a-7w35": "Heating capacity A−7/W35",
+      "recommended_area": "Recommended floor area",
+      "energy_class_cooling": "Energy class — cooling",
+      "energy_class_heating": "Energy class — heating",
+      "energy_class_35": "Energy class at 35 °C",
+      "energy_class_55": "Energy class at 55 °C",
+      "seer": "SEER",
+      "scop": "SCOP",
+      "scop_35": "SCOP at 35 °C",
+      "scop_55": "SCOP at 55 °C",
+      "max_flow_temp": "Max. flow temperature",
+      "annual_consumption_cooling": "Annual consumption — cooling",
+      "annual_consumption_heating": "Annual consumption — heating",
+      "noise_indoor_min": "Indoor sound pressure (min.)",
+      "noise_indoor_max": "Indoor sound pressure (max.)",
+      "noise_outdoor": "Outdoor sound pressure",
+      "noise_outdoor_night": "Outdoor sound pressure (night mode)",
+      "refrigerant_type": "Refrigerant",
+      "refrigerant_gwp": "Refrigerant GWP",
+      "refrigerant_charge": "Refrigerant charge",
+      "co2_equivalent": "CO₂ equivalent",
+      "operating_range": "Outdoor temperature range",
+      "max_pipe_length": "Max. piping length",
+      "max_height_diff": "Max. height difference",
+      "indoor_dimensions": "Indoor unit dimensions (H × W × D)",
+      "indoor_weight": "Indoor unit weight",
+      "outdoor_dimensions": "Outdoor unit dimensions (H × W × D)",
+      "outdoor_weight": "Outdoor unit weight",
+      "inverter": "Inverter",
+      "wifi": "Wifi control",
+      "dehumidify": "Dehumidification",
+      "timer": "Timer",
+      "auto_restart": "Auto restart",
+      "filter": "Filtration",
+      "dhw": "Domestic hot water",
+      "cooling": "Cooling",
+      "load_capacity": "Load capacity",
+      "arm_length": "Arm length",
+      "material": "Material",
+      "weight": "Weight",
+      "pipe_length": "Piping length",
+      "pipe_diameters": "Pipe diameters",
+      "cable": "Cable",
+      "trunking": "Trunking",
+      "included_pipe_length": "Piping included",
+      "extra_metre_price": "Each additional metre",
+      "duration": "Installation time",
+      "team": "Team"
+    },
+    "reviews": {
+      "summary": "Average rating {average, number, ::.0} out of 5 based on {count, plural, =1 {1 review} other {# reviews}}.",
+      "rating": "Rated {rating} out of 5",
+      "verified": "Verified purchase"
+    }
+  },
+  "installation": {
+    "pipeLength": "Piping length",
+    "floor": "Floor",
+    "groundFloor": "Ground floor",
+    "drainage": "Condensate drain",
+    "condensatePump": "Condensate pump",
+    "lines": {
+      "device": "Unit",
+      "labour": "Installation",
+      "materials": "Materials",
+      "floor": "Work at height",
+      "pump": "Condensate pump"
+    },
+    "total": "Total with installation",
+    "note": "Price applies to a standard installation in our service area. We confirm the final price after a phone consultation or site visit."
+  },
+  "cart": {
+    "title": "Cart",
+    "added": "Added to cart",
+    "goToCart": "View cart",
+    "removed": "Item removed",
+    "errors": {
+      "insufficientStock": "We do not have that many in stock. Reduce the quantity or give us a call.",
+      "generic": "The item could not be added. Refresh the page and try again."
+    },
+    "empty": {
+      "title": "Your cart is empty",
+      "body": "Start with the sizing calculator on the home page or browse the catalogue.",
+      "cta": "Browse the catalogue"
+    },
+    "installationConfig": "Installation incl. materials: {pipe} m piping, floor {floor}",
+    "fgasLine": "Pre-charged with refrigerant — at checkout you choose our installation or enter a technician's certificate.",
+    "recyclingFee": "recycling fee",
+    "summary": "Order summary",
+    "net": "Net (excl. VAT)",
+    "vat": "VAT {rate}",
+    "shipping": "Shipping",
+    "shippingAtCheckout": "by delivery method",
+    "total": "Total",
+    "fgasNotice": "Your cart contains a unit pre-charged with refrigerant. At checkout you either book our installation or enter your technician's certificate number.",
+    "checkout": "Proceed to checkout",
+    "trust": {
+      "returns": "14-day returns",
+      "payment": "Secure card or bank-transfer payment"
+    },
+    "continueShopping": "Continue shopping",
+    "quantity": "Quantity",
+    "decrease": "Decrease quantity",
+    "increase": "Increase quantity",
+    "remove": "Remove",
+    "recyclingFeeIncluded": "Includes recycling fee {amount}",
+    "recyclingFeeOfWhich": "of which recycling fee",
+    "coupon": {
+      "have": "I have a coupon code",
+      "label": "Coupon code",
+      "placeholder": "e.g. SUMMER10",
+      "apply": "Apply",
+      "remove": "Remove",
+      "applied": "Code {code} applied.",
+      "discount": "Discount ({code})",
+      "freeShipping": "Free shipping (coupon)",
+      "errors": {
+        "NOT_FOUND": "We do not recognise this code or it is no longer valid.",
+        "EXPIRED": "This code is not valid yet or has expired.",
+        "EXHAUSTED": "This code has been used up.",
+        "MIN_ORDER": "The cart is below the minimum value for this code.",
+        "NO_ELIGIBLE_LINES": "This code does not apply to the items in the cart.",
+        "INVALID_INPUT": "Enter a coupon code.",
+        "EMPTY_CART": "The cart is empty.",
+        "RATE_LIMITED": "Too many attempts. Try again in a moment."
+      }
+    }
+  },
+  "energy": {
+    "scale": "scale {top}–{bottom}",
+    "title": "Energy label",
+    "scaleLabel": "Energy class scale",
+    "cooling": "cooling",
+    "heating": "heating",
+    "labelPdf": "EU energy label",
+    "fichePdf": "Product information sheet",
+    "missing": "document to be added"
+  },
+  "compare": {
+    "title": "Compare",
+    "add": "Compare",
+    "inList": "In comparison",
+    "added": "Added to comparison",
+    "removed": "Removed from comparison",
+    "full": "You can compare at most {max} products at once.",
+    "bar": "Product comparison",
+    "count": "{count} of {max} products",
+    "open": "Compare",
+    "clear": "Clear comparison",
+    "empty": "Nothing to compare yet. In the catalogue click Compare on the products you are interested in (up to 4).",
+    "toCatalog": "Browse the catalogue",
+    "remove": "Remove"
+  },
+  "catalog": {
+    "title": "Catalogue",
+    "metaDescription": "Air conditioners, heat pumps, heating, heat recovery and water heaters with installation across Slovakia.",
+    "intro": "Choose a category. Every product lists capacity, recommended floor area, noise, energy class and live stock.",
+    "aboutCategory": "About this category",
+    "subcategories": "Subcategories",
+    "results": "{count, plural, =0 {No products} =1 {1 product} other {# products}}",
+    "empty": {
+      "title": "No product matches this combination of filters",
+      "body": "Try removing a filter or widening the capacity range."
+    },
+    "faq": "Frequently asked questions",
+    "filters": {
+      "title": "Filters",
+      "show": "Show {count, plural, =1 {1 product} other {# products}}",
+      "reset": "Clear filters",
+      "capacity": "Capacity (kW)",
+      "availability": "Availability",
+      "inStockOnly": "In stock only",
+      "price": "Price (€)",
+      "from": "From",
+      "to": "To",
+      "brand": "Brand",
+      "energyClass": "Energy class (cooling)",
+      "noise": "Indoor noise level",
+      "features": "Features",
+      "inverter": "Inverter",
+      "wifi": "Wifi control"
+    },
+    "sort": {
+      "label": "Sort",
+      "relevance": "Recommended",
+      "price-asc": "Price: low to high",
+      "price-desc": "Price: high to low",
+      "efficiency": "Most efficient",
+      "noise": "Quietest"
+    },
+    "pagination": {
+      "label": "Pagination",
+      "previous": "Previous page",
+      "next": "Next page"
+    }
+  },
+  "search": {
+    "title": "Search",
+    "titleFor": "Results for “{query}”",
+    "suggestions": "Suggestions",
+    "kind": {
+      "product": "Product",
+      "category": "Category",
+      "guide": "Guide"
+    },
+    "showAll": "Show all results for “{query}”",
+    "hint": "Enter a product name, brand, model or SKU. Diacritics are not required.",
+    "results": "{count, plural, =0 {No products} =1 {1 product} other {# products}}",
+    "empty": {
+      "title": "Nothing found",
+      "body": "Try a shorter term or the model number (e.g. FTXF35). We are also happy to help by phone.",
+      "cta": "Browse the catalogue"
+    }
+  },
+  "guides": {
+    "title": "Guides",
+    "metaDescription": "Guides and answers: how to size an air conditioner by m², what installation costs, what SEER and SCOP mean.",
+    "intro": "Answers to the questions customers ask us most often — before and after buying.",
+    "read": "Read the guide",
+    "faq": "Frequently asked questions",
+    "relatedCategory": "Related category",
+    "related": "Related guides",
+    "eyebrow": "Guide",
+    "products": "Recommended products"
+  },
+  "installationPage": {
+    "metaTitle": "Air-conditioner and heat-pump installation — certified company",
+    "metaDescription": "Installation of split air conditioners and heat pumps by F-gas certified technicians. Price up front including materials, date within 10 days, service within 48 hours.",
+    "title": "Installation by a certified company",
+    "lead": "Only a technician with an F-gas certificate may open the refrigerant circuit. Our teams are certified and we quote the installation up front — materials included.",
+    "fgas": "Under Regulation (EU) 2024/573 equipment pre-charged with fluorinated refrigerant may only be commissioned by a certified person. That is why every order of a split air conditioner or heat pump asks you to choose: our installation, your own technician's certificate number, or confirmation that you are a certified company.",
+    "howTitle": "How the installation works",
+    "stepDetails": {
+      "1": "We call you within 2 working days of the order. A phone consultation is enough for a standard installation; for a more complex run we come for a site visit.",
+      "2": "You get an exact price: unit, labour, piping, bracket, condensate drain, and any pump or platform work. No extra items after the installation.",
+      "3": "Two technicians mount the units, run the piping, vacuum the circuit and pressure-test it. We protect furniture and floors and take the waste away.",
+      "4": "We commission the unit, show you the controls and hand over the warranty certificate. We register the unit with the manufacturer for the extended warranty on your behalf."
+    },
+    "pricesTitle": "Installation price list",
+    "pricesLead": "The same prices appear in the “Price with installation” calculator on every product page.",
+    "prices": {
+      "item": "Item",
+      "price": "Price incl. VAT",
+      "base": "Standard split installation up to {metres} m of piping",
+      "materials": "Materials (piping, bracket, condensate drain, trunking)",
+      "extraMetre": "Each additional metre of run (labour + materials)",
+      "floor": "Work at height from floor {floor} (platform)",
+      "pump": "Condensate pump including fitting"
+    },
+    "pricesNote": "Heat-pump and multi-split installations are priced after a site visit.",
+    "faqTitle": "Installation questions",
+    "faq": {
+      "1": {
+        "q": "How long does an installation take?",
+        "a": "A standard wall-mounted installation takes 4–6 hours and is finished the same day. Multi-split or a longer run may need two days."
+      },
+      "2": {
+        "q": "When can you come?",
+        "a": "Usually within 10 working days of the order, in season (June–August) within 3 weeks. We agree the exact date by phone."
+      },
+      "3": {
+        "q": "Do I need permission from the housing association or a neighbour?",
+        "a": "For an outdoor unit on the facade of an apartment building we recommend the manager's consent; we gladly prepare the paperwork (dimensions, noise, drawing). On a family house no permission is needed."
+      },
+      "4": {
+        "q": "Can I buy the unit from you and have my own technician install it?",
+        "a": "Yes. At checkout you enter your technician's F-gas certificate number; without it we cannot sell pre-charged equipment under EU regulation."
+      }
+    },
+    "form": {
+      "title": "Book a site visit",
+      "lead": "Leave your contact details and we call within 2 working days. Site visits in our service area are free."
+    }
+  },
+  "contactPage": {
+    "title": "Contact",
+    "metaDescription": "Call us Mon–Fri 8:00–17:00 or request a callback. We help with sizing, installation and service.",
+    "lead": "The fastest way to get advice is by phone. If now is not a good time, leave your number and a time slot — we call you.",
+    "phoneNote": "Mon–Fri 8:00–17:00; outside these hours leave a message or send an e-mail.",
+    "emailNote": "We reply within one working day.",
+    "hoursNote": "The service line for existing customers also runs on Saturday 8:00–12:00.",
+    "callback": {
+      "title": "We call you",
+      "lead": "Pick a time that suits you. A technician calls, not a call centre."
+    }
+  },
+  "forms": {
+    "name": "Full name",
+    "phone": "Phone",
+    "phoneHint": "We agree the installation date and details by phone, which is why we need it.",
+    "email": "E-mail",
+    "city": "Town or village",
+    "message": "Message",
+    "optional": "optional",
+    "privacyNote": "We use your details only to handle your request. See the privacy policy for details.",
+    "errors": {
+      "name": "Enter your full name (at least 2 characters).",
+      "phone": "Enter a phone number such as +421 9xx xxx xxx or 09xx xxx xxx.",
+      "email": "Enter a valid e-mail such as name@example.com.",
+      "city": "Enter your town so we can check whether you are in our service area.",
+      "area": "Enter a floor area between 5 and 1000 m²."
+    },
+    "callback": {
+      "done": "Thank you. We will call you in the chosen time slot.",
+      "timeWindow": "When may we call",
+      "windows": {
+        "anytime": "Any time Mon–Fri 8:00–17:00",
+        "morning": "Morning 8:00–10:00",
+        "midday": "Late morning 10:00–13:00",
+        "afternoon": "Afternoon 13:00–17:00"
+      },
+      "submit": "Call me"
+    },
+    "visit": {
+      "done": "Thank you. We will get back to you within 2 working days to arrange the site visit.",
+      "area": "Floor area of the room / house",
+      "buildingType": "Building type",
+      "building": {
+        "flat": "Flat",
+        "house": "Family house",
+        "office": "Office / commercial",
+        "other": "Other"
+      },
+      "messagePlaceholder": "For example: 3rd floor without a lift, outdoor unit on the balcony, two rooms.",
+      "submit": "Book a site visit"
+    },
+    "phonePlaceholder": "+421 9xx xxx xxx"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "lead": "You are buying as a guest — no registration. Track your order via the link in the e-mail.",
+    "emptyTitle": "Your cart is empty",
+    "emptyBody": "Add products to the cart to reach the checkout.",
+    "toCatalog": "Browse the catalogue",
+    "progress": "Order steps",
+    "optional": "optional",
+    "steps": {
+      "contact": "Contact",
+      "delivery": "Delivery",
+      "installation": "Installation",
+      "payment": "Payment",
+      "summary": "Summary"
+    },
+    "summary": {
+      "title": "Order summary",
+      "installation": "Installation incl. materials",
+      "recyclingFee": "Recycling fee",
+      "shipping": "Shipping",
+      "paymentFee": "Payment fee",
+      "net": "Net (excl. VAT)",
+      "vat": "VAT {rate}",
+      "total": "Total",
+      "recyclingFeeOfWhich": "of which recycling fee",
+      "discount": "Discount ({code})"
+    },
+    "fields": {
+      "email": "E-mail",
+      "phone": "Phone",
+      "phoneHint": "We confirm delivery and installation dates by phone, which is why we need it.",
+      "firstName": "First name",
+      "lastName": "Last name",
+      "street": "Street",
+      "streetNo": "Number",
+      "city": "Town / village",
+      "postalCode": "Postal code",
+      "country": "Country",
+      "countrySK": "Slovakia",
+      "addressNote": "Note for the courier",
+      "addressNotePlaceholder": "For example: 2nd floor, doorbell Novák",
+      "note": "Order note",
+      "notePlaceholder": "For example: preferred installation date, balcony access."
+    },
+    "b2b": {
+      "toggle": "Buying as a company (IČO)",
+      "ico": "Company ID (IČO)",
+      "lookup": "Fill from registry",
+      "lookupDone": "Registry data filled in.",
+      "lookupNotFound": "No company with this ID was found in the registry. Please fill in the details manually.",
+      "lookupUnavailable": "The registry lookup is not connected yet — please fill in the details manually.",
+      "companyName": "Company name",
+      "dic": "Tax ID (DIČ)",
+      "icDph": "VAT ID (IČ DPH)",
+      "icDphHint": "With a valid VAT ID from another EU country we invoice without VAT (reverse charge)."
+    },
+    "shipping": {
+      "title": "Delivery method",
+      "none": "No delivery method is available for this cart. Call us and we will arrange it individually.",
+      "free": "Free",
+      "pickupPoint": "Pick-up point",
+      "pickupPointHint": "Enter the name or address of the Packeta pick-up point (e.g. “Z-BOX Bratislava, Ružinovská 1”).",
+      "pickupPointPlaceholder": "Z-BOX Bratislava, Ružinovská 1"
+    },
+    "billing": {
+      "same": "Billing address is the same as the delivery address"
+    },
+    "fgas": {
+      "notice": "Your cart contains equipment pre-charged with refrigerant. Under Regulation (EU) 2024/573 only a certified person may commission it — please choose one option. Without it the order cannot be completed.",
+      "legend": "Who installs the unit",
+      "ours": "Installation by us",
+      "oursBody": "Certified team, date within 10 working days, price including materials per the calculator.",
+      "oursSchedule": "We agree the installation date by phone within 2 working days of the order.",
+      "own": "I have my own certified technician",
+      "ownBody": "Enter the F-gas certificate number of your technician or company.",
+      "certNumber": "F-gas certificate number",
+      "certHint": "For example SZ CHKT 0123/2021. It is on the technician's certificate or in the SZ CHKT register.",
+      "business": "We are a certified company",
+      "businessBody": "I confirm that our company holds an F-gas certificate and will commission the unit itself. Enter the company certificate number.",
+      "businessDisabled": "Available for company purchases (tick “Buying as a company” and enter the company ID).",
+      "businessCertNumber": "Company F-gas certificate number"
+    },
+    "payment": {
+      "legend": "Payment method",
+      "noFee": "no fee",
+      "limit": "Cash on delivery is available up to {max}.",
+      "methods": {
+        "stripe": {
+          "title": "Card online (Visa, Mastercard, Apple Pay, Google Pay)",
+          "body": "Secure payment via Stripe. Card details go directly to the bank; we never see them."
+        },
+        "bank_transfer": {
+          "title": "Bank transfer",
+          "body": "We send payment details with a QR code. Goods ship once the payment arrives (usually within 1–2 days)."
+        },
+        "cod": {
+          "title": "Cash on delivery",
+          "body": "Pay the courier on delivery, in cash or by card."
+        },
+        "comgate": {
+          "title": "Bank buttons (TatraPay, VÚB, SLSP)",
+          "body": "Instant payment via internet banking."
+        }
+      }
+    },
+    "terms": {
+      "accept": "I agree to the <terms>terms and conditions</terms> and acknowledge the <withdrawal>information on the right of withdrawal</withdrawal> and the <privacy>privacy policy</privacy>.",
+      "required": "The order cannot be completed without agreeing to the terms and conditions.",
+      "serviceStart": "By ordering installation you expressly request that the service begins; once it is fully performed the right of withdrawal from the service contract lapses. Your right to return the goods within 14 days is unaffected.",
+      "marketing": "Send me maintenance tips and offers by e-mail (max. once a month, unsubscribe any time)."
+    },
+    "submit": "Order with obligation to pay",
+    "submitHint": "Total {total} incl. VAT",
+    "trust": {
+      "returns": "14-day returns",
+      "payment": "Secure payment"
+    },
+    "backToCart": "Back to cart",
+    "errors": {
+      "INVALID_INPUT": "Please check the highlighted fields.",
+      "EMPTY_CART": "Your cart is empty — add products and try again.",
+      "INSTALL_CHOICE_REQUIRED": "Choose who installs the pre-charged equipment.",
+      "SHIPPING_UNAVAILABLE": "The chosen delivery method is no longer available. Pick another one.",
+      "PAYMENT_UNAVAILABLE": "The chosen payment method is not available for this order.",
+      "INSUFFICIENT_STOCK": "Item {detail} is no longer in stock in the requested quantity. Adjust the cart.",
+      "PAYMENT_FAILED": "The payment could not be created ({detail}). Try another payment method or call us.",
+      "RATE_LIMITED": "Too many order attempts from this address. Wait a few minutes and try again, or call us.",
+      "COUPON_EXHAUSTED": "This coupon code has been used up. Remove it in the cart and submit the order again."
+    },
+    "fieldErrors": {
+      "generic": "Please check the value.",
+      "email": "Enter a valid e-mail such as name@example.com.",
+      "phone": "Enter a phone number such as +421 9xx xxx xxx or 09xx xxx xxx.",
+      "firstName": "Enter a first name (at least 2 characters).",
+      "lastName": "Enter a last name (at least 2 characters).",
+      "street": "Enter the street.",
+      "streetNo": "Enter the house number.",
+      "city": "Enter the town or village.",
+      "postalCode": "Enter a postal code such as 841 04.",
+      "companyName": "Enter the company name.",
+      "ico": "The company ID has 8 digits.",
+      "dic": "The tax ID has 10 digits.",
+      "icDph": "The VAT ID has the form SK + 10 digits.",
+      "shippingMethodKey": "Choose a delivery method.",
+      "pickupPointName": "Enter the pick-up point.",
+      "installChoice": "Choose who installs the unit.",
+      "installChoiceBusiness": "“We are a certified company” is available only for company purchases with a company ID.",
+      "installerCertNumber": "Enter the certificate number (e.g. SZ CHKT 0123/2021).",
+      "paymentProvider": "Choose a payment method.",
+      "termsAccepted": "The order cannot be completed without agreeing to the terms and conditions."
+    },
+    "placeholders": {
+      "certNumber": "SZ CHKT 0123/2021",
+      "phone": "+421 9xx xxx xxx",
+      "postalCode": "841 04",
+      "vatId": "SK1234567890",
+      "email": "name@example.com"
+    }
+  },
+  "thankYou": {
+    "metaTitle": "Order {orderNumber}",
+    "orderNumber": "Order {orderNumber}",
+    "checkingTitle": "Checking your payment",
+    "checkingBody": "We are waiting for the bank's confirmation. It usually takes a few seconds; no need to refresh the page.",
+    "paidTitle": "Thank you, we have received your order",
+    "receivedTitle": "Thank you, we have received your order",
+    "emailSent": "We sent a confirmation to {email}.",
+    "bank": {
+      "title": "Payment details",
+      "body": "We dispatch the order once the payment arrives. Please pay within {days} days.",
+      "amount": "Amount",
+      "variableSymbol": "Variable symbol",
+      "holder": "Beneficiary",
+      "dueAt": "Due date",
+      "qrLater": "Enter the payment in your online banking using the details above (IBAN, amount and variable symbol)."
+    },
+    "cod": "You pay {amount} to the courier on delivery (cash or card).",
+    "install": {
+      "OUR_INSTALLATION": "Our certified team installs the unit. We call within 2 working days to agree the date.",
+      "OWN_CERTIFIED_INSTALLER": "Installation: your own certified technician, certificate no. {cert}.",
+      "CERTIFIED_BUSINESS": "Installation: you confirmed being an F-gas certified company."
+    },
+    "itemsTitle": "Items",
+    "shipping": "Shipping",
+    "paymentFee": "Payment fee",
+    "vat": "VAT {rate}",
+    "reverseCharge": "Reverse charge — VAT to be accounted for by the recipient.",
+    "total": "Total",
+    "deliveryTitle": "Delivery",
+    "questions": "Questions about the order? Call",
+    "backHome": "Back to home page",
+    "polling": "Checking the payment…",
+    "failed": "The payment did not go through. Try again from the order confirmation e-mail or call us — we hold the order for you.",
+    "timeout": "The bank's confirmation has not arrived yet. We e-mail you as soon as it does; you can close this page.",
+    "recyclingFeeOfWhich": "of which recycling fee",
+    "invoice": {
+      "issued": "Invoice no. {number} has been issued and e-mailed to you.",
+      "download": "Download invoice (PDF)"
+    },
+    "discount": "Discount ({code})"
+  },
+  "payment": {
+    "metaTitle": "Payment for order {orderNumber}",
+    "orderNumber": "Order {orderNumber}",
+    "title": "Card payment",
+    "body": "Amount due {amount}. Card details are entered in the bank's secure window (Stripe); we never see them.",
+    "notConfigured": "Card payment is not enabled yet. Go back to the checkout and choose another payment method.",
+    "loadError": "The payment form could not be loaded. Check your connection and refresh the page.",
+    "genericError": "The payment did not go through. Try again or use another card.",
+    "loading": "Loading the payment form…",
+    "pay": "Pay {amount}",
+    "secure": "Payments are processed by Stripe (PCI DSS Level 1). Visa, Mastercard, Apple Pay and Google Pay are supported."
+  },
+  "consent": {
+    "title": "Cookies and privacy",
+    "body": "Necessary cookies keep the shop working (cart, language, payment). Analytics and marketing cookies are used only with your consent — until you decide, none of them load. You can change your decision any time in the footer.",
+    "policyLink": "Cookie policy",
+    "acceptAll": "Accept all",
+    "rejectAll": "Reject all",
+    "settings": "Settings",
+    "saveChoice": "Save selection",
+    "dialogTitle": "Cookie settings",
+    "dialogBody": "Choose which categories to allow. Optional categories are off by default; your choice is valid for 12 months or until the policy changes.",
+    "categories": {
+      "NECESSARY": {
+        "label": "Necessary",
+        "description": "Cart, language, payment security and storing your cookie decision. The shop does not work without them, so they cannot be switched off."
+      },
+      "FUNCTIONAL": {
+        "label": "Functional",
+        "description": "Extra convenience such as embedded maps or third-party videos. We currently use no third-party cookies here."
+      },
+      "ANALYTICS": {
+        "label": "Analytics",
+        "description": "Anonymous traffic statistics (Google Analytics 4) so we know what to improve. Loads only after your consent."
+      },
+      "MARKETING": {
+        "label": "Marketing",
+        "description": "Ad conversion measurement (Google Ads). Loads only after consent; without it ads are not personalised."
+      }
+    },
+    "version": "Policy version {version}.",
+    "showList": "Show cookies ({count})",
+    "hideList": "Hide list",
+    "noneInCategory": "We currently use no cookies in this category.",
+    "alwaysOn": "Always on"
+  },
+  "legal": {
+    "eyebrow": "Legal information",
+    "updated": "Updated {date}",
+    "version": "Version {version}",
+    "toc": "Contents",
+    "otherDocuments": "Other documents",
+    "titles": {
+      "terms": "Terms and Conditions",
+      "privacy": "Privacy Policy",
+      "complaints": "Complaints Procedure",
+      "shipping": "Shipping and Payment",
+      "withdrawal": "Withdrawal from Contract",
+      "cookies": "Cookie Policy",
+      "accessibility": "Accessibility Statement",
+      "disputes": "Dispute Resolution"
+    },
+    "cookieTable": {
+      "name": "Name",
+      "category": "Category",
+      "purpose": "Purpose",
+      "provider": "Provider",
+      "lifetime": "Lifetime",
+      "firstParty": "this website",
+      "caption": "Cookie overview"
+    },
+    "shippingTable": {
+      "method": "Method",
+      "price": "Price by weight",
+      "freeAbove": "Free above",
+      "lead": "Delivery",
+      "upTo": "up to {kg} kg",
+      "anyWeight": "no limit",
+      "free": "free",
+      "days": "{min}–{max} business days",
+      "caption": "Delivery methods overview"
+    },
+    "withdrawalForm": {
+      "downloadPdf": "Download form (PDF)",
+      "print": "Open for printing"
+    },
+    "downloadPdf": "Download as PDF"
+  },
+  "dataRequest": {
+    "email": "E-mail",
+    "emailHint": "Use the e-mail you gave when ordering or enquiring — we look up your data by it.",
+    "kind": "Request type",
+    "kinds": {
+      "ACCESS": "Access to data (a copy of what you hold about me)",
+      "ERASURE": "Erasure (right to be forgotten)",
+      "RECTIFICATION": "Rectification of incorrect data"
+    },
+    "message": "Additional information",
+    "optional": "(optional)",
+    "messageHint": "For example the order number or what exactly should be corrected.",
+    "submit": "Send request",
+    "done": "We have received your request and will reply to this e-mail within 30 days; for erasure we will first ask you to confirm.",
+    "privacyNote": "Form data is used solely to handle this request and to document that it was handled.",
+    "errors": {
+      "email": "Enter a valid e-mail such as name@example.com.",
+      "tooMany": "We have already received three requests from this address today. Please wait for our reply or e-mail us."
+    }
+  },
+  "errorPage": {
+    "title": "Something went wrong",
+    "body": "We have logged the error and will look into it. Try loading the page again; if the problem persists, write or call us and quote the error code.",
+    "reference": "Error code",
+    "retry": "Try again",
+    "home": "Back to home"
+  }
+}

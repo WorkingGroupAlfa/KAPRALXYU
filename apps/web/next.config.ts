@@ -1,0 +1,55 @@
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
+import type { NextConfig } from 'next';
+import createNextIntlPlugin from 'next-intl/plugin';
+
+// Load the repo-root .env for local development (Next only reads its own directory).
+const rootEnv = resolve(process.cwd(), '../../.env');
+if (existsSync(rootEnv)) {
+  process.loadEnvFile(rootEnv);
+}
+
+const withNextIntl = createNextIntlPlugin('./src/i18n/request.ts');
+
+const mediaBase = process.env.NEXT_PUBLIC_MEDIA_BASE_URL;
+const mediaUrl = mediaBase ? new URL(mediaBase) : undefined;
+
+const nextConfig: NextConfig = {
+  reactStrictMode: true,
+  poweredByHeader: false,
+  typescript: { ignoreBuildErrors: false },
+  eslint: { ignoreDuringBuilds: true },
+  images: {
+    formats: ['image/avif', 'image/webp'],
+    deviceSizes: [390, 640, 768, 1024, 1280, 1536],
+    imageSizes: [48, 96, 160, 256, 384],
+    remotePatterns: mediaUrl
+      ? [
+          {
+            protocol: mediaUrl.protocol.replace(':', '') as 'http' | 'https',
+            hostname: mediaUrl.hostname,
+            port: mediaUrl.port,
+            pathname: `${mediaUrl.pathname.replace(/\/$/, '')}/**`,
+          },
+        ]
+      : [],
+  },
+  async headers() {
+    return [
+      {
+        source: '/(.*)',
+        headers: [
+          { key: 'X-Content-Type-Options', value: 'nosniff' },
+          // HSTS is inert over plain http (dev) and enforced once the site is served over TLS.
+          { key: 'Strict-Transport-Security', value: 'max-age=31536000; includeSubDomains' },
+          { key: 'X-DNS-Prefetch-Control', value: 'on' },
+          { key: 'X-Frame-Options', value: 'SAMEORIGIN' },
+          { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+          { key: 'Permissions-Policy', value: 'camera=(), microphone=(), geolocation=()' },
+        ],
+      },
+    ];
+  },
+};
+
+export default withNextIntl(nextConfig);

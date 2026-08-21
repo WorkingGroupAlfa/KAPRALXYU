@@ -1,0 +1,890 @@
+{
+  "common": {
+    "siteName": "Karpan",
+    "tagline": "Klimaanlagen, Wärmepumpen und Heizung mit Montage",
+    "skipToContent": "Zum Inhalt springen",
+    "close": "Schließen",
+    "open": "Öffnen",
+    "menu": "Menü",
+    "loading": "Wird geladen…",
+    "back": "Zurück",
+    "more": "Mehr",
+    "less": "Weniger",
+    "yes": "Ja",
+    "no": "Nein",
+    "withVat": "inkl. MwSt.",
+    "withoutVat": "zzgl. MwSt.",
+    "phoneHours": "Mo–Fr 8:00–17:00",
+    "callUs": "Rufen Sie uns an",
+    "call": "Anrufen",
+    "home": "Startseite",
+    "breadcrumbs": "Brotkrumennavigation",
+    "priceMode": "Preisanzeige",
+    "lowestPrice30d": "Niedrigster Preis der letzten 30 Tage"
+  },
+  "topbar": {
+    "regionLabel": "Lieferung, Montage und Kontakt",
+    "freeShippingAbove": "Versandkostenfrei ab {amount}",
+    "freeShippingNone": "Versand nach Gewicht",
+    "installationRegion": "Montage: {region}"
+  },
+  "nav": {
+    "catalog": "Katalog",
+    "installation": "Montage",
+    "guides": "Ratgeber",
+    "contact": "Kontakt",
+    "cart": "Warenkorb",
+    "search": "Suchen",
+    "searchPlaceholder": "Produkt, Marke oder Artikelnummer suchen",
+    "language": "Sprache",
+    "languageCurrent": "Aktuelle Sprache: {locale}",
+    "mainNavigation": "Hauptnavigation",
+    "cartItems": "{count, plural, =0 {Warenkorb ist leer} =1 {1 Artikel im Warenkorb} other {# Artikel im Warenkorb}}",
+    "mobileNavigation": "Mobile Navigation"
+  },
+  "locales": {
+    "sk": "Slovenčina",
+    "en": "English",
+    "de": "Deutsch",
+    "uk": "Ukrainisch"
+  },
+  "localeBanner": {
+    "title": "Diese Seite ist auch auf {language} verfügbar.",
+    "switch": "Zu {language} wechseln",
+    "dismiss": "Bei Deutsch bleiben",
+    "region": "Sprachvorschlag"
+  },
+  "home": {
+    "heroTitle": "Die Klimaanlage, die zu Ihrem Raum passt",
+    "heroSubtitle": "Geben Sie die Fläche ein, wir berechnen die nötige Leistung. Ohne Raten, ohne überdimensioniertes Gerät.",
+    "calculator": {
+      "area": "Raumfläche (m²)",
+      "roomType": "Raumtyp",
+      "insulation": "Dämmung",
+      "submit": "Leistung berechnen",
+      "empty": "Füllen Sie die drei Felder links aus. Die Berechnung dauert eine Sekunde.",
+      "resultLabel": "empfohlene Leistung",
+      "resultFor": "Empfohlene Leistung für {area} m² · {roomType} · {insulation}",
+      "showAll": "Alle {count} Modelle anzeigen",
+      "roomTypes": {
+        "living": "Wohnzimmer",
+        "bedroom": "Schlafzimmer",
+        "office": "Büro",
+        "attic": "Dachgeschoss",
+        "server": "Serverraum"
+      },
+      "insulationLevels": {
+        "new": "Neubau",
+        "insulated": "Gedämmtes Haus",
+        "uninsulated": "Ungedämmtes Haus"
+      },
+      "areaError": "Geben Sie eine Fläche zwischen 5 und 200 m² ein. Größere Räume legen wir individuell am Telefon aus.",
+      "error": "Die Berechnung ist fehlgeschlagen. Bitte versuchen Sie es erneut oder rufen Sie uns an.",
+      "noMatch": "Für diese Leistung haben wir kein passendes Modell auf Lager. Rufen Sie uns an, wir schlagen eine Lösung vor."
+    },
+    "axis": {
+      "cooling": "kühlen",
+      "heating": "heizen",
+      "label": "Kategorien nach Betriebsart: vom Kühlen bis zum Heizen",
+      "browse": "Ansehen"
+    },
+    "inStock": {
+      "title": "Auf Lager, Lieferung innerhalb von 48 Stunden",
+      "subtitle": "Echter Lagerbestand, stündlich aktualisiert.",
+      "all": "Alles auf Lager"
+    },
+    "installation": {
+      "title": "Montage durch einen zertifizierten Fachbetrieb",
+      "body": "Den Kältekreislauf darf nur ein Techniker mit F-Gas-Zertifikat öffnen. Unsere Teams sind zertifiziert, und wir kalkulieren die Montage im Voraus — inklusive Material.",
+      "steps": {
+        "1": "Besichtigung oder telefonische Beratung",
+        "2": "Genaues Angebot inklusive Material",
+        "3": "Montage in 4–6 Stunden, an einem Werktag",
+        "4": "Übergabe, Einweisung und Garantieschein"
+      },
+      "cta": "Besichtigung anfragen",
+      "mapCaption": "Servicegebiet: Montage und Service innerhalb von 48 Stunden"
+    },
+    "trust": {
+      "years": "Jahre am Markt",
+      "installs": "abgeschlossene Montagen",
+      "fgas": "F-Gas-Zertifikat",
+      "service": "Service innerhalb von 48 h in der ganzen Region"
+    },
+    "guides": {
+      "title": "Bevor Sie sich entscheiden",
+      "all": "Alle Ratgeber",
+      "eyebrow": "Ratgeber",
+      "read": "Ratgeber lesen"
+    },
+    "catalogCta": "Zum Katalog"
+  },
+  "footer": {
+    "company": "Verkäufer",
+    "legal": "Informationen",
+    "help": "Hilfe und Kontakt",
+    "ico": "Handelsregister-Nr. (IČO)",
+    "dic": "Steuernummer (DIČ)",
+    "icDph": "USt-IdNr. (IČ DPH)",
+    "registry": "Eingetragen im",
+    "supervisor": "Aufsichtsbehörde",
+    "terms": "AGB",
+    "privacy": "Datenschutzerklärung",
+    "complaints": "Reklamationsordnung",
+    "shipping": "Versand und Zahlung",
+    "withdrawal": "Widerrufsrecht",
+    "cookies": "Cookies",
+    "cookieSettings": "Cookie-Einstellungen",
+    "accessibility": "Erklärung zur Barrierefreiheit",
+    "odr": "Streitbeilegung (ADR)",
+    "contact": "Kontakt",
+    "copyright": "© {year} {company}. Alle Preise inkl. MwSt.",
+    "reviewNotice": "Die Angaben zum Verkäufer werden vor dem Start ergänzt."
+  },
+  "notFound": {
+    "title": "Seite nicht gefunden",
+    "body": "Die Adresse existiert nicht oder wurde verschoben. Nutzen Sie die Suche oder gehen Sie zur Startseite.",
+    "home": "Zur Startseite",
+    "search": "Produkte suchen"
+  },
+  "uiKit": {
+    "title": "Komponentenbibliothek",
+    "intro": "Interne Seite zur Tastaturprüfung der Basiskomponenten. Nicht indexiert und in Produktion nicht verfügbar."
+  },
+  "form": {
+    "required": "Pflichtfeld",
+    "optional": "optional",
+    "errorSummary": "Das Formular enthält {count, plural, =1 {1 Fehler} other {# Fehler}}"
+  },
+  "stock": {
+    "inStock": "{count, plural, =1 {Auf Lager: 1 Stück} other {Auf Lager: # Stück}}",
+    "delivery": "Lieferung in {min}–{max} Werktagen",
+    "backorder": "Auf Bestellung, {min}–{max} Tage",
+    "service": "Termin innerhalb von {min}–{max} Tagen",
+    "soldOut": "Ausverkauft"
+  },
+  "product": {
+    "forArea": "für {min}–{max} m²",
+    "from": "ab",
+    "notifyShort": "Benachrichtigen, wenn verfügbar",
+    "color": "Farbe des Innengeräts",
+    "variant": "Ausführung",
+    "recyclingFee": "Inklusive Recyclinggebühr {amount}",
+    "addToCart": "In den Warenkorb",
+    "priceWithInstallation": "Preis mit Montage",
+    "orderWithInstallation": "Mit Montage bestellen",
+    "warrantyLine": "{years, plural, =1 {1 Jahr} other {# Jahre}} Garantie bei Montage durch einen zertifizierten Betrieb",
+    "returnLine": "Rückgabe innerhalb von 14 Tagen ohne Angabe von Gründen",
+    "operatingRange": "Außentemperaturbereich",
+    "stickyBar": "Schnellkauf",
+    "together": "Wird oft zusammen gekauft",
+    "alternatives": "Alternativen mit ähnlicher Leistung",
+    "tabs": {
+      "description": "Beschreibung",
+      "parameters": "Technische Daten",
+      "documents": "Dokumente",
+      "installation": "Montage",
+      "faq": "Fragen",
+      "reviews": "Bewertungen ({count})"
+    },
+    "safety": {
+      "title": "Sicherheitshinweise",
+      "body": "Installieren und verwenden Sie das Gerät gemäß der Anleitung von {brand}. Lesen Sie vor der ersten Inbetriebnahme die Sicherheitshinweise; Arbeiten am Kältekreis darf nur ein zertifizierter Techniker ausführen.",
+      "importer": "Verkäufer und Vertreiber in der Slowakei: {company}, {address}. Konformitätserklärung und Sicherheitshinweise finden Sie im Reiter Dokumente.",
+      "manufacturer": "Hersteller: {name}, {address}. Kontakt: {email}.",
+      "euResponsible": "Verantwortliche Person in der EU (Verordnung (EU) 2023/988): {name}, {address}. Kontakt: {email}.",
+      "manufacturerMissing": "Herstellerangaben werden vor der Veröffentlichung des Produkts ergänzt."
+    },
+    "warranty": {
+      "title": "Garantie und Service",
+      "legal": "Die gesetzliche Gewährleistung für Verbraucher beträgt 24 Monate ab Erhalt der Ware.",
+      "commercial": "{brand} verlängert die Garantie bei Montage durch einen zertifizierten Betrieb und Registrierung des Geräts auf {years, plural, =1 {1 Jahr} other {# Jahre}}. In unserem Servicegebiet organisieren wir einen Serviceeinsatz innerhalb von 48 Stunden."
+    },
+    "documents": {
+      "DECLARATION_CONFORMITY": "EU-Konformitätserklärung",
+      "ENERGY_LABEL": "Energielabel",
+      "DATASHEET": "Produktdatenblatt",
+      "MANUAL": "Bedienungsanleitung",
+      "none": "Zu diesem Produkt sind keine Dokumente hinterlegt."
+    },
+    "fgas": "Dieses Gerät ist mit {refrigerant} vorbefüllt. Nach EU-Verordnung darf es nur ein zertifizierter Betrieb installieren. Bei der Bestellung wählen Sie unsere Montage oder geben die Zertifikatsnummer Ihres Technikers an.",
+    "notify": {
+      "title": "Benachrichtigen, wenn verfügbar",
+      "body": "Hinterlassen Sie Ihre E-Mail und wir schreiben Ihnen, sobald das Modell wieder auf Lager ist. Unten finden Sie Alternativen mit ähnlicher Leistung.",
+      "email": "E-Mail",
+      "submit": "Benachrichtigen",
+      "done": "Erledigt. Wir schreiben an {email}, sobald das Modell verfügbar ist.",
+      "invalidEmail": "Geben Sie eine gültige E-Mail wie name@beispiel.de ein.",
+      "emailPlaceholder": "name@beispiel.de"
+    },
+    "gallery": {
+      "label": "Produktgalerie",
+      "slide": "Bild {index} von {count}",
+      "previous": "Vorheriges Bild",
+      "next": "Nächstes Bild",
+      "thumbnails": "Vorschaubilder"
+    },
+    "attributeGroups": {
+      "general": "Allgemein",
+      "power": "Leistung",
+      "efficiency": "Verbrauch und Effizienz",
+      "noise": "Geräusch",
+      "refrigerant": "Kältemittel",
+      "dimensions": "Abmessungen und Gewicht",
+      "features": "Funktionen"
+    },
+    "attributes": {
+      "indoor_model": "Innengerät",
+      "outdoor_model": "Außengerät",
+      "model": "Modell",
+      "type": "Typ",
+      "cooling_capacity": "Kühlleistung (Nenn)",
+      "cooling_range": "Kühlleistung (Bereich)",
+      "heating_capacity": "Heizleistung (Nenn)",
+      "heating_range": "Heizleistung (Bereich)",
+      "heating_capacity_a7w35": "Heizleistung A7/W35",
+      "heating_capacity_a-7w35": "Heizleistung A−7/W35",
+      "recommended_area": "Empfohlene Fläche",
+      "energy_class_cooling": "Energieklasse — Kühlen",
+      "energy_class_heating": "Energieklasse — Heizen",
+      "energy_class_35": "Energieklasse bei 35 °C",
+      "energy_class_55": "Energieklasse bei 55 °C",
+      "seer": "SEER",
+      "scop": "SCOP",
+      "scop_35": "SCOP bei 35 °C",
+      "scop_55": "SCOP bei 55 °C",
+      "max_flow_temp": "Max. Vorlauftemperatur",
+      "annual_consumption_cooling": "Jahresverbrauch — Kühlen",
+      "annual_consumption_heating": "Jahresverbrauch — Heizen",
+      "noise_indoor_min": "Schalldruck Innengerät (min.)",
+      "noise_indoor_max": "Schalldruck Innengerät (max.)",
+      "noise_outdoor": "Schalldruck Außengerät",
+      "noise_outdoor_night": "Schalldruck Außengerät (Nachtmodus)",
+      "refrigerant_type": "Kältemittel",
+      "refrigerant_gwp": "GWP des Kältemittels",
+      "refrigerant_charge": "Kältemittelfüllmenge",
+      "co2_equivalent": "CO₂-Äquivalent",
+      "operating_range": "Außentemperaturbereich",
+      "max_pipe_length": "Max. Leitungslänge",
+      "max_height_diff": "Max. Höhenunterschied",
+      "indoor_dimensions": "Abmessungen Innengerät (H × B × T)",
+      "indoor_weight": "Gewicht Innengerät",
+      "outdoor_dimensions": "Abmessungen Außengerät (H × B × T)",
+      "outdoor_weight": "Gewicht Außengerät",
+      "inverter": "Inverter",
+      "wifi": "WLAN-Steuerung",
+      "dehumidify": "Entfeuchtung",
+      "timer": "Timer",
+      "auto_restart": "Automatischer Neustart",
+      "filter": "Filterung",
+      "dhw": "Warmwasserbereitung",
+      "cooling": "Kühlen",
+      "load_capacity": "Tragkraft",
+      "arm_length": "Armlänge",
+      "material": "Material",
+      "weight": "Gewicht",
+      "pipe_length": "Leitungslänge",
+      "pipe_diameters": "Leitungsdurchmesser",
+      "cable": "Kabel",
+      "trunking": "Kanal",
+      "included_pipe_length": "Leitung im Preis",
+      "extra_metre_price": "Jeder weitere Meter",
+      "duration": "Montagedauer",
+      "team": "Team"
+    },
+    "reviews": {
+      "summary": "Durchschnittliche Bewertung {average, number, ::.0} von 5 auf Basis von {count, plural, =1 {1 Bewertung} other {# Bewertungen}}.",
+      "rating": "Bewertet mit {rating} von 5",
+      "verified": "Verifizierter Kauf"
+    }
+  },
+  "installation": {
+    "pipeLength": "Leitungslänge",
+    "floor": "Stockwerk",
+    "groundFloor": "Erdgeschoss",
+    "drainage": "Kondensatablauf",
+    "condensatePump": "Kondensatpumpe",
+    "lines": {
+      "device": "Gerät",
+      "labour": "Montage",
+      "materials": "Material",
+      "floor": "Arbeit in der Höhe",
+      "pump": "Kondensatpumpe"
+    },
+    "total": "Gesamt mit Montage",
+    "note": "Der Preis gilt für eine Standardmontage im Servicegebiet. Den Endpreis bestätigen wir nach telefonischer Beratung oder Besichtigung."
+  },
+  "cart": {
+    "title": "Warenkorb",
+    "added": "In den Warenkorb gelegt",
+    "goToCart": "Zum Warenkorb",
+    "removed": "Artikel entfernt",
+    "errors": {
+      "insufficientStock": "So viele Stück haben wir nicht auf Lager. Verringern Sie die Menge oder rufen Sie uns an.",
+      "generic": "Der Artikel konnte nicht hinzugefügt werden. Laden Sie die Seite neu und versuchen Sie es erneut."
+    },
+    "empty": {
+      "title": "Ihr Warenkorb ist leer",
+      "body": "Beginnen Sie mit dem Leistungsrechner auf der Startseite oder stöbern Sie im Katalog.",
+      "cta": "Zum Katalog"
+    },
+    "installationConfig": "Montage inkl. Material: {pipe} m Leitung, Stockwerk {floor}",
+    "fgasLine": "Mit Kältemittel vorbefüllt — bei der Bestellung wählen Sie unsere Montage oder geben das Zertifikat eines Technikers an.",
+    "recyclingFee": "Recyclinggebühr",
+    "summary": "Bestellübersicht",
+    "net": "Netto (ohne MwSt.)",
+    "vat": "MwSt. {rate}",
+    "shipping": "Versand",
+    "shippingAtCheckout": "je nach Versandart",
+    "total": "Gesamt",
+    "fgasNotice": "Ihr Warenkorb enthält ein mit Kältemittel vorbefülltes Gerät. An der Kasse wählen Sie unsere Montage oder geben die Zertifikatsnummer Ihres Technikers an.",
+    "checkout": "Zur Kasse",
+    "trust": {
+      "returns": "14 Tage Rückgaberecht",
+      "payment": "Sichere Zahlung per Karte oder Überweisung"
+    },
+    "continueShopping": "Weiter einkaufen",
+    "quantity": "Menge",
+    "decrease": "Menge verringern",
+    "increase": "Menge erhöhen",
+    "remove": "Entfernen",
+    "recyclingFeeIncluded": "Inklusive Recyclingbeitrag {amount}",
+    "recyclingFeeOfWhich": "davon Recyclingbeitrag",
+    "coupon": {
+      "have": "Ich habe einen Gutscheincode",
+      "label": "Gutscheincode",
+      "placeholder": "z. B. SOMMER10",
+      "apply": "Einlösen",
+      "remove": "Entfernen",
+      "applied": "Code {code} wurde eingelöst.",
+      "discount": "Rabatt ({code})",
+      "freeShipping": "Versandkostenfrei (Gutschein)",
+      "errors": {
+        "NOT_FOUND": "Diesen Code kennen wir nicht oder er ist nicht mehr gültig.",
+        "EXPIRED": "Der Code ist noch nicht gültig oder bereits abgelaufen.",
+        "EXHAUSTED": "Der Code ist aufgebraucht.",
+        "MIN_ORDER": "Der Warenkorb liegt unter dem Mindestwert für diesen Code.",
+        "NO_ELIGIBLE_LINES": "Der Code gilt nicht für die Artikel im Warenkorb.",
+        "INVALID_INPUT": "Geben Sie einen Gutscheincode ein.",
+        "EMPTY_CART": "Der Warenkorb ist leer.",
+        "RATE_LIMITED": "Zu viele Versuche. Bitte gleich noch einmal."
+      }
+    }
+  },
+  "energy": {
+    "scale": "Skala {top}–{bottom}",
+    "title": "Energielabel",
+    "scaleLabel": "Skala der Energieklassen",
+    "cooling": "Kühlen",
+    "heating": "Heizen",
+    "labelPdf": "EU-Energielabel",
+    "fichePdf": "Produktdatenblatt",
+    "missing": "Dokument folgt"
+  },
+  "compare": {
+    "title": "Vergleich",
+    "add": "Vergleichen",
+    "inList": "Im Vergleich",
+    "added": "Zum Vergleich hinzugefügt",
+    "removed": "Aus dem Vergleich entfernt",
+    "full": "Sie können höchstens {max} Produkte gleichzeitig vergleichen.",
+    "bar": "Produktvergleich",
+    "count": "{count} von {max} Produkten",
+    "open": "Vergleichen",
+    "clear": "Vergleich leeren",
+    "empty": "Noch nichts zum Vergleichen. Klicken Sie im Katalog bei interessanten Produkten auf Vergleichen (bis zu 4).",
+    "toCatalog": "Zum Katalog",
+    "remove": "Entfernen"
+  },
+  "catalog": {
+    "title": "Katalog",
+    "metaDescription": "Klimaanlagen, Wärmepumpen, Heizung, Wärmerückgewinnung und Warmwasserbereiter mit Montage in der ganzen Slowakei.",
+    "intro": "Wählen Sie eine Kategorie. Bei jedem Produkt nennen wir Leistung, empfohlene Fläche, Geräusch, Energieklasse und den echten Lagerbestand.",
+    "aboutCategory": "Über diese Kategorie",
+    "subcategories": "Unterkategorien",
+    "results": "{count, plural, =0 {Keine Produkte} =1 {1 Produkt} other {# Produkte}}",
+    "empty": {
+      "title": "Kein Produkt entspricht dieser Filterkombination",
+      "body": "Entfernen Sie einen Filter oder erweitern Sie den Leistungsbereich."
+    },
+    "faq": "Häufige Fragen",
+    "filters": {
+      "title": "Filter",
+      "show": "{count, plural, =1 {1 Produkt} other {# Produkte}} anzeigen",
+      "reset": "Filter zurücksetzen",
+      "capacity": "Leistung (kW)",
+      "availability": "Verfügbarkeit",
+      "inStockOnly": "Nur auf Lager",
+      "price": "Preis (€)",
+      "from": "Von",
+      "to": "Bis",
+      "brand": "Marke",
+      "energyClass": "Energieklasse (Kühlen)",
+      "noise": "Geräusch Innengerät",
+      "features": "Funktionen",
+      "inverter": "Inverter",
+      "wifi": "WLAN-Steuerung"
+    },
+    "sort": {
+      "label": "Sortieren",
+      "relevance": "Empfohlen",
+      "price-asc": "Preis aufsteigend",
+      "price-desc": "Preis absteigend",
+      "efficiency": "Effizienteste",
+      "noise": "Leiseste"
+    },
+    "pagination": {
+      "label": "Seitennummerierung",
+      "previous": "Vorherige Seite",
+      "next": "Nächste Seite"
+    }
+  },
+  "search": {
+    "title": "Suche",
+    "titleFor": "Ergebnisse für „{query}“",
+    "suggestions": "Vorschläge",
+    "kind": {
+      "product": "Produkt",
+      "category": "Kategorie",
+      "guide": "Ratgeber"
+    },
+    "showAll": "Alle Ergebnisse für „{query}“ anzeigen",
+    "hint": "Geben Sie Produktname, Marke, Modell oder Artikelnummer ein. Sonderzeichen sind nicht nötig.",
+    "results": "{count, plural, =0 {Keine Produkte} =1 {1 Produkt} other {# Produkte}}",
+    "empty": {
+      "title": "Nichts gefunden",
+      "body": "Versuchen Sie einen kürzeren Begriff oder die Modellnummer (z. B. FTXF35). Wir helfen auch gern telefonisch.",
+      "cta": "Zum Katalog"
+    }
+  },
+  "guides": {
+    "title": "Ratgeber",
+    "metaDescription": "Ratgeber und Antworten: Klimaanlage nach m² auslegen, was die Montage kostet, was SEER und SCOP bedeuten.",
+    "intro": "Antworten auf die Fragen, die uns Kunden am häufigsten stellen — vor und nach dem Kauf.",
+    "read": "Ratgeber lesen",
+    "faq": "Häufige Fragen",
+    "relatedCategory": "Passende Kategorie",
+    "related": "Verwandte Ratgeber",
+    "eyebrow": "Ratgeber",
+    "products": "Empfohlene Produkte"
+  },
+  "installationPage": {
+    "metaTitle": "Montage von Klimaanlagen und Wärmepumpen — zertifizierter Betrieb",
+    "metaDescription": "Montage von Split-Klimaanlagen und Wärmepumpen durch F-Gas-zertifizierte Techniker. Preis im Voraus inklusive Material, Termin innerhalb von 10 Tagen, Service innerhalb von 48 Stunden.",
+    "title": "Montage durch einen zertifizierten Fachbetrieb",
+    "lead": "Den Kältekreislauf darf nur ein Techniker mit F-Gas-Zertifikat öffnen. Unsere Teams sind zertifiziert, und wir kalkulieren die Montage im Voraus — inklusive Material.",
+    "fgas": "Nach der Verordnung (EU) 2024/573 darf ein mit fluoriertem Kältemittel vorbefülltes Gerät nur eine zertifizierte Person in Betrieb nehmen. Deshalb wählen Sie bei jeder Bestellung einer Split-Klimaanlage oder Wärmepumpe: unsere Montage, die Zertifikatsnummer Ihres Technikers oder die Bestätigung, dass Sie ein zertifizierter Betrieb sind.",
+    "howTitle": "So läuft die Montage ab",
+    "stepDetails": {
+      "1": "Innerhalb von 2 Werktagen nach der Bestellung rufen wir Sie an. Für eine Standardmontage reicht die telefonische Beratung; bei komplexerer Leitungsführung kommen wir zur Besichtigung.",
+      "2": "Sie erhalten einen genauen Preis: Gerät, Arbeit, Leitungen, Konsole, Kondensatablauf, ggf. Pumpe oder Bühnenarbeit. Keine Nachträge nach der Montage.",
+      "3": "Zwei Techniker montieren die Geräte, verlegen die Leitung, evakuieren den Kreislauf und führen die Druckprüfung durch. Möbel und Boden werden geschützt, Abfall nehmen wir mit.",
+      "4": "Wir nehmen das Gerät in Betrieb, zeigen die Bedienung und übergeben den Garantieschein. Die Registrierung beim Hersteller für die verlängerte Garantie erledigen wir für Sie."
+    },
+    "pricesTitle": "Preisliste Montage",
+    "pricesLead": "Dieselben Preise sehen Sie im Rechner „Preis mit Montage“ bei jedem Produkt.",
+    "prices": {
+      "item": "Position",
+      "price": "Preis inkl. MwSt.",
+      "base": "Standardmontage Split-Klimaanlage bis {metres} m Leitung",
+      "materials": "Material (Leitungen, Konsole, Kondensatablauf, Kanal)",
+      "extraMetre": "Jeder weitere Meter Strecke (Arbeit + Material)",
+      "floor": "Arbeit in der Höhe ab {floor}. Stock (Bühne)",
+      "pump": "Kondensatpumpe inklusive Montage"
+    },
+    "pricesNote": "Wärmepumpen- und Multi-Split-Montagen kalkulieren wir nach Besichtigung.",
+    "faqTitle": "Fragen zur Montage",
+    "faq": {
+      "1": {
+        "q": "Wie lange dauert die Montage einer Klimaanlage?",
+        "a": "Eine Standardmontage eines Wandgeräts dauert 4–6 Stunden und ist am selben Tag fertig. Multi-Split oder eine längere Strecke können zwei Tage brauchen."
+      },
+      "2": {
+        "q": "Wann können Sie kommen?",
+        "a": "In der Regel innerhalb von 10 Werktagen nach Bestellung, in der Saison (Juni–August) innerhalb von 3 Wochen. Den genauen Termin vereinbaren wir telefonisch."
+      },
+      "3": {
+        "q": "Brauche ich eine Genehmigung der Hausverwaltung oder des Nachbarn?",
+        "a": "Für ein Außengerät an der Fassade eines Mehrfamilienhauses empfehlen wir die Zustimmung des Verwalters; wir bereiten gern die Unterlagen vor (Maße, Schallpegel, Zeichnung). Am Einfamilienhaus ist keine Genehmigung nötig."
+      },
+      "4": {
+        "q": "Kann ich das Gerät bei Ihnen kaufen und von meinem eigenen Techniker montieren lassen?",
+        "a": "Ja. Bei der Bestellung geben Sie die F-Gas-Zertifikatsnummer Ihres Technikers an; ohne sie dürfen wir vorbefüllte Geräte nach EU-Verordnung nicht verkaufen."
+      }
+    },
+    "form": {
+      "title": "Besichtigung anfragen",
+      "lead": "Hinterlassen Sie Ihre Kontaktdaten, wir rufen innerhalb von 2 Werktagen an. Die Besichtigung im Servicegebiet ist kostenlos."
+    }
+  },
+  "contactPage": {
+    "title": "Kontakt",
+    "metaDescription": "Rufen Sie uns Mo–Fr 8:00–17:00 an oder lassen Sie sich zurückrufen. Wir beraten zu Leistung, Montage und Service.",
+    "lead": "Am schnellsten beraten wir Sie telefonisch. Wenn es gerade nicht passt, hinterlassen Sie Nummer und Zeitfenster — wir rufen an.",
+    "phoneNote": "Mo–Fr 8:00–17:00; außerhalb dieser Zeiten hinterlassen Sie eine Nachricht oder schreiben Sie eine E-Mail.",
+    "emailNote": "Wir antworten innerhalb eines Werktags.",
+    "hoursNote": "Die Servicelinie für Bestandskunden ist auch samstags 8:00–12:00 besetzt.",
+    "callback": {
+      "title": "Wir rufen Sie an",
+      "lead": "Wählen Sie eine passende Zeit. Es ruft ein Techniker an, kein Callcenter."
+    }
+  },
+  "forms": {
+    "name": "Vor- und Nachname",
+    "phone": "Telefon",
+    "phoneHint": "Montagetermin und Details klären wir telefonisch, deshalb brauchen wir die Nummer.",
+    "email": "E-Mail",
+    "city": "Ort",
+    "message": "Nachricht",
+    "optional": "optional",
+    "privacyNote": "Wir verwenden Ihre Daten nur zur Bearbeitung Ihrer Anfrage. Details in der Datenschutzerklärung.",
+    "errors": {
+      "name": "Geben Sie Vor- und Nachnamen ein (mindestens 2 Zeichen).",
+      "phone": "Geben Sie eine Telefonnummer wie +421 9xx xxx xxx oder 09xx xxx xxx ein.",
+      "email": "Geben Sie eine gültige E-Mail wie name@beispiel.de ein.",
+      "city": "Geben Sie den Ort an, damit wir prüfen können, ob Sie im Servicegebiet liegen.",
+      "area": "Geben Sie eine Fläche zwischen 5 und 1000 m² ein."
+    },
+    "callback": {
+      "done": "Vielen Dank. Wir rufen Sie im gewählten Zeitfenster an.",
+      "timeWindow": "Wann dürfen wir anrufen",
+      "windows": {
+        "anytime": "Jederzeit Mo–Fr 8:00–17:00",
+        "morning": "Morgens 8:00–10:00",
+        "midday": "Vormittags 10:00–13:00",
+        "afternoon": "Nachmittags 13:00–17:00"
+      },
+      "submit": "Rufen Sie mich an"
+    },
+    "visit": {
+      "done": "Vielen Dank. Wir melden uns innerhalb von 2 Werktagen und vereinbaren den Besichtigungstermin.",
+      "area": "Fläche des Raums / Hauses",
+      "buildingType": "Gebäudetyp",
+      "building": {
+        "flat": "Wohnung",
+        "house": "Einfamilienhaus",
+        "office": "Büro / Gewerbe",
+        "other": "Sonstiges"
+      },
+      "messagePlaceholder": "Zum Beispiel: 3. Stock ohne Aufzug, Außengerät auf dem Balkon, zwei Räume.",
+      "submit": "Besichtigung anfragen"
+    },
+    "phonePlaceholder": "+421 9xx xxx xxx"
+  },
+  "checkout": {
+    "title": "Kasse",
+    "lead": "Sie kaufen als Gast — ohne Registrierung. Den Bestellstatus verfolgen Sie über den Link in der E-Mail.",
+    "emptyTitle": "Ihr Warenkorb ist leer",
+    "emptyBody": "Legen Sie Produkte in den Warenkorb, um zur Kasse zu gelangen.",
+    "toCatalog": "Zum Katalog",
+    "progress": "Bestellschritte",
+    "optional": "optional",
+    "steps": {
+      "contact": "Kontakt",
+      "delivery": "Lieferung",
+      "installation": "Montage",
+      "payment": "Zahlung",
+      "summary": "Übersicht"
+    },
+    "summary": {
+      "title": "Bestellübersicht",
+      "installation": "Montage inkl. Material",
+      "recyclingFee": "Recyclinggebühr",
+      "shipping": "Versand",
+      "paymentFee": "Zahlungsgebühr",
+      "net": "Netto (ohne MwSt.)",
+      "vat": "MwSt. {rate}",
+      "total": "Gesamt",
+      "recyclingFeeOfWhich": "davon Recyclingbeitrag",
+      "discount": "Rabatt ({code})"
+    },
+    "fields": {
+      "email": "E-Mail",
+      "phone": "Telefon",
+      "phoneHint": "Liefer- und Montagetermine bestätigen wir telefonisch, deshalb brauchen wir die Nummer.",
+      "firstName": "Vorname",
+      "lastName": "Nachname",
+      "street": "Straße",
+      "streetNo": "Nr.",
+      "city": "Ort",
+      "postalCode": "PLZ",
+      "country": "Land",
+      "countrySK": "Slowakei",
+      "addressNote": "Hinweis für den Kurier",
+      "addressNotePlaceholder": "Zum Beispiel: 2. Stock, Klingel Novák",
+      "note": "Anmerkung zur Bestellung",
+      "notePlaceholder": "Zum Beispiel: Wunschtermin für die Montage, Zugang zum Balkon."
+    },
+    "b2b": {
+      "toggle": "Ich kaufe als Unternehmen (IČO)",
+      "ico": "Handelsregister-Nr. (IČO)",
+      "lookup": "Aus Register übernehmen",
+      "lookupDone": "Registerdaten übernommen.",
+      "lookupNotFound": "Zu dieser Nummer wurde im Register kein Unternehmen gefunden. Bitte füllen Sie die Angaben manuell aus.",
+      "lookupUnavailable": "Die Registerabfrage ist noch nicht angebunden — bitte füllen Sie die Angaben manuell aus.",
+      "companyName": "Firmenname",
+      "dic": "Steuernummer (DIČ)",
+      "icDph": "USt-IdNr. (IČ DPH)",
+      "icDphHint": "Mit einer gültigen USt-IdNr. aus einem anderen EU-Land berechnen wir ohne MwSt. (Reverse Charge)."
+    },
+    "shipping": {
+      "title": "Versandart",
+      "none": "Für diesen Warenkorb ist keine Versandart verfügbar. Rufen Sie uns an, wir finden eine Lösung.",
+      "free": "Kostenlos",
+      "pickupPoint": "Abholstelle",
+      "pickupPointHint": "Geben Sie Name oder Adresse der Packeta-Abholstelle ein (z. B. „Z-BOX Bratislava, Ružinovská 1“).",
+      "pickupPointPlaceholder": "Z-BOX Bratislava, Ružinovská 1"
+    },
+    "billing": {
+      "same": "Rechnungsadresse entspricht der Lieferadresse"
+    },
+    "fgas": {
+      "notice": "Ihr Warenkorb enthält ein mit Kältemittel vorbefülltes Gerät. Nach Verordnung (EU) 2024/573 darf es nur eine zertifizierte Person in Betrieb nehmen — bitte wählen Sie eine Option. Ohne Auswahl kann die Bestellung nicht abgeschlossen werden.",
+      "legend": "Wer montiert das Gerät",
+      "ours": "Montage durch uns",
+      "oursBody": "Zertifiziertes Team, Termin innerhalb von 10 Werktagen, Preis inklusive Material laut Rechner.",
+      "oursSchedule": "Den Montagetermin vereinbaren wir telefonisch innerhalb von 2 Werktagen nach der Bestellung.",
+      "own": "Ich habe einen eigenen zertifizierten Techniker",
+      "ownBody": "Geben Sie die F-Gas-Zertifikatsnummer Ihres Technikers oder Betriebs an.",
+      "certNumber": "F-Gas-Zertifikatsnummer",
+      "certHint": "Zum Beispiel SZ CHKT 0123/2021. Sie steht auf dem Zertifikat des Technikers oder im SZ-CHKT-Register.",
+      "business": "Wir sind ein zertifizierter Betrieb",
+      "businessBody": "Ich bestätige, dass unser Unternehmen ein F-Gas-Zertifikat besitzt und das Gerät selbst in Betrieb nimmt. Geben Sie die Zertifikatsnummer des Unternehmens ein.",
+      "businessDisabled": "Verfügbar beim Kauf als Unternehmen („Ich kaufe als Unternehmen“ ankreuzen und IČO eingeben).",
+      "businessCertNumber": "F-Gas-Zertifikatsnummer des Unternehmens"
+    },
+    "payment": {
+      "legend": "Zahlungsart",
+      "noFee": "gebührenfrei",
+      "limit": "Nachnahme ist bis {max} möglich.",
+      "methods": {
+        "stripe": {
+          "title": "Karte online (Visa, Mastercard, Apple Pay, Google Pay)",
+          "body": "Sichere Zahlung über Stripe. Kartendaten gehen direkt an die Bank; wir sehen sie nie."
+        },
+        "bank_transfer": {
+          "title": "Überweisung",
+          "body": "Wir senden Ihnen die Zahlungsdaten mit QR-Code. Die Ware wird nach Zahlungseingang versandt (meist innerhalb von 1–2 Tagen)."
+        },
+        "cod": {
+          "title": "Nachnahme",
+          "body": "Sie zahlen bei Lieferung an den Kurier, bar oder mit Karte."
+        },
+        "comgate": {
+          "title": "Bank-Buttons (TatraPay, VÚB, SLSP)",
+          "body": "Sofortzahlung über Online-Banking."
+        }
+      }
+    },
+    "terms": {
+      "accept": "Ich stimme den <terms>AGB</terms> zu und nehme die <withdrawal>Widerrufsbelehrung</withdrawal> sowie die <privacy>Datenschutzerklärung</privacy> zur Kenntnis.",
+      "required": "Ohne Zustimmung zu den AGB kann die Bestellung nicht abgeschlossen werden.",
+      "serviceStart": "Mit der Bestellung der Montage verlangen Sie ausdrücklich den Beginn der Dienstleistung; nach vollständiger Erbringung erlischt das Widerrufsrecht für den Dienstleistungsvertrag. Ihr Recht, die Ware innerhalb von 14 Tagen zurückzugeben, bleibt unberührt.",
+      "marketing": "Ich möchte Wartungstipps und Angebote per E-Mail erhalten (max. 1× monatlich, jederzeit abbestellbar)."
+    },
+    "submit": "Zahlungspflichtig bestellen",
+    "submitHint": "Gesamt {total} inkl. MwSt.",
+    "trust": {
+      "returns": "14 Tage Rückgaberecht",
+      "payment": "Sichere Zahlung"
+    },
+    "backToCart": "Zurück zum Warenkorb",
+    "errors": {
+      "INVALID_INPUT": "Bitte prüfen Sie die markierten Felder.",
+      "EMPTY_CART": "Ihr Warenkorb ist leer — legen Sie Produkte hinein und versuchen Sie es erneut.",
+      "INSTALL_CHOICE_REQUIRED": "Wählen Sie, wer das vorbefüllte Gerät montiert.",
+      "SHIPPING_UNAVAILABLE": "Die gewählte Versandart ist nicht mehr verfügbar. Wählen Sie eine andere.",
+      "PAYMENT_UNAVAILABLE": "Die gewählte Zahlungsart ist für diese Bestellung nicht verfügbar.",
+      "INSUFFICIENT_STOCK": "Der Artikel {detail} ist in der gewünschten Menge nicht mehr auf Lager. Passen Sie den Warenkorb an.",
+      "PAYMENT_FAILED": "Die Zahlung konnte nicht angelegt werden ({detail}). Versuchen Sie eine andere Zahlungsart oder rufen Sie uns an.",
+      "RATE_LIMITED": "Zu viele Bestellversuche von dieser Adresse. Warten Sie einige Minuten und versuchen Sie es erneut, oder rufen Sie uns an.",
+      "COUPON_EXHAUSTED": "Dieser Gutscheincode ist aufgebraucht. Entfernen Sie ihn im Warenkorb und senden Sie die Bestellung erneut."
+    },
+    "fieldErrors": {
+      "generic": "Bitte prüfen Sie den Wert.",
+      "email": "Geben Sie eine gültige E-Mail wie name@beispiel.de ein.",
+      "phone": "Geben Sie eine Telefonnummer wie +421 9xx xxx xxx oder 09xx xxx xxx ein.",
+      "firstName": "Geben Sie einen Vornamen ein (mindestens 2 Zeichen).",
+      "lastName": "Geben Sie einen Nachnamen ein (mindestens 2 Zeichen).",
+      "street": "Geben Sie die Straße ein.",
+      "streetNo": "Geben Sie die Hausnummer ein.",
+      "city": "Geben Sie den Ort ein.",
+      "postalCode": "Geben Sie eine PLZ wie 841 04 ein.",
+      "companyName": "Geben Sie den Firmennamen ein.",
+      "ico": "Die IČO hat 8 Ziffern.",
+      "dic": "Die DIČ hat 10 Ziffern.",
+      "icDph": "Die IČ DPH hat die Form SK + 10 Ziffern.",
+      "shippingMethodKey": "Wählen Sie eine Versandart.",
+      "pickupPointName": "Geben Sie die Abholstelle ein.",
+      "installChoice": "Wählen Sie, wer das Gerät montiert.",
+      "installChoiceBusiness": "„Wir sind ein zertifizierter Betrieb“ ist nur beim Kauf als Unternehmen mit IČO verfügbar.",
+      "installerCertNumber": "Geben Sie die Zertifikatsnummer ein (z. B. SZ CHKT 0123/2021).",
+      "paymentProvider": "Wählen Sie eine Zahlungsart.",
+      "termsAccepted": "Ohne Zustimmung zu den AGB kann die Bestellung nicht abgeschlossen werden."
+    },
+    "placeholders": {
+      "certNumber": "SZ CHKT 0123/2021",
+      "phone": "+421 9xx xxx xxx",
+      "postalCode": "841 04",
+      "vatId": "SK1234567890",
+      "email": "name@beispiel.de"
+    }
+  },
+  "thankYou": {
+    "metaTitle": "Bestellung {orderNumber}",
+    "orderNumber": "Bestellung {orderNumber}",
+    "checkingTitle": "Wir prüfen Ihre Zahlung",
+    "checkingBody": "Wir warten auf die Bestätigung der Bank. Das dauert meist wenige Sekunden; Sie müssen die Seite nicht neu laden.",
+    "paidTitle": "Vielen Dank, wir haben Ihre Bestellung erhalten",
+    "receivedTitle": "Vielen Dank, wir haben Ihre Bestellung erhalten",
+    "emailSent": "Die Bestätigung haben wir an {email} gesendet.",
+    "bank": {
+      "title": "Zahlungsdaten",
+      "body": "Wir versenden die Bestellung nach Zahlungseingang. Bitte überweisen Sie innerhalb von {days} Tagen.",
+      "amount": "Betrag",
+      "variableSymbol": "Variables Symbol",
+      "holder": "Empfänger",
+      "dueAt": "Fällig am",
+      "qrLater": "Geben Sie die Zahlung im Online-Banking mit den obigen Angaben ein (IBAN, Betrag und Variabelsymbol)."
+    },
+    "cod": "Sie zahlen {amount} bei Lieferung an den Kurier (bar oder Karte).",
+    "install": {
+      "OUR_INSTALLATION": "Unser zertifiziertes Team montiert das Gerät. Wir rufen innerhalb von 2 Werktagen wegen des Termins an.",
+      "OWN_CERTIFIED_INSTALLER": "Montage: eigener zertifizierter Techniker, Zertifikat Nr. {cert}.",
+      "CERTIFIED_BUSINESS": "Montage: Sie haben bestätigt, ein F-Gas-zertifizierter Betrieb zu sein."
+    },
+    "itemsTitle": "Positionen",
+    "shipping": "Versand",
+    "paymentFee": "Zahlungsgebühr",
+    "vat": "MwSt. {rate}",
+    "reverseCharge": "Steuerschuldnerschaft des Leistungsempfängers (Reverse Charge).",
+    "total": "Gesamt",
+    "deliveryTitle": "Lieferung",
+    "questions": "Fragen zur Bestellung? Rufen Sie an",
+    "backHome": "Zurück zur Startseite",
+    "polling": "Zahlung wird geprüft…",
+    "failed": "Die Zahlung ist fehlgeschlagen. Versuchen Sie es erneut über die Bestellbestätigungs-E-Mail oder rufen Sie uns an — wir halten die Bestellung für Sie.",
+    "timeout": "Die Bestätigung der Bank ist noch nicht eingetroffen. Sobald sie kommt, senden wir eine E-Mail; Sie können die Seite schließen.",
+    "recyclingFeeOfWhich": "davon Recyclingbeitrag",
+    "invoice": {
+      "issued": "Die Rechnung Nr. {number} wurde ausgestellt und Ihnen per E-Mail zugesandt.",
+      "download": "Rechnung herunterladen (PDF)"
+    },
+    "discount": "Rabatt ({code})"
+  },
+  "payment": {
+    "metaTitle": "Zahlung für Bestellung {orderNumber}",
+    "orderNumber": "Bestellung {orderNumber}",
+    "title": "Kartenzahlung",
+    "body": "Zu zahlender Betrag {amount}. Die Kartendaten geben Sie im sicheren Fenster der Bank (Stripe) ein; wir sehen sie nie.",
+    "notConfigured": "Die Kartenzahlung ist noch nicht aktiviert. Gehen Sie zurück zur Kasse und wählen Sie eine andere Zahlungsart.",
+    "loadError": "Das Zahlungsformular konnte nicht geladen werden. Prüfen Sie die Verbindung und laden Sie die Seite neu.",
+    "genericError": "Die Zahlung ist fehlgeschlagen. Versuchen Sie es erneut oder verwenden Sie eine andere Karte.",
+    "loading": "Zahlungsformular wird geladen…",
+    "pay": "{amount} bezahlen",
+    "secure": "Zahlungen verarbeitet Stripe (PCI DSS Level 1). Unterstützt werden Visa, Mastercard, Apple Pay und Google Pay."
+  },
+  "consent": {
+    "title": "Cookies und Datenschutz",
+    "body": "Notwendige Cookies halten den Shop am Laufen (Warenkorb, Sprache, Zahlung). Analyse- und Marketing-Cookies setzen wir nur mit Ihrer Einwilligung — bis Sie entscheiden, wird nichts davon geladen. Ihre Entscheidung können Sie jederzeit in der Fußzeile ändern.",
+    "policyLink": "Cookie-Richtlinie",
+    "acceptAll": "Alle akzeptieren",
+    "rejectAll": "Alle ablehnen",
+    "settings": "Einstellungen",
+    "saveChoice": "Auswahl speichern",
+    "dialogTitle": "Cookie-Einstellungen",
+    "dialogBody": "Wählen Sie, welche Kategorien Sie erlauben. Optionale Kategorien sind standardmäßig aus; die Auswahl gilt 12 Monate oder bis zur Änderung der Richtlinie.",
+    "categories": {
+      "NECESSARY": {
+        "label": "Notwendig",
+        "description": "Warenkorb, Sprache, Zahlungssicherheit und das Speichern Ihrer Cookie-Entscheidung. Ohne sie funktioniert der Shop nicht, daher lassen sie sich nicht abschalten."
+      },
+      "FUNCTIONAL": {
+        "label": "Funktional",
+        "description": "Zusätzlicher Komfort wie eingebettete Karten oder Videos Dritter. Derzeit verwenden wir hier keine Drittanbieter-Cookies."
+      },
+      "ANALYTICS": {
+        "label": "Analyse",
+        "description": "Anonyme Besucherstatistik (Google Analytics 4), damit wir wissen, was zu verbessern ist. Wird erst nach Ihrer Einwilligung geladen."
+      },
+      "MARKETING": {
+        "label": "Marketing",
+        "description": "Messung von Werbekonversionen (Google Ads). Wird erst nach Einwilligung geladen; ohne sie ist Werbung nicht personalisiert."
+      }
+    },
+    "version": "Richtlinienversion {version}.",
+    "showList": "Cookies anzeigen ({count})",
+    "hideList": "Liste ausblenden",
+    "noneInCategory": "In dieser Kategorie verwenden wir derzeit keine Cookies.",
+    "alwaysOn": "Immer aktiv"
+  },
+  "legal": {
+    "eyebrow": "Rechtliche Informationen",
+    "updated": "Aktualisiert am {date}",
+    "version": "Version {version}",
+    "toc": "Inhalt",
+    "otherDocuments": "Weitere Dokumente",
+    "titles": {
+      "terms": "Allgemeine Geschäftsbedingungen",
+      "privacy": "Datenschutzerklärung",
+      "complaints": "Reklamationsordnung",
+      "shipping": "Versand und Zahlung",
+      "withdrawal": "Widerruf",
+      "cookies": "Cookie-Richtlinie",
+      "accessibility": "Erklärung zur Barrierefreiheit",
+      "disputes": "Streitbeilegung"
+    },
+    "cookieTable": {
+      "name": "Name",
+      "category": "Kategorie",
+      "purpose": "Zweck",
+      "provider": "Anbieter",
+      "lifetime": "Laufzeit",
+      "firstParty": "diese Website",
+      "caption": "Cookie-Übersicht"
+    },
+    "shippingTable": {
+      "method": "Versandart",
+      "price": "Preis nach Gewicht",
+      "freeAbove": "Kostenlos ab",
+      "lead": "Lieferung",
+      "upTo": "bis {kg} kg",
+      "anyWeight": "ohne Limit",
+      "free": "kostenlos",
+      "days": "{min}–{max} Werktage",
+      "caption": "Übersicht der Versandarten"
+    },
+    "withdrawalForm": {
+      "downloadPdf": "Formular herunterladen (PDF)",
+      "print": "Zum Drucken öffnen"
+    },
+    "downloadPdf": "Als PDF herunterladen"
+  },
+  "dataRequest": {
+    "email": "E-Mail",
+    "emailHint": "Verwenden Sie die E-Mail-Adresse aus Ihrer Bestellung oder Anfrage — danach suchen wir Ihre Daten.",
+    "kind": "Art des Antrags",
+    "kinds": {
+      "ACCESS": "Auskunft (Kopie der über mich gespeicherten Daten)",
+      "ERASURE": "Löschung (Recht auf Vergessenwerden)",
+      "RECTIFICATION": "Berichtigung unrichtiger Daten"
+    },
+    "message": "Ergänzende Angaben",
+    "optional": "(freiwillig)",
+    "messageHint": "Zum Beispiel die Bestellnummer oder was genau berichtigt werden soll.",
+    "submit": "Antrag senden",
+    "done": "Wir haben Ihren Antrag erhalten und antworten innerhalb von 30 Tagen an diese E-Mail-Adresse; bei einer Löschung bitten wir zuvor um Bestätigung.",
+    "privacyNote": "Die Formulardaten verwenden wir ausschließlich zur Bearbeitung dieses Antrags und zu deren Nachweis.",
+    "errors": {
+      "email": "Geben Sie eine gültige E-Mail-Adresse wie name@beispiel.de ein.",
+      "tooMany": "Von dieser Adresse haben wir heute bereits drei Anträge erhalten. Bitte warten Sie auf unsere Antwort oder schreiben Sie uns eine E-Mail."
+    }
+  },
+  "errorPage": {
+    "title": "Etwas ist schiefgelaufen",
+    "body": "Wir haben den Fehler protokolliert und kümmern uns darum. Laden Sie die Seite erneut; besteht das Problem weiter, schreiben oder rufen Sie uns an und nennen Sie den Fehlercode.",
+    "reference": "Fehlercode",
+    "retry": "Erneut versuchen",
+    "home": "Zur Startseite"
+  }
+}

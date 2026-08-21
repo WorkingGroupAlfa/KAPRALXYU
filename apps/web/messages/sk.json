@@ -1,0 +1,890 @@
+{
+  "common": {
+    "siteName": "Karpan",
+    "tagline": "Klimatizácie, tepelné čerpadlá a vykurovanie s montážou",
+    "skipToContent": "Preskočiť na obsah",
+    "close": "Zavrieť",
+    "open": "Otvoriť",
+    "menu": "Menu",
+    "loading": "Načítava sa…",
+    "back": "Späť",
+    "more": "Viac",
+    "less": "Menej",
+    "yes": "Áno",
+    "no": "Nie",
+    "withVat": "s DPH",
+    "withoutVat": "bez DPH",
+    "phoneHours": "Po–Pi 8:00–17:00",
+    "callUs": "Zavolajte nám",
+    "call": "Zavolať",
+    "home": "Domov",
+    "breadcrumbs": "Navigácia",
+    "priceMode": "Zobrazenie cien",
+    "lowestPrice30d": "Najnižšia cena za posledných 30 dní"
+  },
+  "topbar": {
+    "regionLabel": "Doručenie, montáž a kontakt",
+    "freeShippingAbove": "Doprava zdarma nad {amount}",
+    "freeShippingNone": "Doprava podľa hmotnosti",
+    "installationRegion": "Montáž: {region}"
+  },
+  "nav": {
+    "catalog": "Katalóg",
+    "installation": "Montáž",
+    "guides": "Poradňa",
+    "contact": "Kontakt",
+    "cart": "Košík",
+    "search": "Hľadať",
+    "searchPlaceholder": "Hľadať produkt, značku alebo SKU",
+    "language": "Jazyk",
+    "languageCurrent": "Aktuálny jazyk: {locale}",
+    "mainNavigation": "Hlavná navigácia",
+    "cartItems": "{count, plural, =0 {Košík je prázdny} =1 {1 položka v košíku} few {# položky v košíku} other {# položiek v košíku}}",
+    "mobileNavigation": "Mobilná navigácia"
+  },
+  "locales": {
+    "sk": "Slovenčina",
+    "en": "English",
+    "de": "Deutsch",
+    "uk": "Ukrajinčina"
+  },
+  "localeBanner": {
+    "title": "Táto stránka je dostupná aj v jazyku {language}.",
+    "switch": "Prepnúť na {language}",
+    "dismiss": "Zostať v slovenčine",
+    "region": "Ponuka jazyka"
+  },
+  "home": {
+    "heroTitle": "Klimatizácia, ktorá sedí na vašu miestnosť",
+    "heroSubtitle": "Zadajte plochu a my vypočítame potrebný výkon. Bez hádania, bez zbytočne predimenzovaného zariadenia.",
+    "calculator": {
+      "area": "Plocha miestnosti (m²)",
+      "roomType": "Typ miestnosti",
+      "insulation": "Zateplenie",
+      "submit": "Vypočítať výkon",
+      "empty": "Vyplňte tri polia vľavo. Výpočet trvá sekundu.",
+      "resultLabel": "odporúčaný výkon",
+      "resultFor": "Odporúčaný výkon pre {area} m² · {roomType} · {insulation}",
+      "showAll": "Zobraziť všetkých {count} modelov",
+      "roomTypes": {
+        "living": "Obývačka",
+        "bedroom": "Spálňa",
+        "office": "Kancelária",
+        "attic": "Podkrovie",
+        "server": "Serverovňa"
+      },
+      "insulationLevels": {
+        "new": "Novostavba",
+        "insulated": "Zateplený dom",
+        "uninsulated": "Nezateplený dom"
+      },
+      "areaError": "Zadajte plochu od 5 do 200 m². Väčšie priestory riešime individuálne po telefóne.",
+      "error": "Výpočet sa nepodaril. Skúste to prosím znova alebo nám zavolajte.",
+      "noMatch": "Pre tento výkon nemáme skladom vhodný model. Zavolajte nám, navrhneme riešenie."
+    },
+    "axis": {
+      "cooling": "chladenie",
+      "heating": "vykurovanie",
+      "label": "Kategórie podľa režimu: od chladenia po vykurovanie",
+      "browse": "Prezrieť ponuku"
+    },
+    "inStock": {
+      "title": "Skladom, doručíme do 48 hodín",
+      "subtitle": "Reálny stav skladu, aktualizovaný každú hodinu.",
+      "all": "Všetko skladom"
+    },
+    "installation": {
+      "title": "Montáž vykonáva certifikovaná firma",
+      "body": "Chladiaci okruh smie otvárať len technik s certifikátom na F-plyny. Naše tímy majú certifikát a montáž vám vypočítame vopred — vrátane materiálu.",
+      "steps": {
+        "1": "Obhliadka alebo konzultácia po telefóne",
+        "2": "Presná cenová ponuka vrátane materiálu",
+        "3": "Montáž za 4–6 hodín, jeden pracovný deň",
+        "4": "Odovzdanie, zaškolenie a záručný list"
+      },
+      "cta": "Objednať obhliadku",
+      "mapCaption": "Servisná zóna: montáž a servis do 48 hodín"
+    },
+    "trust": {
+      "years": "rokov na trhu",
+      "installs": "dokončených montáží",
+      "fgas": "Certifikát na F-plyny",
+      "service": "Servis do 48 h v celom kraji"
+    },
+    "guides": {
+      "title": "Skôr než si vyberiete",
+      "all": "Všetky návody",
+      "eyebrow": "Návod",
+      "read": "Čítať návod"
+    },
+    "catalogCta": "Prejsť do katalógu"
+  },
+  "footer": {
+    "company": "Predávajúci",
+    "legal": "Informácie",
+    "help": "Pomoc a kontakt",
+    "ico": "IČO",
+    "dic": "DIČ",
+    "icDph": "IČ DPH",
+    "registry": "Zapísaný v",
+    "supervisor": "Orgán dozoru",
+    "terms": "Obchodné podmienky",
+    "privacy": "Ochrana osobných údajov",
+    "complaints": "Reklamačný poriadok",
+    "shipping": "Doprava a platba",
+    "withdrawal": "Odstúpenie od zmluvy",
+    "cookies": "Cookies",
+    "cookieSettings": "Nastavenia cookies",
+    "accessibility": "Vyhlásenie o prístupnosti",
+    "odr": "Riešenie sporov (ARS)",
+    "contact": "Kontakt",
+    "copyright": "© {year} {company}. Všetky ceny sú uvedené s DPH.",
+    "reviewNotice": "Údaje predávajúceho budú doplnené pred spustením."
+  },
+  "notFound": {
+    "title": "Stránku sme nenašli",
+    "body": "Adresa neexistuje alebo bola presunutá. Skúste vyhľadávanie alebo pokračujte na hlavnú stránku.",
+    "home": "Na hlavnú stránku",
+    "search": "Vyhľadať produkt"
+  },
+  "uiKit": {
+    "title": "Knižnica komponentov",
+    "intro": "Interná stránka na klávesnicovú kontrolu primitív. Nie je indexovaná a v produkcii nie je dostupná."
+  },
+  "form": {
+    "required": "Povinný údaj",
+    "optional": "nepovinné",
+    "errorSummary": "Formulár obsahuje {count, plural, =1 {1 chybu} few {# chyby} other {# chýb}}"
+  },
+  "stock": {
+    "inStock": "{count, plural, =1 {Skladom 1 ks} few {Skladom # ks} other {Skladom # ks}}",
+    "delivery": "Doručenie {min}–{max} pracovné dni",
+    "backorder": "Na objednávku, {min}–{max} dní",
+    "service": "Termín do {min}–{max} dní",
+    "soldOut": "Vypredané"
+  },
+  "product": {
+    "forArea": "pre {min}–{max} m²",
+    "from": "od",
+    "notifyShort": "Upozorniť na naskladnenie",
+    "color": "Farba vnútornej jednotky",
+    "variant": "Prevedenie",
+    "recyclingFee": "Vrátane recyklačného poplatku {amount}",
+    "addToCart": "Pridať do košíka",
+    "priceWithInstallation": "Cena s montážou",
+    "orderWithInstallation": "Objednať s montážou",
+    "warrantyLine": "Záruka {years, plural, =1 {1 rok} few {# roky} other {# rokov}} pri montáži certifikovanou firmou",
+    "returnLine": "Vrátenie do 14 dní bez udania dôvodu",
+    "operatingRange": "Rozsah vonkajších teplôt",
+    "stickyBar": "Rýchly nákup",
+    "together": "Často kupujú spolu",
+    "alternatives": "Alternatívy s podobným výkonom",
+    "tabs": {
+      "description": "Popis",
+      "parameters": "Parametre",
+      "documents": "Dokumenty",
+      "installation": "Montáž",
+      "faq": "Otázky",
+      "reviews": "Recenzie ({count})"
+    },
+    "safety": {
+      "title": "Bezpečnostné informácie",
+      "body": "Zariadenie inštalujte a používajte podľa návodu výrobcu {brand}. Pred prvým spustením si prečítajte bezpečnostné pokyny; zásahy do chladiaceho okruhu smie vykonávať len certifikovaný technik.",
+      "importer": "Predajca a distribútor na Slovensku: {company}, {address}. Vyhlásenie o zhode a bezpečnostné upozornenia nájdete v záložke Dokumenty.",
+      "manufacturer": "Výrobca: {name}, {address}. Kontakt: {email}.",
+      "euResponsible": "Zodpovedná osoba v EÚ (nariadenie (EÚ) 2023/988): {name}, {address}. Kontakt: {email}.",
+      "manufacturerMissing": "Údaje o výrobcovi doplníme pred zverejnením produktu."
+    },
+    "warranty": {
+      "title": "Záruka a servis",
+      "legal": "Zákonná záruka pre spotrebiteľov je 24 mesiacov od prevzatia tovaru.",
+      "commercial": "Výrobca {brand} poskytuje pri montáži certifikovanou firmou a registrácii zariadenia predĺženú záruku {years, plural, =1 {1 rok} few {# roky} other {# rokov}}. Servis v našej servisnej zóne zabezpečíme do 48 hodín."
+    },
+    "documents": {
+      "DECLARATION_CONFORMITY": "Vyhlásenie o zhode (EÚ)",
+      "ENERGY_LABEL": "Energetický štítok",
+      "DATASHEET": "Informačný list výrobku",
+      "MANUAL": "Návod na obsluhu",
+      "none": "K tomuto produktu nie sú priložené dokumenty."
+    },
+    "fgas": "Toto zariadenie je predplnené chladivom {refrigerant}. Podľa nariadenia EÚ ho smie inštalovať len certifikovaná firma. Pri objednávke si vyberiete montáž od nás alebo zadáte číslo certifikátu vášho technika.",
+    "notify": {
+      "title": "Upozorniť na naskladnenie",
+      "body": "Zadajte e-mail a napíšeme vám hneď, ako bude model opäť skladom. Nižšie nájdete alternatívy s podobným výkonom.",
+      "email": "E-mail",
+      "submit": "Upozorniť na naskladnenie",
+      "done": "Hotovo. Na {email} pošleme správu, keď bude model skladom.",
+      "invalidEmail": "Zadajte platný e-mail v tvare meno@domena.sk.",
+      "emailPlaceholder": "meno@priklad.sk"
+    },
+    "gallery": {
+      "label": "Galéria produktu",
+      "slide": "Obrázok {index} z {count}",
+      "previous": "Predchádzajúci obrázok",
+      "next": "Nasledujúci obrázok",
+      "thumbnails": "Náhľady"
+    },
+    "attributeGroups": {
+      "general": "Základné údaje",
+      "power": "Výkon",
+      "efficiency": "Spotreba a účinnosť",
+      "noise": "Hluk",
+      "refrigerant": "Chladivo",
+      "dimensions": "Rozmery a hmotnosť",
+      "features": "Funkcie"
+    },
+    "attributes": {
+      "indoor_model": "Vnútorná jednotka",
+      "outdoor_model": "Vonkajšia jednotka",
+      "model": "Model",
+      "type": "Typ",
+      "cooling_capacity": "Chladiaci výkon (menovitý)",
+      "cooling_range": "Chladiaci výkon (rozsah)",
+      "heating_capacity": "Vykurovací výkon (menovitý)",
+      "heating_range": "Vykurovací výkon (rozsah)",
+      "heating_capacity_a7w35": "Vykurovací výkon A7/W35",
+      "heating_capacity_a-7w35": "Vykurovací výkon A−7/W35",
+      "recommended_area": "Odporúčaná plocha",
+      "energy_class_cooling": "Trieda účinnosti — chladenie",
+      "energy_class_heating": "Trieda účinnosti — vykurovanie",
+      "energy_class_35": "Trieda účinnosti pri 35 °C",
+      "energy_class_55": "Trieda účinnosti pri 55 °C",
+      "seer": "SEER",
+      "scop": "SCOP",
+      "scop_35": "SCOP pri 35 °C",
+      "scop_55": "SCOP pri 55 °C",
+      "max_flow_temp": "Max. teplota výstupnej vody",
+      "annual_consumption_cooling": "Ročná spotreba — chladenie",
+      "annual_consumption_heating": "Ročná spotreba — vykurovanie",
+      "noise_indoor_min": "Hlučnosť vnútornej jednotky (min.)",
+      "noise_indoor_max": "Hlučnosť vnútornej jednotky (max.)",
+      "noise_outdoor": "Hlučnosť vonkajšej jednotky",
+      "noise_outdoor_night": "Hlučnosť vonkajšej jednotky (nočný režim)",
+      "refrigerant_type": "Chladivo",
+      "refrigerant_gwp": "GWP chladiva",
+      "refrigerant_charge": "Náplň chladiva",
+      "co2_equivalent": "Ekvivalent CO₂",
+      "operating_range": "Rozsah vonkajších teplôt",
+      "max_pipe_length": "Max. dĺžka potrubia",
+      "max_height_diff": "Max. prevýšenie",
+      "indoor_dimensions": "Rozmery vnútornej jednotky (V × Š × H)",
+      "indoor_weight": "Hmotnosť vnútornej jednotky",
+      "outdoor_dimensions": "Rozmery vonkajšej jednotky (V × Š × H)",
+      "outdoor_weight": "Hmotnosť vonkajšej jednotky",
+      "inverter": "Invertor",
+      "wifi": "Wifi ovládanie",
+      "dehumidify": "Odvlhčovanie",
+      "timer": "Časovač",
+      "auto_restart": "Automatický reštart",
+      "filter": "Filtrácia",
+      "dhw": "Ohrev teplej vody",
+      "cooling": "Chladenie",
+      "load_capacity": "Nosnosť",
+      "arm_length": "Dĺžka ramena",
+      "material": "Materiál",
+      "weight": "Hmotnosť",
+      "pipe_length": "Dĺžka potrubia",
+      "pipe_diameters": "Priemery potrubia",
+      "cable": "Kábel",
+      "trunking": "Lišta",
+      "included_pipe_length": "Potrubie v cene",
+      "extra_metre_price": "Každý ďalší meter",
+      "duration": "Trvanie montáže",
+      "team": "Tím"
+    },
+    "reviews": {
+      "summary": "Priemerné hodnotenie {average, number, ::.0} z 5 na základe {count, plural, =1 {1 recenzie} few {# recenzií} other {# recenzií}} overených zákazníkov.",
+      "rating": "Hodnotenie {rating} z 5",
+      "verified": "Overený nákup"
+    }
+  },
+  "installation": {
+    "pipeLength": "Dĺžka potrubia",
+    "floor": "Poschodie",
+    "groundFloor": "Prízemie",
+    "drainage": "Odvod kondenzátu",
+    "condensatePump": "Čerpadlo kondenzátu",
+    "lines": {
+      "device": "Zariadenie",
+      "labour": "Montáž",
+      "materials": "Materiál",
+      "floor": "Práca vo výške",
+      "pump": "Čerpadlo kondenzátu"
+    },
+    "total": "Spolu s montážou",
+    "note": "Cena platí pre štandardnú montáž v servisnej zóne. Konečnú cenu potvrdíme po telefonickej konzultácii alebo obhliadke."
+  },
+  "cart": {
+    "title": "Košík",
+    "added": "Pridané do košíka",
+    "goToCart": "Do košíka",
+    "removed": "Položka odstránená",
+    "errors": {
+      "insufficientStock": "Toľko kusov nemáme skladom. Znížte množstvo alebo nám zavolajte.",
+      "generic": "Položku sa nepodarilo pridať. Obnovte stránku a skúste to znova."
+    },
+    "empty": {
+      "title": "Košík je prázdny",
+      "body": "Začnite kalkulačkou výkonu na hlavnej stránke alebo si prezrite katalóg.",
+      "cta": "Prejsť do katalógu"
+    },
+    "installationConfig": "Montáž vrátane materiálu: potrubie {pipe} m, poschodie {floor}",
+    "fgasLine": "Predplnené chladivom — pri objednávke si vyberiete montáž alebo zadáte certifikát technika.",
+    "recyclingFee": "recyklačný poplatok",
+    "summary": "Zhrnutie objednávky",
+    "net": "Základ bez DPH",
+    "vat": "DPH {rate}",
+    "shipping": "Doprava",
+    "shippingAtCheckout": "podľa spôsobu doručenia",
+    "total": "Spolu",
+    "fgasNotice": "V košíku je zariadenie predplnené chladivom. V pokladni si vyberiete montáž od nás alebo zadáte číslo certifikátu vášho technika.",
+    "checkout": "Pokračovať k pokladni",
+    "trust": {
+      "returns": "Vrátenie do 14 dní",
+      "payment": "Bezpečná platba kartou alebo prevodom"
+    },
+    "continueShopping": "Pokračovať v nákupe",
+    "quantity": "Množstvo",
+    "decrease": "Znížiť množstvo",
+    "increase": "Zvýšiť množstvo",
+    "remove": "Odstrániť",
+    "recyclingFeeIncluded": "Vrátane recyklačného poplatku {amount}",
+    "recyclingFeeOfWhich": "z toho recyklačný poplatok",
+    "coupon": {
+      "have": "Mám zľavový kód",
+      "label": "Zľavový kód",
+      "placeholder": "napr. LETO10",
+      "apply": "Uplatniť",
+      "remove": "Odstrániť",
+      "applied": "Kód {code} bol uplatnený.",
+      "discount": "Zľava ({code})",
+      "freeShipping": "Doprava zdarma (kupón)",
+      "errors": {
+        "NOT_FOUND": "Tento kód nepoznáme alebo už neplatí.",
+        "EXPIRED": "Platnosť kódu ešte nezačala alebo už skončila.",
+        "EXHAUSTED": "Kód už bol vyčerpaný.",
+        "MIN_ORDER": "Košík nedosahuje minimálnu hodnotu pre tento kód.",
+        "NO_ELIGIBLE_LINES": "Kód sa nevzťahuje na položky v košíku.",
+        "INVALID_INPUT": "Zadajte zľavový kód.",
+        "EMPTY_CART": "Košík je prázdny.",
+        "RATE_LIMITED": "Priveľa pokusov. Skúste to o chvíľu."
+      }
+    }
+  },
+  "energy": {
+    "scale": "škála {top}–{bottom}",
+    "title": "Energetický štítok",
+    "scaleLabel": "Škála energetických tried",
+    "cooling": "chladenie",
+    "heating": "vykurovanie",
+    "labelPdf": "Energetický štítok EÚ",
+    "fichePdf": "Informačný list výrobku",
+    "missing": "dokument doplníme"
+  },
+  "compare": {
+    "title": "Porovnanie",
+    "add": "Porovnať",
+    "inList": "V porovnaní",
+    "added": "Pridané do porovnania",
+    "removed": "Odstránené z porovnania",
+    "full": "Porovnať môžete najviac {max} produkty naraz.",
+    "bar": "Porovnanie produktov",
+    "count": "{count} z {max} produktov",
+    "open": "Porovnať",
+    "clear": "Vyprázdniť porovnanie",
+    "empty": "Do porovnania zatiaľ nič nemáte. V katalógu kliknite na Porovnať pri produktoch, ktoré vás zaujímajú (najviac 4).",
+    "toCatalog": "Prejsť do katalógu",
+    "remove": "Odstrániť"
+  },
+  "catalog": {
+    "title": "Katalóg",
+    "metaDescription": "Klimatizácie, tepelné čerpadlá, vykurovanie, rekuperácia a ohrievače vody s montážou po celom Slovensku.",
+    "intro": "Vyberte kategóriu. Pri každom produkte uvádzame výkon, odporúčanú plochu, hlučnosť, energetickú triedu a reálny stav skladu.",
+    "aboutCategory": "O kategórii",
+    "subcategories": "Podkategórie",
+    "results": "{count, plural, =0 {Žiadne produkty} =1 {1 produkt} few {# produkty} other {# produktov}}",
+    "empty": {
+      "title": "Tejto kombinácii filtrov nezodpovedá žiadny produkt",
+      "body": "Skúste zrušiť niektorý filter alebo rozšíriť rozsah výkonu."
+    },
+    "faq": "Časté otázky",
+    "filters": {
+      "title": "Filtre",
+      "show": "Zobraziť {count, plural, =1 {1 produkt} few {# produkty} other {# produktov}}",
+      "reset": "Zrušiť filtre",
+      "capacity": "Výkon (kW)",
+      "availability": "Dostupnosť",
+      "inStockOnly": "Len skladom",
+      "price": "Cena (€)",
+      "from": "Od",
+      "to": "Do",
+      "brand": "Značka",
+      "energyClass": "Trieda účinnosti (chladenie)",
+      "noise": "Hlučnosť vnútornej jednotky",
+      "features": "Funkcie",
+      "inverter": "Invertor",
+      "wifi": "Wifi ovládanie"
+    },
+    "sort": {
+      "label": "Zoradiť",
+      "relevance": "Odporúčané",
+      "price-asc": "Od najlacnejších",
+      "price-desc": "Od najdrahších",
+      "efficiency": "Najúspornejšie",
+      "noise": "Najtichšie"
+    },
+    "pagination": {
+      "label": "Stránkovanie",
+      "previous": "Predchádzajúca strana",
+      "next": "Nasledujúca strana"
+    }
+  },
+  "search": {
+    "title": "Vyhľadávanie",
+    "titleFor": "Výsledky pre „{query}“",
+    "suggestions": "Návrhy",
+    "kind": {
+      "product": "Produkt",
+      "category": "Kategória",
+      "guide": "Návod"
+    },
+    "showAll": "Zobraziť všetky výsledky pre „{query}“",
+    "hint": "Zadajte názov produktu, značku, model alebo SKU. Diakritika nie je potrebná.",
+    "results": "{count, plural, =0 {Žiadne produkty} =1 {1 produkt} few {# produkty} other {# produktov}}",
+    "empty": {
+      "title": "Nič sme nenašli",
+      "body": "Skúste kratší výraz alebo číslo modelu (napr. FTXF35). Radi poradíme aj telefonicky.",
+      "cta": "Prejsť do katalógu"
+    }
+  },
+  "guides": {
+    "title": "Poradňa",
+    "metaDescription": "Návody a odpovede: ako vybrať klimatizáciu podľa m², koľko stojí montáž, čo znamenajú SEER a SCOP.",
+    "intro": "Odpovede na otázky, ktoré nám zákazníci kladú najčastejšie — pred kúpou aj po nej.",
+    "read": "Čítať návod",
+    "faq": "Časté otázky",
+    "relatedCategory": "Súvisiaca kategória",
+    "related": "Súvisiace návody",
+    "eyebrow": "Návod",
+    "products": "Odporúčané produkty"
+  },
+  "installationPage": {
+    "metaTitle": "Montáž klimatizácií a tepelných čerpadiel — certifikovaná firma",
+    "metaDescription": "Montáž split klimatizácií a tepelných čerpadiel certifikovanými technikmi na F-plyny. Cena vopred vrátane materiálu, termín do 10 dní, servis do 48 hodín.",
+    "title": "Montáž vykonáva certifikovaná firma",
+    "lead": "Chladiaci okruh smie otvárať len technik s certifikátom na F-plyny. Naše tímy majú certifikát a montáž vám vypočítame vopred — vrátane materiálu.",
+    "fgas": "Podľa nariadenia (EÚ) 2024/573 smie zariadenie predplnené fluórovaným chladivom uviesť do prevádzky len certifikovaná osoba. Preto pri každej objednávke split klimatizácie alebo tepelného čerpadla vyberáte: montáž od nás, číslo certifikátu vlastného technika alebo potvrdenie, že ste certifikovaná firma.",
+    "howTitle": "Ako montáž prebieha",
+    "stepDetails": {
+      "1": "Do 2 pracovných dní od objednávky vám zavoláme. Pri štandardnej montáži stačí konzultácia po telefóne, pri zložitejšej trase prídeme na obhliadku.",
+      "2": "Dostanete presnú cenu: zariadenie, práca, potrubie, konzola, odvod kondenzátu, prípadné čerpadlo alebo práca z plošiny. Bez položiek navyše po montáži.",
+      "3": "Dvaja technici osadia jednotky, natiahnu trasu, zvákuujú okruh a vykonajú tlakovú skúšku. Nábytok a podlahu chránime, odpad odvezieme.",
+      "4": "Spustíme zariadenie, ukážeme ovládanie a odovzdáme záručný list. Registráciu u výrobcu pre predĺženú záruku vybavíme za vás."
+    },
+    "pricesTitle": "Cenník montáže",
+    "pricesLead": "Rovnaké ceny vidíte v kalkulačke „Cena s montážou“ pri každom produkte.",
+    "prices": {
+      "item": "Položka",
+      "price": "Cena s DPH",
+      "base": "Štandardná montáž split klimatizácie do {metres} m potrubia",
+      "materials": "Materiál (potrubie, konzola, odvod kondenzátu, lišta)",
+      "extraMetre": "Každý ďalší meter trasy (práca + materiál)",
+      "floor": "Práca vo výške od {floor}. poschodia (plošina)",
+      "pump": "Čerpadlo kondenzátu vrátane montáže"
+    },
+    "pricesNote": "Montáž tepelných čerpadiel a multi-split systémov oceňujeme po obhliadke.",
+    "faqTitle": "Otázky k montáži",
+    "faq": {
+      "1": {
+        "q": "Ako dlho trvá montáž klimatizácie?",
+        "a": "Štandardná montáž nástennej jednotky trvá 4–6 hodín; hotovo je v ten istý deň. Multi-split alebo dlhšia trasa môže vyžadovať dva dni."
+      },
+      "2": {
+        "q": "Kedy môžete prísť?",
+        "a": "Bežne do 10 pracovných dní od objednávky, v sezóne (jún–august) do 3 týždňov. Presný termín dohodneme telefonicky."
+      },
+      "3": {
+        "q": "Potrebujem povolenie od bytového družstva alebo suseda?",
+        "a": "Pri umiestnení vonkajšej jednotky na fasádu bytového domu odporúčame súhlas správcu; radi vám pripravíme podklady (rozmery, hlučnosť, nákres). Na rodinnom dome povolenie nepotrebujete."
+      },
+      "4": {
+        "q": "Môžem si zariadenie kúpiť u vás a montáž urobiť s vlastným technikom?",
+        "a": "Áno. Pri objednávke zadáte číslo certifikátu na F-plyny vášho technika; bez neho zariadenie predplnené chladivom podľa nariadenia EÚ predať nemôžeme."
+      }
+    },
+    "form": {
+      "title": "Objednať obhliadku",
+      "lead": "Vyplňte kontakt a zavoláme vám do 2 pracovných dní. Obhliadka v servisnej zóne je zdarma."
+    }
+  },
+  "contactPage": {
+    "title": "Kontakt",
+    "metaDescription": "Zavolajte nám Po–Pi 8:00–17:00 alebo si objednajte spätné zavolanie. Poradíme s výberom výkonu, montážou aj servisom.",
+    "lead": "Najrýchlejšie poradíme po telefóne. Ak sa vám teraz nehodí volať, nechajte nám číslo a čas — zavoláme my.",
+    "phoneNote": "Po–Pi 8:00–17:00, mimo hodín nechajte odkaz alebo napíšte e-mail.",
+    "emailNote": "Odpovedáme do jedného pracovného dňa.",
+    "hoursNote": "Servisná linka pre existujúcich zákazníkov funguje aj v sobotu 8:00–12:00.",
+    "callback": {
+      "title": "Zavoláme vám",
+      "lead": "Vyberte si čas, ktorý vám vyhovuje. Volá technik, nie call centrum."
+    }
+  },
+  "forms": {
+    "name": "Meno a priezvisko",
+    "phone": "Telefón",
+    "phoneHint": "Termín montáže a detaily si dohodneme telefonicky, preto ho potrebujeme.",
+    "email": "E-mail",
+    "city": "Mesto alebo obec",
+    "message": "Správa",
+    "optional": "nepovinné",
+    "privacyNote": "Údaje použijeme len na vybavenie vašej požiadavky. Viac v zásadách ochrany osobných údajov.",
+    "errors": {
+      "name": "Zadajte meno a priezvisko (aspoň 2 znaky).",
+      "phone": "Zadajte telefón v tvare +421 9xx xxx xxx alebo 09xx xxx xxx.",
+      "email": "Zadajte platný e-mail v tvare meno@domena.sk.",
+      "city": "Zadajte mesto alebo obec, aby sme vedeli, či ste v servisnej zóne.",
+      "area": "Zadajte plochu od 5 do 1000 m²."
+    },
+    "callback": {
+      "done": "Ďakujeme. Zavoláme vám vo zvolenom čase.",
+      "timeWindow": "Kedy vám môžeme zavolať",
+      "windows": {
+        "anytime": "Kedykoľvek Po–Pi 8:00–17:00",
+        "morning": "Ráno 8:00–10:00",
+        "midday": "Doobeda 10:00–13:00",
+        "afternoon": "Poobede 13:00–17:00"
+      },
+      "submit": "Zavolajte mi"
+    },
+    "visit": {
+      "done": "Ďakujeme. Ozveme sa do 2 pracovných dní a dohodneme termín obhliadky.",
+      "area": "Plocha miestnosti / domu",
+      "buildingType": "Typ objektu",
+      "building": {
+        "flat": "Byt",
+        "house": "Rodinný dom",
+        "office": "Kancelária / prevádzka",
+        "other": "Iné"
+      },
+      "messagePlaceholder": "Napríklad: 3. poschodie bez výťahu, vonkajšia jednotka na balkón, dve miestnosti.",
+      "submit": "Objednať obhliadku"
+    },
+    "phonePlaceholder": "+421 9xx xxx xxx"
+  },
+  "checkout": {
+    "title": "Pokladňa",
+    "lead": "Nakupujete ako hosť — bez registrácie. Stav objednávky sledujete cez odkaz v e-maile.",
+    "emptyTitle": "Košík je prázdny",
+    "emptyBody": "Do pokladne sa dostanete po pridaní tovaru do košíka.",
+    "toCatalog": "Prejsť do katalógu",
+    "progress": "Kroky objednávky",
+    "optional": "nepovinné",
+    "steps": {
+      "contact": "Kontakt",
+      "delivery": "Doručenie",
+      "installation": "Montáž",
+      "payment": "Platba",
+      "summary": "Zhrnutie"
+    },
+    "summary": {
+      "title": "Zhrnutie objednávky",
+      "installation": "Montáž vrátane materiálu",
+      "recyclingFee": "Recyklačný poplatok",
+      "shipping": "Doprava",
+      "paymentFee": "Poplatok za platbu",
+      "net": "Základ bez DPH",
+      "vat": "DPH {rate}",
+      "total": "Spolu",
+      "recyclingFeeOfWhich": "z toho recyklačný poplatok",
+      "discount": "Zľava ({code})"
+    },
+    "fields": {
+      "email": "E-mail",
+      "phone": "Telefón",
+      "phoneHint": "Termín doručenia a montáže potvrdzujeme telefonicky, preto ho potrebujeme.",
+      "firstName": "Meno",
+      "lastName": "Priezvisko",
+      "street": "Ulica",
+      "streetNo": "Číslo",
+      "city": "Mesto / obec",
+      "postalCode": "PSČ",
+      "country": "Krajina",
+      "countrySK": "Slovensko",
+      "addressNote": "Poznámka pre kuriéra",
+      "addressNotePlaceholder": "Napríklad: 2. poschodie, zvonček Novák",
+      "note": "Poznámka k objednávke",
+      "notePlaceholder": "Napríklad: preferovaný termín montáže, prístup na balkón."
+    },
+    "b2b": {
+      "toggle": "Nakupujem na firmu (IČO)",
+      "ico": "IČO",
+      "lookup": "Doplniť z registra",
+      "lookupDone": "Údaje z registra doplnené.",
+      "lookupNotFound": "Firmu s týmto IČO sme v registri nenašli. Vyplňte údaje ručne.",
+      "lookupUnavailable": "Registrový vyhľadávač zatiaľ nie je pripojený — vyplňte prosím údaje ručne.",
+      "companyName": "Obchodné meno",
+      "dic": "DIČ",
+      "icDph": "IČ DPH",
+      "icDphHint": "Pri platnom IČ DPH z inej krajiny EÚ fakturujeme bez DPH (prenesenie daňovej povinnosti)."
+    },
+    "shipping": {
+      "title": "Spôsob doručenia",
+      "none": "Pre tento košík nemáme dostupný spôsob doručenia. Zavolajte nám, vyriešime to individuálne.",
+      "free": "Zdarma",
+      "pickupPoint": "Výdajné miesto",
+      "pickupPointHint": "Napíšte názov alebo adresu výdajného miesta Packeta (napr. „Z-BOX Bratislava, Ružinovská 1“).",
+      "pickupPointPlaceholder": "Z-BOX Bratislava, Ružinovská 1"
+    },
+    "billing": {
+      "same": "Fakturačná adresa je rovnaká ako doručovacia"
+    },
+    "fgas": {
+      "notice": "V košíku je zariadenie predplnené chladivom. Podľa nariadenia (EÚ) 2024/573 ho smie uviesť do prevádzky len certifikovaná osoba — vyberte prosím jednu z možností. Bez výberu objednávku nedokončíme.",
+      "legend": "Kto vykoná montáž",
+      "ours": "Montáž od nás",
+      "oursBody": "Certifikovaný tím, termín do 10 pracovných dní, cena vrátane materiálu podľa kalkulačky.",
+      "oursSchedule": "Termín montáže dohodneme telefonicky do 2 pracovných dní od objednávky.",
+      "own": "Mám vlastného certifikovaného technika",
+      "ownBody": "Zadajte číslo certifikátu na F-plyny vášho technika alebo firmy.",
+      "certNumber": "Číslo certifikátu na F-plyny",
+      "certHint": "Napríklad SZ CHKT 0123/2021. Nájdete ho na certifikáte technika alebo v registri SZ CHKT.",
+      "business": "Sme certifikovaná firma",
+      "businessBody": "Potvrdzujem, že naša firma je držiteľom certifikátu na F-plyny a zariadenie uvedie do prevádzky sama. Zadajte číslo certifikátu firmy.",
+      "businessDisabled": "Dostupné pri nákupe na firmu (zaškrtnite „Nakupujem na firmu“ a vyplňte IČO).",
+      "businessCertNumber": "Číslo certifikátu firmy na F-plyny"
+    },
+    "payment": {
+      "legend": "Spôsob platby",
+      "noFee": "bez poplatku",
+      "limit": "Dobierka je možná do {max}.",
+      "methods": {
+        "stripe": {
+          "title": "Kartou online (Visa, Mastercard, Apple Pay, Google Pay)",
+          "body": "Bezpečná platba cez Stripe. Údaje karty zadávate priamo banke, my ich nevidíme."
+        },
+        "bank_transfer": {
+          "title": "Bankový prevod",
+          "body": "Pošleme vám údaje na úhradu s QR kódom. Tovar expedujeme po pripísaní platby (zvyčajne do 1–2 dní)."
+        },
+        "cod": {
+          "title": "Dobierka",
+          "body": "Zaplatíte kuriérovi pri prevzatí, v hotovosti alebo kartou."
+        },
+        "comgate": {
+          "title": "Bankové tlačidlá (TatraPay, VÚB, SLSP)",
+          "body": "Okamžitá platba cez internet banking."
+        }
+      }
+    },
+    "terms": {
+      "accept": "Súhlasím s <terms>obchodnými podmienkami</terms> a beriem na vedomie <withdrawal>poučenie o práve odstúpiť od zmluvy</withdrawal> a <privacy>zásady ochrany osobných údajov</privacy>.",
+      "required": "Bez súhlasu s obchodnými podmienkami objednávku nedokončíme.",
+      "serviceStart": "Objednaním montáže výslovne žiadate o začatie poskytovania služby; po jej úplnom poskytnutí právo na odstúpenie od zmluvy o službe zaniká. Právo vrátiť tovar do 14 dní tým nie je dotknuté.",
+      "marketing": "Chcem dostávať tipy na údržbu a ponuky e-mailom (max. 1× mesačne, odhlásenie kedykoľvek)."
+    },
+    "submit": "Objednať s povinnosťou platby",
+    "submitHint": "Spolu {total} s DPH",
+    "trust": {
+      "returns": "Vrátenie do 14 dní",
+      "payment": "Bezpečná platba"
+    },
+    "backToCart": "Späť do košíka",
+    "errors": {
+      "INVALID_INPUT": "Skontrolujte prosím označené polia.",
+      "EMPTY_CART": "Košík je prázdny — pridajte tovar a skúste to znova.",
+      "INSTALL_CHOICE_REQUIRED": "Vyberte, kto vykoná montáž zariadenia predplneného chladivom.",
+      "SHIPPING_UNAVAILABLE": "Zvolený spôsob doručenia už nie je dostupný. Vyberte iný.",
+      "PAYMENT_UNAVAILABLE": "Zvolený spôsob platby nie je pre túto objednávku dostupný.",
+      "INSUFFICIENT_STOCK": "Položku {detail} už nemáme skladom v požadovanom množstve. Upravte košík.",
+      "PAYMENT_FAILED": "Platbu sa nepodarilo založiť ({detail}). Skúste iný spôsob platby alebo nám zavolajte.",
+      "RATE_LIMITED": "Príliš veľa pokusov o objednávku z tejto adresy. Počkajte pár minút a skúste to znova, alebo nám zavolajte.",
+      "COUPON_EXHAUSTED": "Zľavový kód už bol vyčerpaný. Odstráňte ho v košíku a objednávku odošlite znova."
+    },
+    "fieldErrors": {
+      "generic": "Skontrolujte hodnotu.",
+      "email": "Zadajte platný e-mail v tvare meno@domena.sk.",
+      "phone": "Zadajte telefón v tvare +421 9xx xxx xxx alebo 09xx xxx xxx.",
+      "firstName": "Zadajte meno (aspoň 2 znaky).",
+      "lastName": "Zadajte priezvisko (aspoň 2 znaky).",
+      "street": "Zadajte ulicu.",
+      "streetNo": "Zadajte číslo domu.",
+      "city": "Zadajte mesto alebo obec.",
+      "postalCode": "Zadajte PSČ v tvare 841 04.",
+      "companyName": "Zadajte obchodné meno firmy.",
+      "ico": "IČO má 8 číslic.",
+      "dic": "DIČ má 10 číslic.",
+      "icDph": "IČ DPH má tvar SK + 10 číslic.",
+      "shippingMethodKey": "Vyberte spôsob doručenia.",
+      "pickupPointName": "Zadajte výdajné miesto.",
+      "installChoice": "Vyberte, kto vykoná montáž.",
+      "installChoiceBusiness": "Možnosť „Sme certifikovaná firma“ je dostupná len pri nákupe na firmu s vyplneným IČO.",
+      "installerCertNumber": "Zadajte číslo certifikátu (napr. SZ CHKT 0123/2021).",
+      "paymentProvider": "Vyberte spôsob platby.",
+      "termsAccepted": "Bez súhlasu s obchodnými podmienkami objednávku nedokončíme."
+    },
+    "placeholders": {
+      "certNumber": "SZ CHKT 0123/2021",
+      "phone": "+421 9xx xxx xxx",
+      "postalCode": "841 04",
+      "vatId": "SK1234567890",
+      "email": "meno@priklad.sk"
+    }
+  },
+  "thankYou": {
+    "metaTitle": "Objednávka {orderNumber}",
+    "orderNumber": "Objednávka {orderNumber}",
+    "checkingTitle": "Overujeme platbu",
+    "checkingBody": "Čakáme na potvrdenie od banky. Zvyčajne to trvá pár sekúnd; stránku nemusíte obnovovať.",
+    "paidTitle": "Ďakujeme, objednávku sme prijali",
+    "receivedTitle": "Ďakujeme, objednávku sme prijali",
+    "emailSent": "Potvrdenie sme poslali na {email}.",
+    "bank": {
+      "title": "Údaje na úhradu",
+      "body": "Objednávku expedujeme po pripísaní platby. Prosíme o úhradu do {days} dní.",
+      "amount": "Suma",
+      "variableSymbol": "Variabilný symbol",
+      "holder": "Príjemca",
+      "dueAt": "Splatnosť",
+      "qrLater": "Platbu zadajte v internetbankingu podľa údajov vyššie (IBAN, suma a variabilný symbol)."
+    },
+    "cod": "Zaplatíte {amount} kuriérovi pri prevzatí (hotovosť alebo karta).",
+    "install": {
+      "OUR_INSTALLATION": "Montáž vykoná náš certifikovaný tím. Do 2 pracovných dní vám zavoláme kvôli termínu.",
+      "OWN_CERTIFIED_INSTALLER": "Montáž: vlastný certifikovaný technik, číslo certifikátu {cert}.",
+      "CERTIFIED_BUSINESS": "Montáž: potvrdili ste, že ste certifikovaná firma na F-plyny."
+    },
+    "itemsTitle": "Položky",
+    "shipping": "Doprava",
+    "paymentFee": "Poplatok za platbu",
+    "vat": "DPH {rate}",
+    "reverseCharge": "Prenesenie daňovej povinnosti — DPH odvádza odberateľ.",
+    "total": "Spolu",
+    "deliveryTitle": "Doručenie",
+    "questions": "Otázky k objednávke? Zavolajte",
+    "backHome": "Späť na hlavnú stránku",
+    "polling": "Overujeme platbu…",
+    "failed": "Platba neprebehla. Skúste to znova z e-mailu s potvrdením objednávky alebo nám zavolajte — objednávku vám podržíme.",
+    "timeout": "Potvrdenie od banky ešte neprišlo. Hneď ako príde, pošleme vám e-mail; stránku môžete zavrieť.",
+    "recyclingFeeOfWhich": "z toho recyklačný poplatok",
+    "invoice": {
+      "issued": "Faktúra č. {number} bola vystavená a poslali sme vám ju e-mailom.",
+      "download": "Stiahnuť faktúru (PDF)"
+    },
+    "discount": "Zľava ({code})"
+  },
+  "payment": {
+    "metaTitle": "Platba za objednávku {orderNumber}",
+    "orderNumber": "Objednávka {orderNumber}",
+    "title": "Platba kartou",
+    "body": "Suma na úhradu {amount}. Údaje karty zadávate v zabezpečenom okne banky (Stripe), my ich nevidíme.",
+    "notConfigured": "Platba kartou zatiaľ nie je zapnutá. Vráťte sa do pokladne a zvoľte iný spôsob platby.",
+    "loadError": "Platobný formulár sa nepodarilo načítať. Skontrolujte pripojenie a obnovte stránku.",
+    "genericError": "Platba neprebehla. Skúste to znova alebo použite inú kartu.",
+    "loading": "Načítavame platobný formulár…",
+    "pay": "Zaplatiť {amount}",
+    "secure": "Platbu spracúva Stripe (PCI DSS Level 1). Podporujeme Visa, Mastercard, Apple Pay a Google Pay."
+  },
+  "consent": {
+    "title": "Cookies a súkromie",
+    "body": "Nevyhnutné cookies zabezpečujú fungovanie obchodu (košík, jazyk, platba). Analytické a marketingové cookies používame iba s vaším súhlasom — kým sa nerozhodnete, nič také sa nenačíta. Rozhodnutie zmeníte kedykoľvek v päte stránky.",
+    "policyLink": "Zásady používania cookies",
+    "acceptAll": "Prijať všetko",
+    "rejectAll": "Odmietnuť všetko",
+    "settings": "Nastavenia",
+    "saveChoice": "Uložiť výber",
+    "dialogTitle": "Nastavenia cookies",
+    "dialogBody": "Vyberte, ktoré kategórie povolíte. Nepovinné kategórie sú predvolene vypnuté; výber platí 12 mesiacov alebo do zmeny zásad.",
+    "categories": {
+      "NECESSARY": {
+        "label": "Nevyhnutné",
+        "description": "Košík, jazyk, zabezpečenie platby a uloženie vášho rozhodnutia o cookies. Bez nich obchod nefunguje, preto sa nedajú vypnúť."
+      },
+      "FUNCTIONAL": {
+        "label": "Funkčné",
+        "description": "Pohodlie navyše, napríklad vložené mapy alebo videá tretích strán. Momentálne žiadne cookies tretích strán nepoužívame."
+      },
+      "ANALYTICS": {
+        "label": "Analytické",
+        "description": "Anonymná štatistika návštevnosti (Google Analytics 4), aby sme vedeli, čo zlepšiť. Načíta sa až po vašom súhlase."
+      },
+      "MARKETING": {
+        "label": "Marketingové",
+        "description": "Meranie konverzií reklamy (Google Ads). Načíta sa až po súhlase; bez neho nie je reklama personalizovaná."
+      }
+    },
+    "version": "Verzia zásad {version}.",
+    "showList": "Zobraziť cookies ({count})",
+    "hideList": "Skryť zoznam",
+    "noneInCategory": "V tejto kategórii momentálne nepoužívame žiadne cookies.",
+    "alwaysOn": "Vždy zapnuté"
+  },
+  "legal": {
+    "eyebrow": "Právne informácie",
+    "updated": "Aktualizované {date}",
+    "version": "Verzia {version}",
+    "toc": "Obsah dokumentu",
+    "otherDocuments": "Ďalšie dokumenty",
+    "titles": {
+      "terms": "Obchodné podmienky",
+      "privacy": "Ochrana osobných údajov",
+      "complaints": "Reklamačný poriadok",
+      "shipping": "Doprava a platba",
+      "withdrawal": "Odstúpenie od zmluvy",
+      "cookies": "Zásady používania cookies",
+      "accessibility": "Vyhlásenie o prístupnosti",
+      "disputes": "Riešenie sporov"
+    },
+    "cookieTable": {
+      "name": "Názov",
+      "category": "Kategória",
+      "purpose": "Účel",
+      "provider": "Poskytovateľ",
+      "lifetime": "Životnosť",
+      "firstParty": "tento web",
+      "caption": "Prehľad cookies"
+    },
+    "shippingTable": {
+      "method": "Spôsob",
+      "price": "Cena podľa hmotnosti",
+      "freeAbove": "Zdarma od",
+      "lead": "Dodanie",
+      "upTo": "do {kg} kg",
+      "anyWeight": "bez limitu",
+      "free": "zdarma",
+      "days": "{min}–{max} prac. dní",
+      "caption": "Prehľad spôsobov doručenia"
+    },
+    "withdrawalForm": {
+      "downloadPdf": "Stiahnuť formulár (PDF)",
+      "print": "Otvoriť na tlač"
+    },
+    "downloadPdf": "Stiahnuť ako PDF"
+  },
+  "dataRequest": {
+    "email": "E-mail",
+    "emailHint": "Použite e-mail, ktorý ste zadali pri objednávke alebo dopyte — podľa neho údaje vyhľadáme.",
+    "kind": "Typ žiadosti",
+    "kinds": {
+      "ACCESS": "Prístup k údajom (kópia toho, čo o mne evidujete)",
+      "ERASURE": "Výmaz údajov (právo na zabudnutie)",
+      "RECTIFICATION": "Oprava nesprávnych údajov"
+    },
+    "message": "Doplňujúce informácie",
+    "optional": "(nepovinné)",
+    "messageHint": "Napríklad číslo objednávky alebo čo presne treba opraviť.",
+    "submit": "Odoslať žiadosť",
+    "done": "Žiadosť sme prijali. Odpovieme na uvedený e-mail najneskôr do 30 dní; pri výmaze vás vopred požiadame o potvrdenie.",
+    "privacyNote": "Údaje z formulára použijeme výlučne na vybavenie tejto žiadosti a preukázanie jej vybavenia.",
+    "errors": {
+      "email": "Zadajte platný e-mail v tvare meno@domena.sk.",
+      "tooMany": "Z tejto adresy sme dnes prijali už tri žiadosti. Počkajte na odpoveď alebo nám napíšte e-mail."
+    }
+  },
+  "errorPage": {
+    "title": "Niečo sa pokazilo",
+    "body": "Chybu sme zaznamenali a pozrieme sa na ňu. Skúste stránku načítať znova; ak problém pretrváva, napíšte nám alebo zavolajte a uveďte kód chyby.",
+    "reference": "Kód chyby",
+    "retry": "Skúsiť znova",
+    "home": "Na hlavnú stránku"
+  }
+}

@@ -1,0 +1,55 @@
+# Local infrastructure for development only. Production uses managed Postgres and S3-compatible storage.
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: karpan-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: karpan
+      POSTGRES_PASSWORD: karpan
+      POSTGRES_DB: karpan
+    ports:
+      - "5432:5432"
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U karpan -d karpan"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  minio:
+    image: minio/minio:latest
+    container_name: karpan-minio
+    restart: unless-stopped
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: karpan
+      MINIO_ROOT_PASSWORD: karpan-secret
+    ports:
+      - "9000:9000"
+      - "9001:9001"
+    volumes:
+      - minio-data:/data
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  # One-shot job: creates the media bucket and makes it publicly readable for next/image.
+  minio-init:
+    image: minio/mc:latest
+    depends_on:
+      minio:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+      mc alias set local http://minio:9000 karpan karpan-secret &&
+      mc mb --ignore-existing local/karpan-media &&
+      mc anonymous set download local/karpan-media
+      "
+
+volumes:
+  pg-data:
+  minio-data:

@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+"""Download the brand fonts from Google Fonts and subset them for the storefront (see apps/web/src/fonts/README.md).
+Dev tooling only — not part of the runtime. Requires: pip install fonttools brotli
+"""
+import os, re, subprocess, sys, tempfile, urllib.request
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT = os.path.join(ROOT, 'apps', 'web', 'src', 'fonts')
+FONTS = [
+    ('archivo-600', 'Archivo:wght@600'),
+    ('archivo-700', 'Archivo:wght@700'),
+    ('source-sans-3-400', 'Source+Sans+3:wght@400'),
+    ('source-sans-3-600', 'Source+Sans+3:wght@600'),
+    ('source-sans-3-700', 'Source+Sans+3:wght@700'),
+    ('ibm-plex-mono-400', 'IBM+Plex+Mono:wght@400'),
+]
+# Latin, Latin-1, Latin Extended-A (sk/cs/de/hu/pl), carons/accents, punctuation, €, sub/superscripts, arrows, math.
+UNICODES = (
+    'U+0020-007E,U+00A0-00FF,U+0100-017F,U+02C6,U+02C7,U+02D8-02DD,U+2013-2014,U+2018-201A,U+201C-201E,'
+    'U+2020-2022,U+2026,U+2030,U+2039-203A,U+2044,U+2074,U+2080-2089,U+20AC,U+2113,U+2116,U+2122,U+2126,'
+    'U+2190-2199,U+2212,U+2215,U+2248,U+2260,U+2264-2265,U+FB01-FB02'
+)
+
+def css(url: str) -> str:
+    req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})  # bare UA → full TTF
+    return urllib.request.urlopen(req).read().decode()
+
+def main() -> None:
+    os.makedirs(OUT, exist_ok=True)
+    with tempfile.TemporaryDirectory() as tmp:
+        for name, family in FONTS:
+            urls = re.findall(r'url\(([^)]+\.ttf)\)', css(f'https://fonts.googleapis.com/css2?family={family}'))
+            if not urls:
+                sys.exit(f'no TTF for {family}')
+            ttf = os.path.join(tmp, f'{name}.ttf')
+            open(ttf, 'wb').write(urllib.request.urlopen(urls[0]).read())
+            out = os.path.join(OUT, f'{name}.woff2')
+            subprocess.run(['pyftsubset', ttf, f'--unicodes={UNICODES}', '--flavor=woff2', '--layout-features=*',
+                            '--no-hinting', '--desubroutinize', f'--output-file={out}'], check=True)
+            print(name, os.path.getsize(out), 'bytes')
+
+if __name__ == '__main__':
+    main()

@@ -1,0 +1,45 @@
+{
+  "name": "@karpan/db",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    }
+  },
+  "scripts": {
+    "build": "prisma generate && tsc -p tsconfig.build.json",
+    "dev": "tsc -p tsconfig.build.json --watch --preserveWatchOutput",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "lint": "eslint src prisma",
+    "generate": "prisma generate",
+    "migrate:dev": "node ../../scripts/with-env.mjs prisma migrate dev",
+    "migrate:deploy": "node ../../scripts/with-env.mjs prisma migrate deploy",
+    "migrate:status": "node ../../scripts/with-env.mjs prisma migrate status",
+    "migrate:diff": "prisma migrate diff --from-migrations prisma/migrations --to-schema-datamodel prisma/schema.prisma --script",
+    "seed": "node ../../scripts/with-env.mjs tsx prisma/seed/index.ts",
+    "studio": "node ../../scripts/with-env.mjs prisma studio"
+  },
+  "dependencies": {
+    "@karpan/shared": "workspace:*",
+    "@prisma/client": "6.19.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "9.39.5",
+    "@types/node": "26.2.0",
+    "eslint": "9.39.5",
+    "prisma": "6.19.3",
+    "tsx": "4.23.12",
+    "typescript": "5.9.3",
+    "typescript-eslint": "8.67.0",
+    "argon2": "0.45.1"
+  },
+  "files": [
+    "dist",
+    "prisma/schema.prisma"
+  ]
+}

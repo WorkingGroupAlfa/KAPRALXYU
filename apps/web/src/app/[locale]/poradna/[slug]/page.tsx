@@ -1,0 +1,140 @@
+import type { Metadata } from 'next';
+import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
+import { notFound } from 'next/navigation';
+import { getPathname } from '@/i18n/navigation';
+import type { Locale } from '@/i18n/routing';
+import { categoryHref, getCategoryByKey } from '@/lib/catalog/tree';
+import { getAllGuidePaths, getPageBySlug, listGuides } from '@/lib/content/pages';
+import { getCategoryHighlights } from '@/lib/catalog/products';
+import { ProductCard } from '@/components/catalog/product-card';
+import { buildEntityAlternates } from '@/lib/seo/alternates';
+import { breadcrumbJsonLd, faqJsonLd } from '@/lib/seo/jsonld';
+import { Breadcrumbs } from '@/components/catalog/breadcrumbs';
+import { FaqAccordion } from '@/components/catalog/faq-accordion';
+import { AlternateLinksProvider } from '@/components/layout/alternate-links';
+import { JsonLd } from '@/components/seo/json-ld';
+
+// ISR: segment config must be a literal (Next.js static analysis).
+export const revalidate = 3600;
+
+/** Prerender all guides per locale (see the product page for why: middleware rewrite + ISR). */
+export async function generateStaticParams(): Promise<Array<{ locale: string; slug: string }>> {
+  try {
+    const paths = await getAllGuidePaths();
+    return paths.flatMap((p) =>
+      Object.entries(p.paths).flatMap(([locale, path]) => {
+        const slug = path?.split('/').pop();
+        return slug ? [{ locale, slug }] : [];
+      }),
+    );
+  } catch {
+    return [];
+  }
+}
+
+type Props = { params: Promise<{ locale: Locale; slug: string }> };
+
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale, slug } = await params;
+  const page = await getPageBySlug(slug, locale, 'GUIDE');
+  if (!page) return {};
+  return {
+    title: page.metaTitle ?? page.title,
+    description: page.metaDescription ?? page.excerpt ?? undefined,
+    alternates: buildEntityAlternates(page.pathsByLocale, locale),
+    robots: page.noIndex ? { index: false, follow: true } : { index: true, follow: true },
+    openGraph: {
+      title: page.metaTitle ?? page.title,
+      description: page.metaDescription ?? page.excerpt ?? undefined,
+      type: 'article',
+      locale,
+    },
+  };
+}
+
+export default async function GuidePage({ params }: Props) {
+  const { locale, slug } = await params;
+  setRequestLocale(locale);
+  const page = await getPageBySlug(slug, locale, 'GUIDE');
+  if (!page) notFound();
+  const t = await getTranslations('guides');
+  const tc = await getTranslations('common');
+  const format = await getFormatter();
+  const related = page.relatedCategoryKey ? await getCategoryByKey(page.relatedCategoryKey) : null;
+  const relatedHref = related ? categoryHref(related, locale) : null;
+  const products = related ? await getCategoryHighlights(related, locale, 3) : [];
+  const others = (await listGuides(locale)).filter((g) => g.id !== page.id).slice(0, 3);
+  const crumbs = [
+    { name: tc('home'), href: getPathname({ href: '/', locale }) },
+    { name: t('title'), href: getPathname({ href: '/poradna', locale }) },
+    { name: page.title, href: page.href },
+  ];
+
+  return (
+    <AlternateLinksProvider links={page.pathsByLocale}>
+      <article className="container-content py-8 md:py-12">
+        <JsonLd data={[breadcrumbJsonLd(crumbs), faqJsonLd(page.faq)]} />
+        <Breadcrumbs items={crumbs} />
+        <header className="mt-4 max-w-[46rem]">
+          <h1>{page.title}</h1>
+          {page.publishedAt ? (
+            <p className="mt-3 text-sm text-steel">
+              <time dateTime={page.publishedAt}>
+                {format.dateTime(new Date(page.publishedAt), 'long')}
+              </time>
+            </p>
+          ) : null}
+        </header>
+        <div
+          className="mt-8 max-w-[68ch] [&_h2]:mb-3 [&_h2]:mt-10 [&_h3]:mb-2 [&_h3]:mt-6 [&_li]:mt-1 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mt-4 [&_table]:mt-4 [&_ul]:list-disc [&_ul]:pl-6"
+          dangerouslySetInnerHTML={{ __html: page.bodyHtml }}
+        />
+        {page.faq.length ? (
+          <div className="mt-12 max-w-[46rem]">
+            <FaqAccordion items={page.faq} title={t('faq')} />
+          </div>
+        ) : null}
+        {relatedHref && related ? (
+          <div className="mt-12 max-w-[46rem] rounded border border-border bg-surface p-5">
+            <p className="eyebrow">{t('relatedCategory')}</p>
+            <a
+              href={relatedHref}
+              className="mt-2 inline-block font-display text-xl font-semibold no-underline hover:underline"
+            >
+              {related.translations[locale]?.name}
+            </a>
+          </div>
+        ) : null}
+        {products.length ? (
+          <section className="mt-12" aria-labelledby="guide-products-title">
+            <h2 id="guide-products-title">{t('products')}</h2>
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {products.map((p) => (
+                <li key={p.id}>
+                  <ProductCard product={p} className="h-full" />
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+        {others.length ? (
+          <section className="mt-12" aria-labelledby="guide-related-title">
+            <h2 id="guide-related-title">{t('related')}</h2>
+            <ul className="mt-4 grid gap-4 md:grid-cols-3">
+              {others.map((g) => (
+                <li key={g.id}>
+                  <a
+                    href={g.href}
+                    className="block rounded border border-border p-4 font-semibold no-underline hover:border-ink"
+                  >
+                    {g.title}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
+      </article>
+    </AlternateLinksProvider>
+  );
+}

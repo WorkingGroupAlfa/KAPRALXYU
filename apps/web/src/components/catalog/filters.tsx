@@ -1,0 +1,387 @@
+'use client';
+
+import * as React from 'react';
+import { SlidersHorizontal, X } from 'lucide-react';
+import { useTranslations } from 'next-intl';
+import { usePathname, useRouter } from 'next/navigation';
+import type { EnergyClass } from '@karpan/db';
+import { cn } from '@/lib/cn';
+import { serializeFilters, SORT_OPTIONS, type ListingFilters } from '@/lib/catalog/filters';
+import type { ListingResult } from '@/lib/catalog/products';
+import { Button } from '@/components/ui/button';
+import { Sheet } from '@/components/ui/sheet';
+import { energyClassLabel } from './energy-label';
+
+/**
+ * The only client island on category pages. Every change is written to the URL
+ * (router.replace) and the server re-renders the listing — no client-side data fetching.
+ */
+
+interface FiltersProps {
+  filters: ListingFilters;
+  facets: ListingResult['facets'];
+  total: number;
+}
+
+const KW_STEPS = [
+  { min: 2, max: 3, label: '2–3 kW' },
+  { min: 3, max: 4, label: '3–4 kW' },
+  { min: 4, max: 6, label: '4–6 kW' },
+  { min: 6, max: 10, label: '6–10 kW' },
+] as const;
+
+const NOISE_STEPS = [20, 22, 25, 30] as const;
+
+export function Filters(props: FiltersProps) {
+  const t = useTranslations('catalog.filters');
+  const [open, setOpen] = React.useState(false);
+  const activeCount = countActive(props.filters);
+  return (
+    <>
+      {/* Desktop: sidebar */}
+      <aside className="hidden lg:block" aria-label={t('title')}>
+        <FilterForm {...props} />
+      </aside>
+      {/* Mobile: button + sheet */}
+      <div className="flex min-w-0 flex-wrap items-center gap-2 lg:hidden">
+        <Button
+          variant="secondary"
+          size="md"
+          onClick={() => setOpen(true)}
+          aria-haspopup="dialog"
+          aria-expanded={open}
+        >
+          <SlidersHorizontal className="size-4" aria-hidden="true" strokeWidth={1.5} />
+          {t('title')}
+          {activeCount > 0 ? (
+            <span className="data rounded bg-frost px-1.5 text-xs text-paper">{activeCount}</span>
+          ) : null}
+        </Button>
+        <SortSelect filters={props.filters} className="ml-auto min-w-0" />
+        <Sheet
+          open={open}
+          onOpenChange={setOpen}
+          title={t('title')}
+          side="bottom"
+          footer={
+            <Button fullWidth onClick={() => setOpen(false)}>
+              {t('show', { count: props.total })}
+            </Button>
+          }
+        >
+          <FilterForm {...props} />
+        </Sheet>
+      </div>
+    </>
+  );
+}
+
+function countActive(f: ListingFilters): number {
+  return [
+    f.kw,
+    f.price,
+    f.brand?.length,
+    f.class?.length,
+    f.noise,
+    f.stock,
+    f.inverter,
+    f.wifi,
+    f.refrigerant,
+  ].filter(Boolean).length;
+}
+
+function useApply() {
+  const router = useRouter();
+  const pathname = usePathname();
+  return React.useCallback(
+    (next: Partial<ListingFilters>) => {
+      const qs = serializeFilters({ ...next, page: 1 });
+      router.replace(`${pathname}${qs}`, { scroll: false });
+    },
+    [router, pathname],
+  );
+}
+
+export function SortSelect({
+  filters,
+  className,
+}: {
+  filters: ListingFilters;
+  className?: string;
+}) {
+  const t = useTranslations('catalog.sort');
+  const apply = useApply();
+  const id = React.useId();
+  return (
+    <div className={cn('flex min-w-0 items-center gap-2', className)}>
+      <label htmlFor={id} className="shrink-0 text-sm text-steel">
+        {t('label')}
+      </label>
+      <select
+        id={id}
+        value={filters.sort}
+        onChange={(e) => apply({ ...filters, sort: e.target.value as ListingFilters['sort'] })}
+        className="h-10 min-w-0 max-w-full rounded border border-border-strong bg-paper px-2 text-base"
+      >
+        {SORT_OPTIONS.map((o) => (
+          <option key={o} value={o}>
+            {t(o)}
+          </option>
+        ))}
+      </select>
+    </div>
+  );
+}
+
+function FilterForm({ filters, facets }: FiltersProps) {
+  const t = useTranslations('catalog.filters');
+  const apply = useApply();
+  const set = (patch: Partial<ListingFilters>) => apply({ ...filters, ...patch });
+  const activeCount = countActive(filters);
+
+  const toggleIn = <T extends string>(list: T[] | undefined, value: T): T[] | undefined => {
+    const current = list ?? [];
+    const next = current.includes(value) ? current.filter((v) => v !== value) : [...current, value];
+    return next.length ? next : undefined;
+  };
+
+  return (
+    <form className="flex flex-col gap-6" onSubmit={(e) => e.preventDefault()}>
+      {activeCount > 0 ? (
+        <button
+          type="button"
+          onClick={() => apply({ sort: filters.sort })}
+          className="inline-flex items-center gap-1 self-start text-sm font-semibold hover:underline"
+        >
+          <X className="size-4" aria-hidden="true" strokeWidth={1.5} />
+          {t('reset')} ({activeCount})
+        </button>
+      ) : null}
+
+      {facets.kwRange ? (
+        <fieldset className="flex flex-col gap-2">
+          <legend className="mb-2 text-sm font-semibold">{t('capacity')}</legend>
+          {KW_STEPS.filter(
+            (s) => facets.kwRange && s.max >= facets.kwRange.min && s.min <= facets.kwRange.max,
+          ).map((s) => {
+            const checked = filters.kw?.min === s.min && filters.kw?.max === s.max;
+            return (
+              <label
+                key={s.label}
+                className="flex min-h-10 cursor-pointer items-center gap-2 text-base"
+              >
+                <input
+                  type="radio"
+                  name="kw"
+                  checked={checked}
+                  onChange={() => set({ kw: checked ? undefined : { min: s.min, max: s.max } })}
+                  onClick={() => checked && set({ kw: undefined })}
+                  className="size-5 shrink-0 accent-frost"
+                />
+                <span className="data">{s.label}</span>
+              </label>
+            );
+          })}
+        </fieldset>
+      ) : null}
+
+      <fieldset className="flex flex-col gap-2">
+        <legend className="mb-2 text-sm font-semibold">{t('availability')}</legend>
+        <label className="flex min-h-10 cursor-pointer items-center gap-2 text-base">
+          <input
+            type="checkbox"
+            checked={Boolean(filters.stock)}
+            onChange={(e) => set({ stock: e.target.checked ? true : undefined })}
+            className="size-5 shrink-0 accent-frost"
+          />
+          {t('inStockOnly')}
+        </label>
+      </fieldset>
+
+      {facets.priceRange ? (
+        <fieldset className="flex flex-col gap-2">
+          <legend className="mb-2 text-sm font-semibold">{t('price')}</legend>
+          <div className="flex items-center gap-2">
+            <PriceInput
+              label={t('from')}
+              placeholder={String(facets.priceRange.min)}
+              value={filters.price?.min ?? ''}
+              min={facets.priceRange.min}
+              max={facets.priceRange.max}
+              onCommit={(v) =>
+                set({
+                  price: {
+                    min: v ?? facets.priceRange!.min,
+                    max: filters.price?.max ?? facets.priceRange!.max,
+                  },
+                })
+              }
+            />
+            <span aria-hidden="true">–</span>
+            <PriceInput
+              label={t('to')}
+              placeholder={String(facets.priceRange.max)}
+              value={filters.price?.max ?? ''}
+              min={facets.priceRange.min}
+              max={facets.priceRange.max}
+              onCommit={(v) =>
+                set({
+                  price: {
+                    min: filters.price?.min ?? facets.priceRange!.min,
+                    max: v ?? facets.priceRange!.max,
+                  },
+                })
+              }
+            />
+          </div>
+        </fieldset>
+      ) : null}
+
+      {facets.brands.length > 1 ? (
+        <fieldset className="flex flex-col gap-2">
+          <legend className="mb-2 text-sm font-semibold">{t('brand')}</legend>
+          {facets.brands.map((b) => (
+            <label
+              key={b.slug}
+              className="flex min-h-10 cursor-pointer items-center gap-2 text-base"
+            >
+              <input
+                type="checkbox"
+                checked={filters.brand?.includes(b.slug) ?? false}
+                onChange={() => set({ brand: toggleIn(filters.brand, b.slug) })}
+                className="size-5 shrink-0 accent-frost"
+              />
+              {b.name} <span className="data text-sm text-steel">({b.count})</span>
+            </label>
+          ))}
+        </fieldset>
+      ) : null}
+
+      {facets.classes.length > 1 ? (
+        <fieldset className="flex flex-col gap-2">
+          <legend className="mb-2 text-sm font-semibold">{t('energyClass')}</legend>
+          {facets.classes.map((c) => (
+            <label
+              key={c.value}
+              className="flex min-h-10 cursor-pointer items-center gap-2 text-base"
+            >
+              <input
+                type="checkbox"
+                checked={filters.class?.includes(c.value as never) ?? false}
+                onChange={() =>
+                  set({
+                    class: toggleIn(
+                      filters.class as EnergyClass[] | undefined,
+                      c.value,
+                    ) as ListingFilters['class'],
+                  })
+                }
+                className="size-5 shrink-0 accent-frost"
+              />
+              <span className="data">{energyClassLabel(c.value)}</span>{' '}
+              <span className="data text-sm text-steel">({c.count})</span>
+            </label>
+          ))}
+        </fieldset>
+      ) : null}
+
+      <fieldset className="flex flex-col gap-2">
+        <legend className="mb-2 text-sm font-semibold">{t('noise')}</legend>
+        {NOISE_STEPS.map((n) => (
+          <label key={n} className="flex min-h-10 cursor-pointer items-center gap-2 text-base">
+            <input
+              type="radio"
+              name="noise"
+              checked={filters.noise === n}
+              onChange={() => set({ noise: n })}
+              onClick={() => filters.noise === n && set({ noise: undefined })}
+              className="size-5 shrink-0 accent-frost"
+            />
+            <span className="data">≤ {n} dB</span>
+          </label>
+        ))}
+      </fieldset>
+
+      <fieldset className="flex flex-col gap-2">
+        <legend className="mb-2 text-sm font-semibold">{t('features')}</legend>
+        <label className="flex min-h-10 cursor-pointer items-center gap-2 text-base">
+          <input
+            type="checkbox"
+            checked={Boolean(filters.inverter)}
+            onChange={(e) => set({ inverter: e.target.checked ? true : undefined })}
+            className="size-5 shrink-0 accent-frost"
+          />
+          {t('inverter')}
+        </label>
+        <label className="flex min-h-10 cursor-pointer items-center gap-2 text-base">
+          <input
+            type="checkbox"
+            checked={Boolean(filters.wifi)}
+            onChange={(e) => set({ wifi: e.target.checked ? true : undefined })}
+            className="size-5 shrink-0 accent-frost"
+          />
+          {t('wifi')}
+        </label>
+        {facets.refrigerants.length > 1
+          ? facets.refrigerants.map((r) => (
+              <label
+                key={r.value}
+                className="flex min-h-10 cursor-pointer items-center gap-2 text-base"
+              >
+                <input
+                  type="radio"
+                  name="refrigerant"
+                  checked={filters.refrigerant === r.value}
+                  onChange={() => set({ refrigerant: r.value })}
+                  onClick={() => filters.refrigerant === r.value && set({ refrigerant: undefined })}
+                  className="size-5 shrink-0 accent-frost"
+                />
+                <span className="data">{r.value}</span>
+              </label>
+            ))
+          : null}
+      </fieldset>
+    </form>
+  );
+}
+
+function PriceInput({
+  label,
+  placeholder,
+  value,
+  min,
+  max,
+  onCommit,
+}: {
+  label: string;
+  placeholder: string;
+  value: number | '';
+  min: number;
+  max: number;
+  onCommit: (value: number | undefined) => void;
+}) {
+  const [local, setLocal] = React.useState(String(value));
+  React.useEffect(() => setLocal(String(value)), [value]);
+  const commit = () => {
+    const n = local === '' ? undefined : Number(local);
+    if (n !== undefined && (Number.isNaN(n) || n < 0)) return;
+    onCommit(n);
+  };
+  return (
+    <label className="flex flex-1 flex-col gap-1 text-sm text-steel">
+      {label}
+      <input
+        type="number"
+        inputMode="numeric"
+        min={min}
+        max={max}
+        placeholder={placeholder}
+        value={local}
+        onChange={(e) => setLocal(e.target.value)}
+        onBlur={commit}
+        onKeyDown={(e) => e.key === 'Enter' && commit()}
+        className="h-10 w-full rounded border border-border-strong bg-paper px-2 text-base text-ink data"
+      />
+    </label>
+  );
+}

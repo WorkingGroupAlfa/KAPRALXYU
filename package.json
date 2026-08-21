@@ -1,0 +1,32 @@
+{
+  "name": "karpan-store",
+  "private": true,
+  "version": "0.1.0",
+  "packageManager": "pnpm@11.22.0",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10"
+  },
+  "scripts": {
+    "dev": "pnpm -r --filter ./packages/* build && pnpm -r --parallel --filter ./apps/* dev",
+    "dev:web": "pnpm --filter @karpan/web dev",
+    "dev:api": "pnpm --filter @karpan/api dev",
+    "build": "pnpm -r --filter ./packages/* build && pnpm -r --filter ./apps/* build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "format": "prettier --write \"**/*.{ts,tsx,json,md,css,mjs}\"",
+    "db:generate": "pnpm --filter @karpan/db generate",
+    "db:migrate": "pnpm --filter @karpan/db migrate:dev",
+    "db:migrate:diff": "pnpm --filter @karpan/db migrate:diff",
+    "db:deploy": "pnpm --filter @karpan/db migrate:deploy",
+    "db:seed": "pnpm --filter @karpan/db seed",
+    "db:studio": "pnpm --filter @karpan/db studio",
+    "db:backup": "node scripts/backup-db.mjs",
+    "infra:up": "docker compose up -d",
+    "infra:down": "docker compose down"
+  },
+  "devDependencies": {
+    "prettier": "3.9.6",
+    "typescript": "5.9.3"
+  }
+}
