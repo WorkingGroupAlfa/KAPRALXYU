@@ -25,7 +25,6 @@ projects:
               pnpm --filter @karpan/web build
             startCommand: pnpm --filter @karpan/web start
             healthCheckPath: /api/health
-            maxShutdownDelaySeconds: 30
             envVars:
               - key: NODE_ENV
                 value: production
@@ -86,7 +85,6 @@ projects:
               pnpm --filter @karpan/api build
             startCommand: pnpm --filter @karpan/api start
             healthCheckPath: /health
-            maxShutdownDelaySeconds: 30
             envVars:
               - key: NODE_ENV
                 value: production
