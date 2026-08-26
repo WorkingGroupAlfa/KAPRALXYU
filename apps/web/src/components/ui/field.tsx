@@ -53,7 +53,7 @@ export function useControlProps(props: {
 
 export interface FieldProps {
   label: React.ReactNode;
-  /** Explanation under the label, e.g. why we need a phone number. */
+  /** Explanation under the control, e.g. why we need a phone number. */
   hint?: React.ReactNode;
   /** Error text: explains the cause and how to fix it. */
   error?: React.ReactNode;
@@ -96,12 +96,12 @@ export function Field({
             <span className="ml-1 font-normal text-steel">({optionalLabel})</span>
           ) : null}
         </label>
+        {children}
         {hint ? (
           <p id={hintId} className="text-sm text-steel">
             {hint}
           </p>
         ) : null}
-        {children}
         {error ? (
           <p id={errorId} className="flex items-start gap-1.5 text-sm text-error" role="alert">
             <CircleAlert className="mt-0.5 size-4 shrink-0" aria-hidden="true" strokeWidth={1.5} />

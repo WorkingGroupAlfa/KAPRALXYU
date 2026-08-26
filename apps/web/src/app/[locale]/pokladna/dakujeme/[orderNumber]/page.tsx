@@ -76,8 +76,12 @@ export default async function ThankYouPage({ params, searchParams }: Props) {
         <p className="eyebrow">{t('orderNumber', { orderNumber: order.orderNumber })}</p>
         {online && awaiting ? (
           <>
-            <h1 className="mt-2 flex items-center gap-3">
-              <Clock className="size-8 text-steel" aria-hidden="true" strokeWidth={1.5} />
+            <h1 className="mt-2 flex items-start gap-3">
+              <Clock
+                className="mt-1 size-8 shrink-0 text-steel"
+                aria-hidden="true"
+                strokeWidth={1.5}
+              />
               {t('checkingTitle')}
             </h1>
             <p className="mt-3 text-steel">{t('checkingBody')}</p>
@@ -85,8 +89,12 @@ export default async function ThankYouPage({ params, searchParams }: Props) {
           </>
         ) : (
           <>
-            <h1 className="mt-2 flex items-center gap-3">
-              <CheckCircle2 className="size-8 text-success" aria-hidden="true" strokeWidth={1.5} />
+            <h1 className="mt-2 flex items-start gap-3">
+              <CheckCircle2
+                className="mt-1 size-8 shrink-0 text-success"
+                aria-hidden="true"
+                strokeWidth={1.5}
+              />
               {paid ? t('paidTitle') : t('receivedTitle')}
             </h1>
             <p className="mt-3 text-steel">{t('emailSent', { email: order.email })}</p>
@@ -137,13 +145,13 @@ export default async function ThankYouPage({ params, searchParams }: Props) {
         ) : null}
 
         {order.paymentProvider === 'cod' ? (
-          <p className="mt-6 rounded border border-border bg-surface p-4 text-sm">
+          <p className="mt-6 w-full max-w-none rounded border border-border bg-surface p-4 text-sm">
             {t('cod', { amount: money(order.totalCents) })}
           </p>
         ) : null}
 
         {order.invoiceNumber ? (
-          <p className="mt-6 rounded border border-border bg-surface p-4 text-sm">
+          <p className="mt-6 w-full max-w-none rounded border border-border bg-surface p-4 text-sm">
             {t('invoice.issued', { number: order.invoiceNumber })}{' '}
             <a
               href={`/api/orders/${order.orderNumber}/invoice?t=${encodeURIComponent(token ?? '')}`}
@@ -155,7 +163,7 @@ export default async function ThankYouPage({ params, searchParams }: Props) {
         ) : null}
 
         {order.installChoice ? (
-          <p className="mt-6 rounded border border-border bg-surface p-4 text-sm">
+          <p className="mt-6 w-full max-w-none rounded border border-border bg-surface p-4 text-sm">
             {order.installChoice === 'OUR_INSTALLATION'
               ? t('install.OUR_INSTALLATION')
               : order.installChoice === 'OWN_CERTIFIED_INSTALLER'
@@ -170,7 +178,7 @@ export default async function ThankYouPage({ params, searchParams }: Props) {
           </h2>
           <ul className="mt-3 divide-y divide-border border-y border-border text-sm">
             {order.items.map((i) => (
-              <li key={`${i.sku}-${i.name}`} className="flex justify-between gap-4 py-2">
+              <li key={`${i.sku}-${i.name}`} className="flex max-w-none justify-between gap-4 py-2">
                 <span>
                   {i.name}
                   <span className="data block text-xs text-steel">
@@ -219,7 +227,7 @@ export default async function ThankYouPage({ params, searchParams }: Props) {
               <dt>{t('total')}</dt>
               <dd className="font-display text-xl tabular-nums">{money(order.totalCents)}</dd>
             </div>
-            <p className="text-right text-xs text-steel">{tc('withVat')}</p>
+            <p className="max-w-none text-right text-xs text-steel">{tc('withVat')}</p>
           </dl>
         </section>
 

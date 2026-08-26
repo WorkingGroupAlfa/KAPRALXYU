@@ -203,8 +203,8 @@ export default async function CategoryPage({ params, searchParams }: Props) {
               </ul>
             ) : (
               <div className="mt-10 rounded border border-border p-8 text-center">
-                <p className="font-semibold">{t('empty.title')}</p>
-                <p className="mt-2 text-steel">{t('empty.body')}</p>
+                <p className="mx-auto font-semibold">{t('empty.title')}</p>
+                <p className="mx-auto mt-2 text-steel">{t('empty.body')}</p>
                 <a href={currentHref} className="mt-4 inline-block font-semibold">
                   {t('filters.reset')}
                 </a>

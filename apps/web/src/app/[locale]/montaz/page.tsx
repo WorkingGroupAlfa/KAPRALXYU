@@ -114,8 +114,8 @@ export default async function InstallationPage({ params }: Props) {
             <FaqAccordion items={faq} title={t('faqTitle')} />
           </div>
         </div>
-        <aside className="lg:col-span-5">
-          <div className="rounded border border-border p-5 lg:sticky lg:top-24">
+        <aside className="min-w-0 lg:col-span-5">
+          <div className="rounded border border-border p-5">
             <h2 className="text-xl">{t('form.title')}</h2>
             <p className="mb-5 mt-1 text-sm text-steel">{t('form.lead')}</p>
             <SiteVisitForm />
