@@ -6,11 +6,11 @@ import { useTranslations } from 'next-intl';
 import { usePathname, useRouter } from 'next/navigation';
 import type { EnergyClass } from '@karpan/db';
 import { cn } from '@/lib/cn';
+import { energyClassLabel } from '@/lib/catalog/energy-class';
 import { serializeFilters, SORT_OPTIONS, type ListingFilters } from '@/lib/catalog/filters';
 import type { ListingResult } from '@/lib/catalog/products';
 import { Button } from '@/components/ui/button';
 import { Sheet } from '@/components/ui/sheet';
-import { energyClassLabel } from './energy-label';
 
 /**
  * The only client island on category pages. Every change is written to the URL

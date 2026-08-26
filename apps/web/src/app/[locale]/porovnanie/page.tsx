@@ -3,8 +3,8 @@ import { getFormatter, getMessages, getTranslations, setRequestLocale } from 'ne
 import { getPathname } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { getProductDetailsByIds } from '@/lib/catalog/products';
+import { energyClassLabel } from '@/lib/catalog/energy-class';
 import { buildAlternates } from '@/lib/seo/alternates';
-import { energyClassLabel } from '@/components/catalog/energy-label';
 import { MediaImage } from '@/components/catalog/media-image';
 import { StockStatus } from '@/components/catalog/stock-status';
 import { CompareRemoveButton } from './remove-button';

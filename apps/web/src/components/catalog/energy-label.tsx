@@ -5,22 +5,11 @@ import { Download, FileText } from 'lucide-react';
 import { useFormatter, useTranslations } from 'next-intl';
 import type { EnergyClass } from '@karpan/db';
 import { cn } from '@/lib/cn';
+import { energyClassLabel } from '@/lib/catalog/energy-class';
 import { Badge } from '@/components/ui/badge';
 import { Dialog } from '@/components/ui/dialog';
 import type { DocumentDto } from '@/lib/catalog/products';
 
-const CLASS_LABEL: Record<EnergyClass, string> = {
-  APPP: 'A+++',
-  APP: 'A++',
-  AP: 'A+',
-  A: 'A',
-  B: 'B',
-  C: 'C',
-  D: 'D',
-  E: 'E',
-  F: 'F',
-  G: 'G',
-};
 const SCALE: EnergyClass[] = ['APPP', 'APP', 'AP', 'A', 'B', 'C', 'D'];
 
 /** Regulated EU label colours (Reg. 626/2011 scale) — the one place outside the axis where colour is semantic. */
@@ -37,10 +26,6 @@ const LABEL_COLOURS: Record<EnergyClass, string> = {
   G: '#ED1C24',
 };
 
-export function energyClassLabel(cls: EnergyClass): string {
-  return CLASS_LABEL[cls];
-}
-
 /** Compact badge for listing cards (non-interactive). */
 export function EnergyClassBadge({
   cooling,
@@ -54,9 +39,9 @@ export function EnergyClassBadge({
   if (!cooling && !heating) return null;
   return (
     <Badge variant="outline" data className={cn('gap-1.5', className)}>
-      {cooling ? <span>{CLASS_LABEL[cooling]}</span> : null}
+      {cooling ? <span>{energyClassLabel(cooling)}</span> : null}
       {cooling && heating ? <span className="text-steel">/</span> : null}
-      {heating ? <span>{CLASS_LABEL[heating]}</span> : null}
+      {heating ? <span>{energyClassLabel(heating)}</span> : null}
     </Badge>
   );
 }
@@ -106,12 +91,12 @@ export function EnergyLabel({
         aria-expanded={open}
       >
         <span className="data font-medium">
-          {cooling ? CLASS_LABEL[cooling] : null}
+          {cooling ? energyClassLabel(cooling) : null}
           {cooling && heating ? <span className="text-steel"> / </span> : null}
-          {heating ? CLASS_LABEL[heating] : null}
+          {heating ? energyClassLabel(heating) : null}
         </span>
         <span className="text-steel">
-          {t('scale', { top: CLASS_LABEL[top], bottom: CLASS_LABEL[bottom] })}
+          {t('scale', { top: energyClassLabel(top), bottom: energyClassLabel(bottom) })}
         </span>
       </button>
 
@@ -134,7 +119,7 @@ export function EnergyLabel({
                     className="data flex h-7 items-center rounded-r px-2 text-sm font-semibold text-ink"
                     style={{ width: `${width}%`, background: LABEL_COLOURS[cls] }}
                   >
-                    {CLASS_LABEL[cls]}
+                    {energyClassLabel(cls)}
                   </span>
                   {isCooling || isHeating ? (
                     <span className="data text-xs text-steel">
