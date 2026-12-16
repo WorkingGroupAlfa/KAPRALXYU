@@ -24,6 +24,8 @@ const nextConfig: NextConfig = {
     '/**': [
       './demo-db.tar.gz',
       '../../node_modules/.pnpm/@electric-sql+pglite@*/node_modules/@electric-sql/pglite/dist/**',
+      // Prisma's query compiler (engineType = "client") loads this WASM at runtime.
+      '../../node_modules/.pnpm/@prisma+client@*/node_modules/.prisma/client/**',
     ],
   },
   poweredByHeader: false,
