@@ -24,7 +24,7 @@
     "db:backup": "node scripts/backup-db.mjs",
     "infra:up": "docker compose up -d",
     "infra:down": "docker compose down",
-    "build:demo": "pnpm -r --filter ./packages/* build && pnpm --filter @karpan/db exec tsx prisma/demo/build-snapshot.ts ../../apps/web/demo-db.tar.gz && pnpm --filter @karpan/web build"
+    "build:demo": "pnpm -r --filter './packages/*' build && pnpm --filter @karpan/db exec tsx prisma/demo/build-snapshot.ts ../../apps/web/demo-db.tar.gz && pnpm --filter @karpan/web build"
   },
   "devDependencies": {
     "prettier": "3.9.6",
