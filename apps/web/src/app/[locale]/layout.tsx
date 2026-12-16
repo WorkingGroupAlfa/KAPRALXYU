@@ -13,6 +13,7 @@ import type { LocaleBannerMessages } from '@/components/layout/locale-suggest-ba
 import { DeferredIslands } from '@/components/layout/deferred-islands';
 import { SkipLink } from '@/components/layout/skip-link';
 import { Topbar } from '@/components/layout/topbar';
+import { DemoNotice } from '@/components/layout/demo-notice';
 import { JsonLd } from '@/components/seo/json-ld';
 import { ConsentModeDefault } from '@/components/consent/consent-mode-default';
 import { ConsentProvider } from '@/components/consent/consent-provider';
@@ -99,6 +100,7 @@ export default async function LocaleLayout({
           <ConsentProvider policyVersion={policyVersion} gtmId={gtmId}>
             <PriceModeProvider>
               <SkipLink />
+              <DemoNotice />
               <Topbar />
               <Header phone={phone} />
               <main id="main" tabIndex={-1} className="flex-1 focus:outline-none">

@@ -886,5 +886,8 @@
     "reference": "Fehlercode",
     "retry": "Erneut versuchen",
     "home": "Zur Startseite"
+  },
+  "demo": {
+    "notice": "Demo-Version — Bestellungen werden nicht bearbeitet; Daten werden beim Neustart zurückgesetzt."
   }
 }

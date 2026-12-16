@@ -9,6 +9,8 @@ import { apiBaseUrl } from '@/lib/api-url';
 export type OrderEvent = 'order_created' | 'payment_confirmed' | 'shipped';
 
 export async function notifyOrderEvent(orderId: string, event: OrderEvent): Promise<void> {
+  // DEMO BUILD: no api service is deployed — skip unless one is explicitly configured.
+  if (!process.env.API_INTERNAL_URL && !process.env.API_EXTERNAL_HOSTNAME) return;
   const base = apiBaseUrl();
   const token = process.env.INTERNAL_API_TOKEN ?? '';
   try {

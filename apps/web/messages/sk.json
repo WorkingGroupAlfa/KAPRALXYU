@@ -886,5 +886,8 @@
     "reference": "Kód chyby",
     "retry": "Skúsiť znova",
     "home": "Na hlavnú stránku"
+  },
+  "demo": {
+    "notice": "Demo verzia — objednávky sa nespracúvajú, údaje sa po reštarte servera obnovia."
   }
 }

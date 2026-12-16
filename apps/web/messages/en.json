@@ -886,5 +886,8 @@
     "reference": "Error code",
     "retry": "Try again",
     "home": "Back to home"
+  },
+  "demo": {
+    "notice": "Demo version — orders are not processed; data resets when the server restarts."
   }
 }

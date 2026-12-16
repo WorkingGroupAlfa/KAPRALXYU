@@ -15,7 +15,9 @@ import type { L10n, SeedProduct } from './types.js';
  * Idempotent seed: every entity is upserted on its natural key, so the script can run
  * repeatedly (dev resets, CI) without duplicating rows. Order matters only for foreign keys.
  */
-const prisma = new PrismaClient();
+// The demo snapshot builder (prisma/demo/build-snapshot.ts) injects a PGlite-backed client.
+const injected = (globalThis as { __seedPrisma?: PrismaClient }).__seedPrisma;
+const prisma = injected ?? new PrismaClient();
 const LOCALES = ['sk', 'en', 'de', 'uk'] as const;
 const toDb = (l: (typeof LOCALES)[number]): Locale => l.toUpperCase() as Locale;
 
@@ -585,11 +587,12 @@ async function main(): Promise<void> {
   );
 }
 
-main()
+export const seeded = main()
   .catch((error: unknown) => {
     console.error(error);
     process.exitCode = 1;
+    throw error;
   })
   .finally(async () => {
-    await prisma.$disconnect();
+    if (!injected) await prisma.$disconnect();
   });

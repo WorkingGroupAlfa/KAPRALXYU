@@ -16,6 +16,16 @@ const mediaUrl = mediaBase ? new URL(mediaBase) : undefined;
 
 const nextConfig: NextConfig = {
   reactStrictMode: true,
+  // DEMO BUILD: the in-process PGlite database loads its WASM/data files from node_modules at
+  // runtime, so keep it (and the db package that creates it) out of the server bundle.
+  serverExternalPackages: ['@karpan/db', '@electric-sql/pglite', 'pglite-prisma-adapter'],
+  outputFileTracingRoot: resolve(process.cwd(), '../..'),
+  outputFileTracingIncludes: {
+    '/**': [
+      './demo-db.tar.gz',
+      '../../node_modules/.pnpm/@electric-sql+pglite@*/node_modules/@electric-sql/pglite/dist/**',
+    ],
+  },
   poweredByHeader: false,
   typescript: { ignoreBuildErrors: false },
   eslint: { ignoreDuringBuilds: true },
