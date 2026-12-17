@@ -28,6 +28,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
+/** Studio renders of each category (public/catalog/categories), one shared camera angle. */
+const CATEGORY_ART: Record<string, string> = {
+  'nastenne-klimatizacie': 'wall-mounted',
+  'parapetne-klimatizacie': 'floor-console',
+  'kazetove-klimatizacie': 'cassette',
+  'kanalove-klimatizacie': 'ducted',
+  'multisplit-klimatizacie': 'multi-split',
+  'vetranie-rekuperacia': 'ventilation',
+  prislusenstvo: 'accessories',
+  sluzby: 'installation',
+};
+
 interface CategoryStats {
   count: number;
   image: { src: string; width: number; height: number } | null;
@@ -93,6 +105,7 @@ export default async function CatalogPage({ params }: Props) {
   const others = tree.filter((r) => r !== acRoot && filled(r));
 
   const tile = (node: CategoryNode, size: 'lg' | 'sm') => {
+    const art = CATEGORY_ART[node.key];
     const tr = node.translations[locale];
     const href = categoryHref(node, locale);
     const s = stats.get(node.id);
@@ -105,9 +118,17 @@ export default async function CatalogPage({ params }: Props) {
           className="group flex h-full flex-col overflow-hidden rounded border border-border bg-paper no-underline transition hover:-translate-y-0.5 hover:border-ink hover:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.25)] focus-visible:border-ink"
         >
           <div
-            className={`relative flex items-center justify-center bg-surface ${size === 'lg' ? 'h-40 md:h-44' : 'h-28'}`}
+            className={`relative flex items-center justify-center overflow-hidden bg-[#F2F3F5] ${size === 'lg' ? 'aspect-[4/3]' : 'aspect-[16/9]'}`}
           >
-            {s.image ? (
+            {art ? (
+              <Image
+                src={`/catalog/categories/${art}.webp`}
+                alt=""
+                fill
+                className="object-cover transition-transform duration-300 group-hover:scale-105"
+                sizes={size === 'lg' ? '(min-width: 1280px) 240px, (min-width: 640px) 45vw, 90vw' : '(min-width: 1024px) 400px, 90vw'}
+              />
+            ) : s.image ? (
               <Image
                 src={s.image.src}
                 alt=""
