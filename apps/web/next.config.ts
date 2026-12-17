@@ -46,6 +46,13 @@ const nextConfig: NextConfig = {
         ]
       : [],
   },
+  // German was removed from the site: old /de URLs go to the Slovak home page.
+  async redirects() {
+    return [
+      { source: '/de', destination: '/', permanent: true },
+      { source: '/de/:path*', destination: '/', permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

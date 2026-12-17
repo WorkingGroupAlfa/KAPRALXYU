@@ -20,7 +20,6 @@ const ascii = (s: string) => s.normalize('NFD').replace(COMBINING, '');
 const SLOT_NOTE: Record<AppLocale, string> = {
   sk: '(Interaktívna časť – aktuálne znenie nájdete na webe.)',
   en: '(Interactive section – see the current version on the website.)',
-  de: '(Interaktiver Abschnitt – aktuelle Fassung auf der Website.)',
   uk: '(Інтерактивна частина — актуальну редакцію дивіться на сайті.)',
 };
 const FILE_NAME: Record<AppLocale, Record<LegalKey, string>> = {
@@ -43,16 +42,6 @@ const FILE_NAME: Record<AppLocale, Record<LegalKey, string>> = {
     cookies: 'cookies.pdf',
     accessibility: 'accessibility-statement.pdf',
     disputes: 'dispute-resolution.pdf',
-  },
-  de: {
-    terms: 'agb.pdf',
-    privacy: 'datenschutz.pdf',
-    complaints: 'reklamationsordnung.pdf',
-    shipping: 'versand-und-zahlung.pdf',
-    withdrawal: 'widerruf.pdf',
-    cookies: 'cookies.pdf',
-    accessibility: 'barrierefreiheit.pdf',
-    disputes: 'streitbeilegung.pdf',
   },
   uk: {
     terms: 'umovy-vykorystannya.pdf',

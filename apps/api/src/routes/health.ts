@@ -5,7 +5,7 @@ export const healthRouter: Router = Router();
 
 /** Liveness: process is up. */
 healthRouter.get('/health', (_req, res) => {
-  res.json({ status: 'ok', service: 'karpan-api', time: new Date().toISOString() });
+  res.json({ status: 'ok', service: 'terra-api', time: new Date().toISOString() });
 });
 
 /** Readiness: database reachable. */

@@ -17,3 +17,8 @@ packages/db/generated/
 .minio-data/
 .pg-data/
 backups/
+
+.vercel
+
+.vercel
+.env*

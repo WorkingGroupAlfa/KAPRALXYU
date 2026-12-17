@@ -206,19 +206,19 @@ const categoryContentExtraBase: Record<string, Record<'sk' | 'en' | 'de', Catego
   prislusenstvo: {
     sk: {
       introExtra:
-        '<p>Bežné položky — konzoly, potrubné sady 3 – 15 m, žľaby, filtre a čerpadlá kondenzátu — držíme skladom a posielame kuriérom do dvoch pracovných dní. Náhradné diely k zariadeniam Daikin a Mitsubishi Electric objednávame priamo od výrobcu; napíšte nám typové označenie jednotky a pripravíme ponuku.</p>',
+        '<p>Bežné položky — konzoly, potrubné sady 3 – 15 m, žľaby, filtre a čerpadlá kondenzátu — držíme skladom a posielame kuriérom do dvoch pracovných dní. Náhradné diely k zariadeniam Daikin a Samsung objednávame priamo od výrobcu; napíšte nám typové označenie jednotky a pripravíme ponuku.</p>',
       seoExtra:
         '<h2>Ako vybrať konzolu a potrubie</h2><p>Nosnosť konzoly voľte s rezervou aspoň 50 % nad hmotnosťou jednotky (pri tepelnom čerpadle radšej podstavec na zem s gumovými podložkami). Priemer medených rúrok predpisuje výrobca pre každý výkon (najčastejšie 1/4" + 3/8" do 3,5 kW, 1/4" + 1/2" nad 5 kW) — pri každej potrubnej sade uvádzame, ku ktorým modelom sa hodí. Izolácia s hrúbkou 9 mm je štandard, do exteriéru na slnku odporúčame UV-odolný obal alebo hliníkový žľab.</p><h2>Náhradné diely a dostupnosť</h2><p>Diaľkové ovládače, filtre, ventilátory a riadiace dosky k modelom predávaných značiek dodávame spravidla do 5 – 10 pracovných dní; pri zariadeniach kúpených u nás v záruke ich vybavujeme v rámci reklamácie bezplatne. Staršie rady overíme podľa výrobného čísla.</p>',
     },
     en: {
       introExtra:
-        '<p>Common items — brackets, 3 – 15 m pipe kits, trunking, filters and condensate pumps — are in stock and ship by courier within two business days. Spare parts for Daikin and Mitsubishi Electric units are ordered directly from the manufacturer; send us the unit model code and we prepare a quote.</p>',
+        '<p>Common items — brackets, 3 – 15 m pipe kits, trunking, filters and condensate pumps — are in stock and ship by courier within two business days. Spare parts for Daikin and Samsung units are ordered directly from the manufacturer; send us the unit model code and we prepare a quote.</p>',
       seoExtra:
         '<h2>Choosing a bracket and piping</h2><p>Choose the bracket load rating with at least 50 % reserve over the unit weight (for a heat pump prefer a ground stand with rubber pads). The copper pipe diameters are prescribed by the manufacturer per capacity (typically 1/4" + 3/8" up to 3.5 kW, 1/4" + 1/2" above 5 kW) — every pipe kit lists the models it fits. 9 mm insulation is standard; outdoors in the sun we recommend a UV-resistant jacket or aluminium trunking.</p><h2>Spare parts and availability</h2><p>Remotes, filters, fans and control boards for the brands we sell usually arrive within 5 – 10 business days; for units bought from us under warranty we handle them free within the claim. Older ranges are checked by serial number.</p>',
     },
     de: {
       introExtra:
-        '<p>Gängige Artikel — Konsolen, Leitungssets 3 – 15 m, Kanäle, Filter und Kondensatpumpen — haben wir auf Lager und versenden per Kurier innerhalb von zwei Werktagen. Ersatzteile für Geräte von Daikin und Mitsubishi Electric bestellen wir direkt beim Hersteller; schicken Sie uns die Typenbezeichnung, wir erstellen ein Angebot.</p>',
+        '<p>Gängige Artikel — Konsolen, Leitungssets 3 – 15 m, Kanäle, Filter und Kondensatpumpen — haben wir auf Lager und versenden per Kurier innerhalb von zwei Werktagen. Ersatzteile für Geräte von Daikin und Samsung bestellen wir direkt beim Hersteller; schicken Sie uns die Typenbezeichnung, wir erstellen ein Angebot.</p>',
       seoExtra:
         '<h2>Konsole und Leitung wählen</h2><p>Die Tragfähigkeit der Konsole mit mindestens 50 % Reserve über dem Gerätegewicht wählen (bei Wärmepumpen besser Bodenständer mit Gummipuffern). Die Durchmesser der Kupferrohre schreibt der Hersteller je Leistung vor (meist 1/4" + 3/8" bis 3,5 kW, 1/4" + 1/2" über 5 kW) — bei jedem Leitungsset stehen die passenden Modelle. 9 mm Isolierung ist Standard; im Freien in der Sonne empfehlen wir UV-beständige Ummantelung oder Aluminiumkanal.</p><h2>Ersatzteile und Verfügbarkeit</h2><p>Fernbedienungen, Filter, Lüfter und Steuerplatinen der von uns geführten Marken kommen meist in 5 – 10 Werktagen; bei uns gekaufte Geräte in der Garantie erledigen wir kostenlos im Rahmen der Reklamation. Ältere Baureihen prüfen wir anhand der Seriennummer.</p>',
     },

@@ -15,7 +15,7 @@ export type LocaleBannerMessages = Record<
 >;
 
 /** Set once the visitor has expressed a preference (switched language or dismissed the offer). */
-export const LOCALE_CHOICE_KEY = 'karpan.locale.chosen';
+export const LOCALE_CHOICE_KEY = 'terra.locale.chosen';
 
 export function markLocaleChosen(): void {
   try {

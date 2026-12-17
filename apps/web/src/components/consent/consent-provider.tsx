@@ -25,7 +25,7 @@ import { Dialog } from '@/components/ui/dialog';
  * Own consent-management platform (no third-party script):
  *  - banner before any non-necessary cookie / third-party request; three equal first-level buttons
  *  - granular toggles per category (NECESSARY locked on), all optional categories OFF by default
- *  - decision → cookie `karpan_consent` (12 months, JSON) + ConsentLog via /api/consent
+ *  - decision → cookie `terra_consent` (12 months, JSON) + ConsentLog via /api/consent
  *  - Google Consent Mode v2 update; GTM container injected only after ANALYTICS or MARKETING consent
  *  - permanent re-entry: any element with `data-cmp-open` (footer link) reopens the dialog
  *  - re-asks when the policy version changes or after 12 months
@@ -72,7 +72,7 @@ function pushConsentUpdate(choices: ConsentChoices): void {
     };
   }
   window.gtag('consent', 'update', consentModeSignals(choices));
-  window.dispatchEvent(new CustomEvent('karpan:consent', { detail: choices }));
+  window.dispatchEvent(new CustomEvent('terra:consent', { detail: choices }));
 }
 
 const OPTIONAL: OptionalCategory[] = ['FUNCTIONAL', 'ANALYTICS', 'MARKETING'];

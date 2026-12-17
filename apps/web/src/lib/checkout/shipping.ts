@@ -1,5 +1,5 @@
 import 'server-only';
-import { unstable_cache } from 'next/cache';
+import { unstable_cache } from '@/lib/data-cache';
 import type { AppLocale } from '@karpan/shared';
 import { prisma } from '@/lib/db';
 import { cacheTags, REVALIDATE_SECONDS } from '@/lib/cache';
@@ -36,7 +36,6 @@ export const loadShippingMethods = unstable_cache(
 
 function pick(locale: AppLocale, sk: string, en: string, de: string, uk?: string | null): string {
   if (locale === 'en') return en;
-  if (locale === 'de') return de;
   // Ukrainian labels are optional in the DB: fall back to English, then Slovak.
   if (locale === 'uk') return uk?.trim() || en || sk;
   return sk;

@@ -14,7 +14,7 @@ export function Logo({ className, siteName }: { className?: string; siteName: st
       aria-label={siteName}
     >
       <span
-        className="font-display text-xl font-bold leading-none tracking-tight text-ink sm:text-2xl"
+        className="font-display text-lg font-bold leading-none tracking-tight text-ink sm:text-2xl"
         style={{ fontStretch: '112%' }}
       >
         {siteName}

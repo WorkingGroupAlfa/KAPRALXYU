@@ -21,7 +21,7 @@ export async function GET(req: NextRequest): Promise<Response> {
   return ogCard({
     locale,
     eyebrow: t('title'),
-    title: tr?.h1 ?? tr?.name ?? 'Karpan',
+    title: tr?.h1 ?? tr?.name ?? 'Terra Energia',
     subtitle: tr?.metaDescription ?? undefined,
   });
 }

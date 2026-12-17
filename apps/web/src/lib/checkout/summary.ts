@@ -1,6 +1,6 @@
 import 'server-only';
 import type { AppLocale } from '@karpan/shared';
-import { unstable_cache } from 'next/cache';
+import { unstable_cache } from '@/lib/data-cache';
 import type { InstallationInput } from '@karpan/shared';
 import { getCart, type CartDto } from '@/lib/cart/queries';
 import { prisma } from '@/lib/db';

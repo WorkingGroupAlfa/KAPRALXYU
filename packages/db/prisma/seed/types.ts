@@ -117,5 +117,12 @@ export interface SeedProduct {
   relations?: Array<{ sku: string; kind: ProductRelationKind }>;
   /** Which compliance documents exist for this product (media rows are created as placeholders). */
   documents?: Array<'ENERGY_LABEL' | 'DATASHEET' | 'DECLARATION_CONFORMITY' | 'MANUAL'>;
-  media: { main: { alt: L10n }; gallery?: number };
+  media: {
+    main: {
+      alt: L10n;
+      /** A real image served from apps/web/public (path starting with "/"); placeholder when absent. */
+      image?: { src: string; mimeType: string; width: number; height: number; sizeBytes: number };
+    };
+    gallery?: number;
+  };
 }

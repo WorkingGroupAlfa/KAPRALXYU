@@ -34,7 +34,7 @@ function ipHash(req: NextRequest): string {
     req.headers.get('x-real-ip') ||
     '0.0.0.0';
   const day = new Date().toISOString().slice(0, 10);
-  const salt = process.env.CONSENT_IP_SALT ?? process.env.ADMIN_JWT_SECRET ?? 'karpan';
+  const salt = process.env.CONSENT_IP_SALT ?? process.env.ADMIN_JWT_SECRET ?? 'terra';
   return createHash('sha256').update(`${ip}|${day}|${salt}`).digest('hex');
 }
 

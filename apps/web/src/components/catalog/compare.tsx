@@ -10,9 +10,9 @@ import { Link } from '@/i18n/navigation';
  * Compare list lives in localStorage (max 4 ids) and syncs across tabs via the storage event.
  * The compare page itself is server-rendered from ?ids=, so the list is shareable.
  */
-const KEY = 'karpan.compare';
+const KEY = 'terra.compare';
 const MAX = 4;
-const EVENT = 'karpan:compare';
+const EVENT = 'terra:compare';
 
 function read(): string[] {
   try {

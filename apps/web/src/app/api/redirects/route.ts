@@ -1,4 +1,4 @@
-import { unstable_cache } from 'next/cache';
+import { unstable_cache } from '@/lib/data-cache';
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/db';
 import { cacheTags } from '@/lib/cache';

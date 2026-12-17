@@ -298,7 +298,7 @@ export const legalSk: LegalTexts = {
 <p>Kliknite na <em>Nastavenia cookies</em> v päte ktorejkoľvek stránky alebo na tlačidlo vyššie. Súhlas platí 12 mesiacov alebo do zmeny týchto zásad (verzia {{policyVersion}}); potom sa lišta zobrazí znova. Cookies môžete kedykoľvek vymazať aj v nastaveniach prehliadača — nevyhnutné cookies sa pri ďalšej návšteve vytvoria znova.</p>
 
 <h2 id="zaznam">Záznam o súhlase</h2>
-<p>Vaše rozhodnutie ukladáme do cookie <code>karpan_consent</code> a do interného záznamu (anonymný identifikátor, kategórie, verzia zásad, čas, jednosmerný hash IP adresy s denným kľúčom). Záznam slúži výlučne na preukázanie súhlasu podľa čl. 7 ods. 1 GDPR a uchovávame ho 3 roky.</p>
+<p>Vaše rozhodnutie ukladáme do cookie <code>terra_consent</code> a do interného záznamu (anonymný identifikátor, kategórie, verzia zásad, čas, jednosmerný hash IP adresy s denným kľúčom). Záznam slúži výlučne na preukázanie súhlasu podľa čl. 7 ods. 1 GDPR a uchovávame ho 3 roky.</p>
 `,
   },
 

@@ -7,7 +7,7 @@ import { ogCard, OG_CONTENT_TYPE, OG_SIZE } from '@/lib/og/render';
 export const revalidate = 3600;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
-export const alt = 'Karpan';
+export const alt = 'Terra Energia';
 
 const CLASS: Record<string, string> = { APPP: 'A+++', APP: 'A++', AP: 'A+' };
 
@@ -20,7 +20,7 @@ export default async function Image({
   const { locale: requested, slug } = await params;
   const locale: Locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale;
   const product = await getProductBySlug(slug, locale);
-  if (!product) return ogCard({ locale, title: 'Karpan' });
+  if (!product) return ogCard({ locale, title: 'Terra Energia' });
   const format = await getFormatter({ locale });
   const facts: string[] = [];
   const kw = product.coolingKw ?? product.heatingKw;

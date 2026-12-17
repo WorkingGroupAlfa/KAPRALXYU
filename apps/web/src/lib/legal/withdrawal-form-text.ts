@@ -54,24 +54,6 @@ export const WITHDRAWAL_FORM_TEXT: Record<AppLocale, WithdrawalFormText> = {
     footnote: '* Delete as appropriate.',
     fileName: 'withdrawal-form.pdf',
   },
-  de: {
-    heading: 'Muster-Widerrufsformular',
-    hint: '(Wenn Sie den Vertrag widerrufen wollen, füllen Sie bitte dieses Formular aus und senden Sie es zurück.)',
-    addressee: 'An:',
-    statement:
-      'Hiermit widerrufe(n) ich/wir* den von mir/uns* abgeschlossenen Vertrag über den Kauf der folgenden Waren / die Erbringung der folgenden Dienstleistung*:',
-    fields: [
-      'Bestellt am / erhalten am*:',
-      'Bestellnummer (freiwillig):',
-      'Name des/der Verbraucher(s):',
-      'Anschrift des/der Verbraucher(s):',
-      'IBAN für die Rückerstattung (freiwillig, falls abweichend vom ursprünglichen Zahlungsmittel):',
-    ],
-    signature: 'Unterschrift des/der Verbraucher(s) (nur bei Mitteilung auf Papier):',
-    date: 'Datum:',
-    footnote: '* Unzutreffendes streichen.',
-    fileName: 'widerrufsformular.pdf',
-  },
   uk: {
     heading: 'Зразок форми відмови від договору',
     hint: '(заповніть і надішліть цю форму лише в разі, якщо бажаєте відмовитися від договору)',

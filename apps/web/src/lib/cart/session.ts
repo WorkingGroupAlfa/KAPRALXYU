@@ -10,7 +10,7 @@ import { prisma } from '@/lib/db';
  * added to the cart, never on plain browsing, so pages stay static and no cookie is
  * written before an explicit user action.
  */
-export const CART_COOKIE = 'karpan_cart';
+export const CART_COOKIE = 'terra_cart';
 const CART_TTL_DAYS = 30;
 
 export function newSessionToken(): string {

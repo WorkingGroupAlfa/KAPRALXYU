@@ -310,7 +310,7 @@ export const legalDe: LegalTexts = {
 <p>Klicken Sie auf <em>Cookie-Einstellungen</em> in der Fußzeile jeder Seite oder auf die Schaltfläche oben. Die Einwilligung gilt 12 Monate oder bis zur Änderung dieser Richtlinie (Version {{policyVersion}}); danach erscheint das Banner erneut. Cookies können Sie auch jederzeit im Browser löschen — notwendige Cookies werden beim nächsten Besuch neu gesetzt.</p>
 
 <h2 id="nachweis">Einwilligungsnachweis</h2>
-<p>Ihre Entscheidung speichern wir im Cookie <code>karpan_consent</code> und in einem internen Protokoll (anonyme Kennung, Kategorien, Richtlinienversion, Zeitpunkt, Einweg-Hash der IP-Adresse mit Tagesschlüssel). Das Protokoll dient ausschließlich dem Nachweis der Einwilligung nach Art. 7 Abs. 1 DSGVO und wird 3 Jahre aufbewahrt.</p>
+<p>Ihre Entscheidung speichern wir im Cookie <code>terra_consent</code> und in einem internen Protokoll (anonyme Kennung, Kategorien, Richtlinienversion, Zeitpunkt, Einweg-Hash der IP-Adresse mit Tagesschlüssel). Das Protokoll dient ausschließlich dem Nachweis der Einwilligung nach Art. 7 Abs. 1 DSGVO und wird 3 Jahre aufbewahrt.</p>
 `,
   },
 

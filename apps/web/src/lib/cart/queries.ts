@@ -4,6 +4,7 @@ import { prisma } from '@/lib/db';
 import { evaluateCoupon } from '@/lib/checkout/coupons';
 import { productHref, type ImageDto } from '@/lib/catalog/products';
 import { findCartId } from './session';
+import { mediaUrl } from '@/lib/media';
 
 /** Cart read model for the cart page, header count and (later) checkout. */
 
@@ -58,9 +59,6 @@ export interface CartDto {
   discountCents: number;
 }
 
-const mediaBase = (
-  process.env.NEXT_PUBLIC_MEDIA_BASE_URL ?? 'http://localhost:9000/karpan-media'
-).replace(/\/$/, '');
 
 export async function getCart(locale: AppLocale): Promise<CartDto | null> {
   const cartId = await findCartId();
@@ -121,7 +119,7 @@ export async function getCartById(cartId: string, locale: AppLocale): Promise<Ca
         href: productHref(t.slug, locale),
         image: media
           ? {
-              url: media.sizeBytes > 0 ? `${mediaBase}/${media.storageKey}` : null,
+              url: media.sizeBytes > 0 ? mediaUrl(media.storageKey) : null,
               alt,
               width: media.width ?? 1200,
               height: media.height ?? 900,

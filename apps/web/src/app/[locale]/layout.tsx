@@ -23,7 +23,6 @@ import { getCompany } from '@/lib/settings';
 import { organizationJsonLd } from '@/lib/seo/jsonld';
 import skMessages from '../../../messages/sk.json';
 import enMessages from '../../../messages/en.json';
-import deMessages from '../../../messages/de.json';
 import ukMessages from '../../../messages/uk.json';
 import '../globals.css';
 
@@ -62,7 +61,6 @@ export const viewport: Viewport = {
 const bannerMessages: LocaleBannerMessages = {
   sk: skMessages.localeBanner,
   en: enMessages.localeBanner,
-  de: deMessages.localeBanner,
   uk: ukMessages.localeBanner,
 };
 
@@ -86,7 +84,6 @@ export default async function LocaleLayout({
   const languageNames: Record<Locale, string> = {
     sk: skMessages.locales.sk,
     en: enMessages.locales.en,
-    de: deMessages.locales.de,
     uk: ukMessages.locales.uk,
   };
 

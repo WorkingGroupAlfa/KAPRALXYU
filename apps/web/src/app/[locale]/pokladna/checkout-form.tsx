@@ -197,7 +197,7 @@ export function CheckoutForm({
         setServerError(t(`errors.${result.code}`, { detail: result.message ?? '' }));
         return;
       }
-      window.dispatchEvent(new Event('karpan:cart'));
+      window.dispatchEvent(new Event('terra:cart'));
       if (result.next === 'redirect' && result.redirectUrl) {
         window.location.assign(result.redirectUrl);
         return;

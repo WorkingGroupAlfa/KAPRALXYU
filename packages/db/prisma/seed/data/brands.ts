@@ -14,12 +14,12 @@ export const brands: SeedBrand[] = [
       sk: {
         name: 'Daikin',
         description:
-          'Japonský výrobca klimatizácií a tepelných čerpadiel s európskou výrobou v Belgicku a Česku. Rady Sensira+ a Perfera patria k najtichším nástenným jednotkám na trhu.',
+          'Japonský výrobca klimatizácií a tepelných čerpadiel s európskou výrobou v Belgicku a Česku. V ponuke rady Stylish, Emura, Perfera, Ururu Sarara, Comfora a Sensira, kazetové, kanálové a multisplit systémy aj vetracie jednotky VAM.',
       },
       en: {
         name: 'Daikin',
         description:
-          'Japanese manufacturer of air conditioners and heat pumps with European production in Belgium and Czechia. The Sensira+ and Perfera ranges are among the quietest wall-mounted units on the market.',
+          'Japanese manufacturer of air conditioners and heat pumps with European production in Belgium and Czechia. Ranges on offer: Stylish, Emura, Perfera, Ururu Sarara, Comfora and Sensira, plus cassette, ducted and multi-split systems and VAM ventilation units.',
       },
       de: {
         name: 'Daikin',
@@ -30,42 +30,37 @@ export const brands: SeedBrand[] = [
       uk: {
         name: 'Daikin',
         description:
-          'Японський виробник кондиціонерів і теплових насосів із європейським виробництвом у Бельгії та Чехії. Серії Sensira+ і Perfera належать до найтихіших настінних блоків на ринку.',
+          'Японський виробник кондиціонерів і теплових насосів із європейським виробництвом у Бельгії та Чехії. У пропозиції серії Stylish, Emura, Perfera, Ururu Sarara, Comfora і Sensira, касетні, канальні та мульти-спліт системи, а також вентиляційні установки VAM.',
       },
     },
   },
   {
-    slug: 'mitsubishi-electric',
-    websiteUrl: 'https://www.mitsubishi-les.com',
-    // REVIEW: facts — manufacturer in Japan; EU responsible person per the declaration of conformity.
-    manufacturerName: 'Mitsubishi Electric Corporation',
-    manufacturerAddress: 'Tokyo Building, 2-7-3 Marunouchi, Chiyoda-ku, Tokyo, Japonsko',
-    manufacturerEmail: 'info@mitsubishi-les.com',
-    euResponsibleName: 'Mitsubishi Electric Europe B.V.',
-    euResponsibleAddress: 'Mitsubishi-Electric-Platz 1, 40882 Ratingen, Nemecko',
-    euResponsibleEmail: 'info@mitsubishi-les.com',
-    warrantyMonthsDefault: 60,
+    slug: 'samsung',
+    websiteUrl: 'https://www.samsung.com/sk/',
+    // REVIEW: facts — verify GPSR manufacturer / EU responsible person against the declaration of conformity.
+    manufacturerName: 'Samsung Electronics Co., Ltd.',
+    manufacturerAddress: '129 Samsung-ro, Yeongtong-gu, Suwon-si, Gyeonggi-do, Južná Kórea',
+    warrantyMonthsDefault: 36,
     translations: {
       sk: {
-        name: 'Mitsubishi Electric',
+        name: 'Samsung',
         description:
-          'Japonský výrobca s dlhoročnou tradíciou v chladiacej technike. Nástenné jednotky MSZ-HR, MSZ-AP a dizajnová rada MSZ-LN Diamond ponúkajú výkony 2,5 až 7,1 kW.',
+          'Juhokórejský výrobca klimatizácií s technológiou WindFree™ — chladenie bez prievanu cez tisíce mikrootvorov, ovládanie cez SmartThings a AI režimy. Rady WindFree Premiere, Elite, Avant, Comfort a kazetové jednotky WindFree Mini.',
       },
       en: {
-        name: 'Mitsubishi Electric',
+        name: 'Samsung',
         description:
-          'Japanese manufacturer with a long tradition in refrigeration technology. The MSZ-HR, MSZ-AP wall units and the MSZ-LN Diamond design range cover 2.5 to 7.1 kW.',
+          'South Korean air-conditioning manufacturer with WindFree™ technology — draught-free cooling through thousands of micro-holes, SmartThings control and AI modes. WindFree Premiere, Elite, Avant, Comfort ranges and WindFree Mini cassettes.',
       },
       de: {
-        name: 'Mitsubishi Electric',
+        name: 'Samsung',
         description:
-          'Japanischer Hersteller mit langer Tradition in der Kältetechnik. Die Wandgeräte MSZ-HR, MSZ-AP und die Designreihe MSZ-LN Diamond decken 2,5 bis 7,1 kW ab.',
+          'South Korean air-conditioning manufacturer with WindFree™ technology — draught-free cooling, SmartThings control and AI modes.',
       },
-      // REVIEW: native check
       uk: {
-        name: 'Mitsubishi Electric',
+        name: 'Samsung',
         description:
-          'Японський виробник із давньою традицією в холодильній техніці. Настінні блоки MSZ-HR, MSZ-AP і дизайнерська серія MSZ-LN Diamond охоплюють потужності від 2,5 до 7,1 кВт.',
+          'Південнокорейський виробник кондиціонерів із технологією WindFree™ — охолодження без протягів через тисячі мікроотворів, керування SmartThings і AI-режими. Серії WindFree Premiere, Elite, Avant, Comfort і касети WindFree Mini.',
       },
     },
   },

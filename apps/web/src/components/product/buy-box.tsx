@@ -69,7 +69,7 @@ export function BuyBox({
           : {}),
       });
       if (result.ok) {
-        window.dispatchEvent(new Event('karpan:cart'));
+        window.dispatchEvent(new Event('terra:cart'));
         // quote.totalCents already contains the device price — the installation share is the rest.
         const installationCents = withInstallation ? quote.totalCents - quote.deviceCents : 0;
         track('add_to_cart', {

@@ -2,7 +2,8 @@
  * Locale constants shared by web, api and db seed.
  * The DB enum is uppercase (SK/EN/DE/UK); URL and next-intl locales are lowercase.
  */
-export const LOCALES = ['sk', 'en', 'de', 'uk'] as const;
+// German (de) was removed from the site; the DB enum keeps DE for existing rows.
+export const LOCALES = ['sk', 'en', 'uk'] as const;
 export type AppLocale = (typeof LOCALES)[number];
 export const DEFAULT_LOCALE: AppLocale = 'sk';
 
@@ -10,7 +11,6 @@ export const DEFAULT_LOCALE: AppLocale = 'sk';
 export const LOCALE_TAGS: Record<AppLocale, string> = {
   sk: 'sk-SK',
   en: 'en',
-  de: 'de-DE',
   uk: 'uk-UA',
 };
 

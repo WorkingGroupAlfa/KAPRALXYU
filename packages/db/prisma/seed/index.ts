@@ -7,7 +7,7 @@ import { guides, landingFacets } from './data/guides.js';
 import { legalPages } from './data/legal.js';
 import { categoryContent } from './data/category-content.js';
 import { categoryContentExtra, categoryContentExtraSk } from './data/category-content-extra.js';
-import { acProducts } from './data/products-ac.js';
+import { catalogProducts } from './data/products-catalog.js';
 import { otherProducts } from './data/products-other.js';
 import type { L10n, SeedProduct } from './types.js';
 
@@ -18,7 +18,8 @@ import type { L10n, SeedProduct } from './types.js';
 // The demo snapshot builder (prisma/demo/build-snapshot.ts) injects a PGlite-backed client.
 const injected = (globalThis as { __seedPrisma?: PrismaClient }).__seedPrisma;
 const prisma = injected ?? new PrismaClient();
-const LOCALES = ['sk', 'en', 'de', 'uk'] as const;
+// German was removed from the site: no DE rows are written (the DB enum still has DE).
+const LOCALES = ['sk', 'en', 'uk'] as const;
 const toDb = (l: (typeof LOCALES)[number]): Locale => l.toUpperCase() as Locale;
 
 /** Neutral 4:3 placeholder used as blurDataUrl until real assets are uploaded. */
@@ -165,16 +166,18 @@ async function seedProduct(
   if (p.brandSlug && !brandId) throw new Error(`Product ${p.sku}: unknown brand ${p.brandSlug}`);
 
   const skuKey = p.sku.toLowerCase();
-  const mainMediaId = await upsertMedia(`products/${skuKey}/main.jpg`, {
-    mimeType: 'image/jpeg',
-    width: 1200,
-    height: 900,
-    blurDataUrl: BLUR_PLACEHOLDER,
+  const img = p.media.main.image;
+  // A real photo is stored with its public path as storageKey (served by the web app from /public).
+  const mainMediaId = await upsertMedia(img ? `${img.src}#${skuKey}` : `products/${skuKey}/main.jpg`, {
+    mimeType: img?.mimeType ?? 'image/jpeg',
+    width: img?.width ?? 1200,
+    height: img?.height ?? 900,
+    blurDataUrl: img ? null : BLUR_PLACEHOLDER,
     altSk: p.media.main.alt.sk,
     altUk: p.media.main.alt.uk ?? p.media.main.alt.en,
     altEn: p.media.main.alt.en,
     altDe: p.media.main.alt.de,
-    sizeBytes: 0, // ASSET REQUIRED — see ASSETS-NEEDED.md
+    sizeBytes: img?.sizeBytes ?? 0, // 0 = ASSET REQUIRED — see ASSETS-NEEDED.md
   });
 
   const base = {
@@ -555,8 +558,8 @@ async function seedContent(categoryIds: Map<string, string>): Promise<void> {
 async function seedAdmin(): Promise<void> {
   const count = await prisma.adminUser.count();
   if (count > 0) return;
-  const email = process.env.ADMIN_SEED_EMAIL ?? 'admin@karpan.sk';
-  const password = process.env.ADMIN_SEED_PASSWORD ?? 'ChangeMe-Karpan-2026!';
+  const email = process.env.ADMIN_SEED_EMAIL ?? 'admin@terraenergia.sk';
+  const password = process.env.ADMIN_SEED_PASSWORD ?? 'ChangeMe-Terra Energia-2026!';
   await prisma.adminUser.create({
     data: {
       email,
@@ -573,7 +576,7 @@ async function main(): Promise<void> {
   const startedAt = Date.now();
   const categoryIds = await seedCategories();
   const brandIds = await seedBrands();
-  const products = [...acProducts, ...otherProducts];
+  const products = [...catalogProducts, ...otherProducts];
   const productIds = new Map<string, string>();
   for (const p of products) {
     productIds.set(p.sku, await seedProduct(p, categoryIds, brandIds));

@@ -1,5 +1,5 @@
 import 'server-only';
-import { unstable_cache } from 'next/cache';
+import { unstable_cache } from '@/lib/data-cache';
 import { toDbLocale, type AppLocale } from '@karpan/shared';
 import type { EnergyClass } from '@karpan/db';
 import { prisma } from '@/lib/db';
@@ -137,21 +137,13 @@ export const loadFeedRows = (locale: AppLocale) =>
         if (cooling)
           params.push({
             name:
-              locale === 'sk'
-                ? 'Chladiaci výkon'
-                : locale === 'de'
-                  ? 'Kühlleistung'
-                  : 'Cooling capacity',
+              locale === 'sk' ? 'Chladiaci výkon' : 'Cooling capacity',
             value: `${cooling} kW`,
           });
         if (heating)
           params.push({
             name:
-              locale === 'sk'
-                ? 'Vykurovací výkon'
-                : locale === 'de'
-                  ? 'Heizleistung'
-                  : 'Heating capacity',
+              locale === 'sk' ? 'Vykurovací výkon' : 'Heating capacity',
             value: `${heating} kW`,
           });
         if (p.seer) params.push({ name: 'SEER', value: String(p.seer) });

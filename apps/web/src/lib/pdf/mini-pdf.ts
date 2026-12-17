@@ -575,7 +575,7 @@ export class MiniPdf {
     );
     const d = created.toISOString().replace(/[-:T]/g, '').slice(0, 14);
     const info = add(
-      `<< /Title ${this.str(this.meta.title)} /Author ${this.str(this.meta.author)}${this.meta.subject ? ` /Subject ${this.str(this.meta.subject)}` : ''} /Producer (Karpan mini-pdf) /CreationDate (D:${d}Z) >>`,
+      `<< /Title ${this.str(this.meta.title)} /Author ${this.str(this.meta.author)}${this.meta.subject ? ` /Subject ${this.str(this.meta.subject)}` : ''} /Producer (Terra Energia mini-pdf) /CreationDate (D:${d}Z) >>`,
     );
 
     let out = '%PDF-1.4\n%âãÏÓ\n';

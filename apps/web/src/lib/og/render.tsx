@@ -72,7 +72,6 @@ export function ogFonts(): Promise<FontData[]> {
 const LOCALE_LINE: Record<AppLocale, string> = {
   sk: 'Klimatizácie, tepelné čerpadlá a vykurovanie s montážou',
   en: 'Air conditioning, heat pumps and heating with installation',
-  de: 'Klimaanlagen, Wärmepumpen und Heizung mit Montage',
   uk: 'Кондиціонери, теплові насоси та опалення з монтажем',
 };
 

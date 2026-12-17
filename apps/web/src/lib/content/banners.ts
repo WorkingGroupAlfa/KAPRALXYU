@@ -1,4 +1,4 @@
-import { unstable_cache } from 'next/cache';
+import { unstable_cache } from '@/lib/data-cache';
 import type { AppLocale } from '@karpan/shared';
 import { prisma } from '@/lib/db';
 import { cacheTags, REVALIDATE_SECONDS } from '@/lib/cache';
@@ -30,7 +30,7 @@ export const listBanners = (placement: BannerPlacement, locale: AppLocale) =>
       });
       const pick = (sk: string | null, en: string | null, de: string | null, uk?: string | null) => {
         const v =
-          locale === 'en' ? en : locale === 'de' ? de : locale === 'uk' ? (uk ?? en) : sk;
+          locale === 'en' ? en : locale === 'uk' ? (uk ?? en) : sk;
         return v && v.trim() ? v : null;
       };
       return rows.map((b) => ({

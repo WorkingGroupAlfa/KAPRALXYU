@@ -46,7 +46,7 @@ export async function GET(): Promise<Response> {
   return NextResponse.json(
     {
       status: ok ? 'ok' : 'degraded',
-      service: 'karpan-web',
+      service: 'terra-web',
       version: process.env.npm_package_version ?? null,
       uptimeSeconds: Math.round(process.uptime()),
       checks,

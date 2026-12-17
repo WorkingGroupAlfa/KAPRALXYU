@@ -1,4 +1,4 @@
-import { unstable_cache } from 'next/cache';
+import { unstable_cache } from '@/lib/data-cache';
 import { toDbLocale, type AppLocale } from '@karpan/shared';
 import type { PageTemplate } from '@karpan/db';
 import { prisma } from '@/lib/db';

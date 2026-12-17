@@ -38,7 +38,7 @@ export function CartLineControls({
         toast(t(r.code === 'INSUFFICIENT_STOCK' ? 'errors.insufficientStock' : 'errors.generic'));
         return;
       }
-      window.dispatchEvent(new Event('karpan:cart'));
+      window.dispatchEvent(new Event('terra:cart'));
       if (next === 0) toast(t('removed'));
       router.refresh();
     });

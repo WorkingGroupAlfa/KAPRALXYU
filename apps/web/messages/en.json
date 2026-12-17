@@ -1,6 +1,6 @@
 {
   "common": {
-    "siteName": "Karpan",
+    "siteName": "Terra Energia",
     "tagline": "Air conditioning, heat pumps and heating with installation",
     "skipToContent": "Skip to content",
     "close": "Close",
@@ -290,7 +290,17 @@
       "included_pipe_length": "Piping included",
       "extra_metre_price": "Each additional metre",
       "duration": "Installation time",
-      "team": "Team"
+      "team": "Team",
+      "series": "Range",
+      "system": "System",
+      "finish": "Colour finish",
+      "airflow": "Airflow",
+      "heat_recovery_efficiency": "Heat recovery efficiency",
+      "heater_power": "Heater output",
+      "duct_diameter": "Duct diameter",
+      "compatible_with": "Compatible with",
+      "noise_level": "Sound level",
+      "award": "Award"
     },
     "reviews": {
       "summary": "Average rating {average, number, ::.0} out of 5 based on {count, plural, =1 {1 review} other {# reviews}}.",
@@ -399,7 +409,7 @@
   "catalog": {
     "title": "Catalogue",
     "metaDescription": "Air conditioners, heat pumps, heating, heat recovery and water heaters with installation across Slovakia.",
-    "intro": "Choose a category. Every product lists capacity, recommended floor area, noise, energy class and live stock.",
+    "intro": "Pick what you need — one click takes you to the models.",
     "aboutCategory": "About this category",
     "subcategories": "Subcategories",
     "results": "{count, plural, =0 {No products} =1 {1 product} other {# products}}",
@@ -437,6 +447,22 @@
       "label": "Pagination",
       "previous": "Previous page",
       "next": "Next page"
+    },
+    "index": {
+      "acByType": "Air conditioners by type",
+      "more": "More from the catalogue",
+      "browse": "Browse",
+      "hints": {
+        "nastenne-klimatizacie": "The usual choice — one room, flat or house",
+        "parapetne-klimatizacie": "Below the window, great for heating too",
+        "kazetove-klimatizacie": "Ceiling-mounted — offices, shops, large rooms",
+        "kanalove-klimatizacie": "Hidden in the ceiling, air to several rooms",
+        "multisplit-klimatizacie": "Several rooms on one outdoor unit",
+        "mobilne-klimatizacie": "No outdoor unit installation",
+        "vetranie-rekuperacia": "Fresh air without heat loss",
+        "prislusenstvo": "Panels, controllers and Wi-Fi modules",
+        "sluzby": "Installation by certified technicians"
+      }
     }
   },
   "search": {

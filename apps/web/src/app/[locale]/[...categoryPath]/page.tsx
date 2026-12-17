@@ -1,3 +1,4 @@
+import { CategoryStory } from '@/components/catalog/category-story';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound, permanentRedirect, redirect } from 'next/navigation';
@@ -26,7 +27,6 @@ import { Pagination } from '@/components/catalog/pagination';
 import { ProductCard } from '@/components/catalog/product-card';
 import { AlternateLinksProvider } from '@/components/layout/alternate-links';
 import { JsonLd } from '@/components/seo/json-ld';
-import { CollapsibleIntro } from '@/components/catalog/collapsible-intro';
 import { Banners } from '@/components/marketing/banners';
 import { LOCALES } from '@karpan/shared';
 
@@ -143,17 +143,13 @@ export default async function CategoryPage({ params, searchParams }: Props) {
         <JsonLd data={[breadcrumbJsonLd(crumbs), faqJsonLd(faq)]} />
         <Breadcrumbs items={crumbs} />
         <Banners placement="category_top" locale={locale} className="mt-4" />
+        {/* Products first: the category copy lives below the listing (see "aboutCategory"). */}
         <header className="mt-4 max-w-[46rem]">
           <h1>{h1}</h1>
-          {intro ? (
-            <CollapsibleIntro summary={t('aboutCategory')}>
-              <div className="mt-2" dangerouslySetInnerHTML={{ __html: intro }} />
-            </CollapsibleIntro>
-          ) : null}
         </header>
 
         {category.children.length > 0 ? (
-          <nav aria-label={t('subcategories')} className="mt-8">
+          <nav aria-label={t('subcategories')} className="mt-6">
             <ul className="flex flex-wrap gap-2">
               {category.children.map((child) => {
                 const ct = child.translations[locale];
@@ -174,7 +170,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
           </nav>
         ) : null}
 
-        <div className="mt-10 grid gap-8 lg:grid-cols-12">
+        <div className="mt-8 grid gap-8 lg:grid-cols-12">
           <div className="lg:col-span-3">
             <Filters filters={filters} facets={listing.facets} total={listing.total} />
           </div>
@@ -214,14 +210,13 @@ export default async function CategoryPage({ params, searchParams }: Props) {
           </div>
         </div>
 
-        {tr.seoFooterHtml ? (
-          <section
-            className="mt-16 max-w-[46rem] border-t border-border pt-10 text-steel [&_h2]:mb-3 [&_h2]:mt-8 [&_h2]:text-ink [&_h2:first-child]:mt-0 [&_p]:mt-2"
-            aria-label={t('aboutCategory')}
-          >
-            <div dangerouslySetInnerHTML={{ __html: tr.seoFooterHtml }} />
-          </section>
-        ) : null}
+        <CategoryStory
+          eyebrow={t('aboutCategory')}
+          title={h1}
+          introHtml={intro}
+          seoHtml={tr.seoFooterHtml}
+          className="mt-20"
+        />
 
         {faq.length > 0 ? (
           <div className="mt-16 max-w-[46rem]">

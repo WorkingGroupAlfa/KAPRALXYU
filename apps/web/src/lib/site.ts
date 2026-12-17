@@ -9,6 +9,6 @@ export const siteUrl = (
   'http://localhost:3000'
 ).replace(/\/$/, '');
 
-export const siteName = 'Karpan';
+export const siteName = 'Terra Energia';
 
 export const isProduction = process.env.NODE_ENV === 'production';

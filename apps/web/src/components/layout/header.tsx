@@ -11,7 +11,7 @@ import { SearchBox } from './search-box';
  * Search and cart are wired to real routes; live suggestions and cart contents come in phases 2–3.
  */
 /** Header-only wordmark: everything else (footer, metadata, e-mails) keeps `common.siteName`. */
-const HEADER_BRAND = 'KAPRAN';
+const HEADER_BRAND = 'TERRA ENERGIA';
 
 export function Header({ phone }: { phone: { display: string; href: string } }) {
   const t = useTranslations();

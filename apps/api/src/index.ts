@@ -7,7 +7,7 @@ const app = createApp();
 const stopScheduler = startScheduler();
 
 const server = app.listen(env.API_PORT, () => {
-  logger.info({ port: env.API_PORT, env: env.NODE_ENV }, 'karpan-api listening');
+  logger.info({ port: env.API_PORT, env: env.NODE_ENV }, 'terra-api listening');
 });
 
 function shutdown(signal: string): void {

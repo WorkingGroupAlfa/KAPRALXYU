@@ -7,7 +7,7 @@ import { ogCard, OG_CONTENT_TYPE, OG_SIZE } from '@/lib/og/render';
 export const revalidate = 3600;
 export const size = OG_SIZE;
 export const contentType = OG_CONTENT_TYPE;
-export const alt = 'Karpan';
+export const alt = 'Terra Energia';
 
 /** Guide OG image: title + excerpt. */
 export default async function Image({
@@ -22,7 +22,7 @@ export default async function Image({
   return ogCard({
     locale,
     eyebrow: t('title'),
-    title: page?.title ?? 'Karpan',
+    title: page?.title ?? 'Terra Energia',
     subtitle: page?.excerpt ?? undefined,
   });
 }

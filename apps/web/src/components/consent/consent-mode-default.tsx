@@ -10,7 +10,7 @@ export function ConsentModeDefault({ policyVersion }: { policyVersion: string })
     'window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}window.gtag=gtag;' +
     "gtag('consent','default',{ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',analytics_storage:'denied',functionality_storage:'denied',personalization_storage:'denied',security_storage:'granted',wait_for_update:500});" +
     "gtag('set','ads_data_redaction',true);gtag('set','url_passthrough',false);" +
-    'try{var m=document.cookie.match(/(?:^|; )karpan_consent=([^;]*)/);if(m){var s=JSON.parse(decodeURIComponent(m[1]));' +
+    'try{var m=document.cookie.match(/(?:^|; )terra_consent=([^;]*)/);if(m){var s=JSON.parse(decodeURIComponent(m[1]));' +
     `if(s&&s.policyVersion===${JSON.stringify(policyVersion)}&&Date.now()-Date.parse(s.decidedAt)<31536e6){document.documentElement.classList.add('cmp-decided');}}}catch(e){}`;
   return <script id="consent-mode-default" dangerouslySetInnerHTML={{ __html: script }} />;
 }

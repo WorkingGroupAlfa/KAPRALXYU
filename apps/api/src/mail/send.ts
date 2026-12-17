@@ -89,9 +89,9 @@ async function companyView(): Promise<OrderMailView['company']> {
       city: string;
     }> | null) ?? null;
   return {
-    name: c?.legalName ?? 'Karpan',
+    name: c?.legalName ?? 'Terra Energia',
     phone: c?.phone ?? '+421 XXX XXX XXX', // REVIEW: company data
-    email: c?.email ?? env.MAIL_FROM ?? 'info@karpan.sk',
+    email: c?.email ?? env.MAIL_FROM ?? 'info@terraenergia.sk',
     address: c ? `${c.street ?? ''}, ${c.postalCode ?? ''} ${c.city ?? ''}`.trim() : 'Bratislava', // REVIEW: company data
   };
 }

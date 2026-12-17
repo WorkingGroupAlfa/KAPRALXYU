@@ -311,7 +311,7 @@ export const legalEn: LegalTexts = {
 <p>Click <em>Cookie settings</em> in the footer of any page or the button above. Consent is valid for 12 months or until this policy changes (version {{policyVersion}}); the banner then appears again. You can also delete cookies in your browser at any time — necessary cookies are recreated on your next visit.</p>
 
 <h2 id="record">Record of consent</h2>
-<p>We store your decision in the <code>karpan_consent</code> cookie and in an internal record (anonymous identifier, categories, policy version, time, one-way hash of the IP address with a daily key). The record serves solely to demonstrate consent under Art. 7(1) GDPR and is kept for 3 years.</p>
+<p>We store your decision in the <code>terra_consent</code> cookie and in an internal record (anonymous identifier, categories, policy version, time, one-way hash of the IP address with a daily key). The record serves solely to demonstrate consent under Art. 7(1) GDPR and is kept for 3 years.</p>
 `,
   },
 

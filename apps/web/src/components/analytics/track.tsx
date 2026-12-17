@@ -51,7 +51,7 @@ export function TrackEvent({
     if (fired.current) return;
     if (!(choices?.ANALYTICS || choices?.MARKETING)) return;
     if (once) {
-      const key = `karpan.tracked.${once}`;
+      const key = `terra.tracked.${once}`;
       if (sessionStorage.getItem(key)) {
         fired.current = true;
         return;

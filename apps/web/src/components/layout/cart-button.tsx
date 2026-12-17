@@ -33,10 +33,10 @@ export function CartButton({
       }
     };
     void load();
-    window.addEventListener('karpan:cart', load);
+    window.addEventListener('terra:cart', load);
     return () => {
       cancelled = true;
-      window.removeEventListener('karpan:cart', load);
+      window.removeEventListener('terra:cart', load);
     };
   }, []);
 

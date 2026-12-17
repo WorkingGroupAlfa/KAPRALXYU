@@ -5,12 +5,12 @@ import { useTranslations } from 'next-intl';
 
 /**
  * B2B price display preference: gross (default, consumer law) or net-first.
- * Persisted 1 year in the first-party cookie `karpan_price_mode` (a user-requested setting → strictly
+ * Persisted 1 year in the first-party cookie `terra_price_mode` (a user-requested setting → strictly
  * necessary, no consent needed). Read on the client only, so cached pages stay static; the server
  * always renders gross-first and B2B visitors see the net view right after hydration.
  */
 export type PriceMode = 'gross' | 'net';
-export const PRICE_MODE_COOKIE = 'karpan_price_mode';
+export const PRICE_MODE_COOKIE = 'terra_price_mode';
 
 interface PriceModeContextValue {
   mode: PriceMode;

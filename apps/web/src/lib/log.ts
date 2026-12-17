@@ -21,7 +21,7 @@ function write(level: Level, msg: string, ctx?: Record<string, unknown>): void {
   const payload: Record<string, unknown> = {
     level,
     time: new Date().toISOString(),
-    service: 'karpan-web',
+    service: 'terra-web',
     msg,
     ...ctx,
   };

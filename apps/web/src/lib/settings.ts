@@ -1,4 +1,4 @@
-import { unstable_cache } from 'next/cache';
+import { unstable_cache } from '@/lib/data-cache';
 import { DEFAULT_INSTALLATION_TARIFF, type InstallationTariff } from '@karpan/shared';
 import { prisma } from '@/lib/db';
 import { company as companyDefaults } from '@/lib/company';

@@ -5,6 +5,30 @@ import type { SeedCategory } from '../types.js';
  * Long-form intro/SEO copy is seeded for the main air-conditioning category; the remaining
  * categories receive theirs with the content phase.
  */
+
+type SubcatText = [name: string, slug: string, description: string];
+
+/** Air-conditioning subcategories added for the Daikin & Samsung supplier catalogue (2026). */
+function catalogSubcategories(
+  rows: Array<{ slug: string; sortOrder: number; sk: SubcatText; en: SubcatText; uk: SubcatText }>,
+): SeedCategory[] {
+  const t = ([name, slug, description]: SubcatText) => ({
+    name,
+    slug,
+    h1: name,
+    metaTitle: name,
+    metaDescription: description,
+    introHtml: `<p>${description}</p>`,
+  });
+  return rows.map((r) => ({
+    slug: r.slug,
+    parentSlug: 'klimatizacie',
+    sortOrder: r.sortOrder,
+    // German is no longer offered on the site; the DE row only satisfies the seed shape.
+    translations: { sk: t(r.sk), en: t(r.en), de: t(r.en), uk: t(r.uk) },
+  }));
+}
+
 export const categories: SeedCategory[] = [
   {
     slug: 'klimatizacie',
@@ -18,7 +42,7 @@ export const categories: SeedCategory[] = [
         h1: 'Klimatizácie s montážou',
         metaTitle: 'Klimatizácie s montážou — nástenné, multi-split, mobilné',
         metaDescription:
-          'Nástenné a multi-split klimatizácie Daikin a Mitsubishi Electric skladom. Výber podľa m², cena vrátane montáže, certifikovaná montáž na F-plyny po celom Slovensku.',
+          'Nástenné a multi-split klimatizácie Daikin a Samsung skladom. Výber podľa m², cena vrátane montáže, certifikovaná montáž na F-plyny po celom Slovensku.',
         introHtml:
           '<p>Klimatizácia je dnes štandardnou súčasťou bytu aj rodinného domu: v lete chladí, v prechodnom období lacno kúri a celoročne filtruje vzduch. Rozhodujúce nie je, ktorá značka má krajší dizajn, ale či výkon zariadenia zodpovedá vašej miestnosti. Poddimenzovaná jednotka beží na plný výkon a hlučí, predimenzovaná sa cyklicky vypína a zle odvlhčuje.</p><p>Preto pri každom modeli uvádzame odporúčanú plochu, chladiaci aj vykurovací výkon, hlučnosť vnútornej jednotky a triedu energetickej účinnosti. Ak si nie ste istí, použite kalkulačku výkonu — potrebuje len plochu, typ miestnosti a úroveň zateplenia. Všetky ceny sú s DPH a pri každom zariadení viete vopred spočítať aj cenu montáže vrátane materiálu.</p>',
         seoFooterHtml:
@@ -30,7 +54,7 @@ export const categories: SeedCategory[] = [
         h1: 'Air conditioning with installation',
         metaTitle: 'Air conditioning with installation — wall-mounted, multi-split, portable',
         metaDescription:
-          'Daikin and Mitsubishi Electric wall-mounted and multi-split air conditioners in stock. Sizing by m², price including installation, F-gas certified installation across Slovakia.',
+          'Daikin and Samsung wall-mounted and multi-split air conditioners in stock. Sizing by m², price including installation, F-gas certified installation across Slovakia.',
         // REVIEW: native check
         introHtml:
           '<p>Air conditioning has become standard in flats and family homes alike: it cools in summer, heats cheaply in spring and autumn and filters the air all year round. What matters is not which brand looks best but whether the capacity matches your room. An undersized unit runs flat out and gets loud; an oversized one short-cycles and dehumidifies poorly.</p><p>That is why every model lists the recommended floor area, cooling and heating capacity, indoor noise level and energy class. If in doubt, use the sizing calculator — it only needs the floor area, room type and insulation level. All prices include VAT, and for every unit you can work out the installation price, materials included, before you order.</p>',
@@ -43,7 +67,7 @@ export const categories: SeedCategory[] = [
         h1: 'Klimaanlagen mit Montage',
         metaTitle: 'Klimaanlagen mit Montage — Wandgeräte, Multi-Split, mobil',
         metaDescription:
-          'Wand- und Multi-Split-Klimaanlagen von Daikin und Mitsubishi Electric auf Lager. Auslegung nach m², Preis inklusive Montage, F-Gas-zertifizierte Montage in der ganzen Slowakei.',
+          'Wand- und Multi-Split-Klimaanlagen von Daikin und Samsung auf Lager. Auslegung nach m², Preis inklusive Montage, F-Gas-zertifizierte Montage in der ganzen Slowakei.',
         // REVIEW: native check
         introHtml:
           '<p>Eine Klimaanlage gehört heute in Wohnung und Einfamilienhaus zum Standard: Sie kühlt im Sommer, heizt in der Übergangszeit günstig und filtert das ganze Jahr die Luft. Entscheidend ist nicht, welche Marke schöner aussieht, sondern ob die Leistung zu Ihrem Raum passt. Ein zu kleines Gerät läuft auf Volllast und wird laut, ein zu großes taktet und entfeuchtet schlecht.</p><p>Deshalb nennen wir bei jedem Modell die empfohlene Fläche, Kühl- und Heizleistung, den Schallpegel des Innengeräts und die Energieklasse. Im Zweifel nutzen Sie den Leistungsrechner — er braucht nur Fläche, Raumtyp und Dämmstandard. Alle Preise verstehen sich inklusive MwSt., und für jedes Gerät können Sie die Montage inklusive Material vor der Bestellung berechnen.</p>',
@@ -57,7 +81,7 @@ export const categories: SeedCategory[] = [
         h1: 'Кондиціонери з монтажем',
         metaTitle: 'Кондиціонери з монтажем — настінні, мульти-спліт, мобільні',
         metaDescription:
-          'Настінні та мульти-спліт кондиціонери Daikin і Mitsubishi Electric у наявності. Підбір за м², ціна разом із монтажем, сертифікований монтаж на F-гази по всій Словаччині.',
+          'Настінні та мульти-спліт кондиціонери Daikin і Samsung у наявності. Підбір за м², ціна разом із монтажем, сертифікований монтаж на F-гази по всій Словаччині.',
         introHtml:
           '<p>Кондиціонер сьогодні — стандартна частина квартири й приватного будинку: влітку охолоджує, у міжсезоння дешево обігріває і цілий рік фільтрує повітря. Вирішальним є не те, у якого бренду гарніший дизайн, а чи відповідає потужність пристрою вашій кімнаті. Недостатньо потужний блок працює на максимумі й шумить, надто потужний — циклічно вимикається і погано осушує повітря.</p><p>Тому для кожної моделі ми вказуємо рекомендовану площу, потужність охолодження та обігріву, рівень шуму внутрішнього блоку і клас енергоефективності. Якщо сумніваєтеся, скористайтеся калькулятором потужності — йому потрібні лише площа, тип приміщення та рівень утеплення. Усі ціни наведено з ПДВ, і для кожного пристрою ви можете заздалегідь порахувати вартість монтажу разом із матеріалом.</p>',
         seoFooterHtml:
@@ -129,10 +153,10 @@ export const categories: SeedCategory[] = [
           uk: 'Яка гарантія та як щодо сервісу?',
         },
         answer: {
-          sk: 'Zákonná záruka pre spotrebiteľov je 24 mesiacov; Daikin a Mitsubishi Electric poskytujú pri montáži certifikovanou firmou predĺženú záruku až 5 rokov. Servisný výjazd v našej servisnej zóne zabezpečíme do 48 hodín.',
-          en: 'The statutory consumer warranty is 24 months; Daikin and Mitsubishi Electric extend it to up to 5 years when a certified company installs the unit. In our service area we arrange a service visit within 48 hours.',
-          de: 'Die gesetzliche Gewährleistung für Verbraucher beträgt 24 Monate; Daikin und Mitsubishi Electric verlängern sie bei Montage durch einen zertifizierten Betrieb auf bis zu 5 Jahre. In unserem Servicegebiet organisieren wir einen Serviceeinsatz innerhalb von 48 Stunden.',
-          uk: 'Законна гарантія для споживачів — 24 місяці; Daikin і Mitsubishi Electric за монтажу сертифікованою компанією надають продовжену гарантію до 5 років. Виїзд сервісу в нашій сервісній зоні забезпечуємо протягом 48 годин.',
+          sk: 'Zákonná záruka pre spotrebiteľov je 24 mesiacov; Daikin poskytuje pri montáži certifikovanou firmou predĺženú záruku až 5 rokov, Samsung 3 roky. Servisný výjazd v našej servisnej zóne zabezpečíme do 48 hodín.',
+          en: 'The statutory consumer warranty is 24 months; Daikin extends it to up to 5 years and Samsung to 3 years when a certified company installs the unit. In our service area we arrange a service visit within 48 hours.',
+          de: 'Die gesetzliche Gewährleistung für Verbraucher beträgt 24 Monate; Daikin und Samsung verlängern sie bei Montage durch einen zertifizierten Betrieb auf bis zu 5 Jahre. In unserem Servicegebiet organisieren wir einen Serviceeinsatz innerhalb von 48 Stunden.',
+          uk: 'Законна гарантія для споживачів — 24 місяці; за монтажу сертифікованою компанією Daikin надає продовжену гарантію до 5 років, Samsung — 3 роки. Виїзд сервісу в нашій сервісній зоні забезпечуємо протягом 48 годин.',
         },
       },
     ],
@@ -149,7 +173,7 @@ export const categories: SeedCategory[] = [
         h1: 'Nástenné klimatizácie',
         metaTitle: 'Nástenné klimatizácie — split systémy 2,5 až 7 kW',
         metaDescription:
-          'Nástenné split klimatizácie 2,5–7 kW pre miestnosti 15–70 m². Daikin Sensira+ a Perfera, Mitsubishi Electric MSZ. Skladom, cena s montážou.',
+          'Nástenné split klimatizácie 2,5–7 kW pre miestnosti 15–70 m². Daikin Stylish, Emura, Perfera, Comfora, Sensira a Samsung WindFree. Cena podľa katalógu 2026.',
       },
       en: {
         name: 'Wall-mounted air conditioners',
@@ -157,7 +181,7 @@ export const categories: SeedCategory[] = [
         h1: 'Wall-mounted air conditioners',
         metaTitle: 'Wall-mounted air conditioners — split systems 2.5 to 7 kW',
         metaDescription:
-          'Wall-mounted split air conditioners 2.5–7 kW for rooms of 15–70 m². Daikin Sensira+ and Perfera, Mitsubishi Electric MSZ. In stock, price with installation.',
+          'Wall-mounted split air conditioners 2.5–7 kW for rooms of 15–70 m². Daikin Stylish, Emura, Perfera, Comfora, Sensira and Samsung WindFree. 2026 catalogue prices.',
       },
       de: {
         name: 'Wandgeräte',
@@ -165,7 +189,7 @@ export const categories: SeedCategory[] = [
         h1: 'Wand-Klimageräte',
         metaTitle: 'Wand-Klimageräte — Splitanlagen 2,5 bis 7 kW',
         metaDescription:
-          'Wand-Split-Klimageräte 2,5–7 kW für Räume von 15–70 m². Daikin Sensira+ und Perfera, Mitsubishi Electric MSZ. Auf Lager, Preis mit Montage.',
+          'Wand-Split-Klimageräte 2,5–7 kW für Räume von 15–70 m². Daikin und Samsung WindFree. Auf Lager, Preis mit Montage.',
       },
       // REVIEW: native check
       uk: {
@@ -174,10 +198,40 @@ export const categories: SeedCategory[] = [
         h1: 'Настінні кондиціонери',
         metaTitle: 'Настінні кондиціонери — спліт-системи від 2,5 до 7 кВт',
         metaDescription:
-          'Настінні спліт-кондиціонери 2,5–7 кВт для приміщень 15–70 м². Daikin Sensira+ і Perfera, Mitsubishi Electric MSZ. У наявності, з монтажем.',
+          'Настінні спліт-кондиціонери 2,5–7 кВт для приміщень 15–70 м². Daikin Stylish, Emura, Perfera, Comfora, Sensira і Samsung WindFree. Ціни за каталогом 2026.',
       },
     },
   },
+  ...catalogSubcategories([
+    {
+      slug: 'parapetne-klimatizacie',
+      sortOrder: 13,
+      sk: ['Parapetné klimatizácie', 'parapetne', 'Parapetné (podlahové) klimatizačné jednotky Daikin Perfera s vykurovaním a chladením.'],
+      en: ['Floor-standing consoles', 'floor-console', 'Daikin Perfera floor-standing console units for heating and cooling.'],
+      uk: ['Підлогові кондиціонери', 'pidlohovi', 'Підлогові (парапетні) блоки Daikin Perfera для обігріву та охолодження.'],
+    },
+    {
+      slug: 'kazetove-klimatizacie',
+      sortOrder: 14,
+      sk: ['Kazetové klimatizácie', 'kazetove', 'Stropné kazetové jednotky Daikin a Samsung WindFree — 1-cestné, 4-cestné a s kruhovým výfukom.'],
+      en: ['Cassette units', 'cassette', 'Daikin and Samsung WindFree ceiling cassettes — 1-way, 4-way and round-flow.'],
+      uk: ['Касетні кондиціонери', 'kasetni', 'Стельові касетні блоки Daikin і Samsung WindFree — 1-, 4-потокові та з круговим потоком.'],
+    },
+    {
+      slug: 'kanalove-klimatizacie',
+      sortOrder: 15,
+      sk: ['Kanálové klimatizácie', 'kanalove', 'Kanálové jednotky Daikin skryté v podhľade, s rozvodom vzduchu do viacerých miestností.'],
+      en: ['Ducted units', 'ducted', 'Daikin ducted units concealed in the ceiling, distributing air to several rooms.'],
+      uk: ['Канальні кондиціонери', 'kanalni', 'Канальні блоки Daikin, приховані в стелі, з розподілом повітря по кількох кімнатах.'],
+    },
+    {
+      slug: 'multisplit-klimatizacie',
+      sortOrder: 16,
+      sk: ['Multisplit systémy', 'multisplit', 'Vonkajšie multisplit jednotky a kompatibilné vnútorné jednotky Daikin a Samsung — viac miestností na jednu vonkajšiu jednotku.'],
+      en: ['Multi-split systems', 'multi-split', 'Daikin and Samsung multi-split outdoor units and compatible indoor units — several rooms on one outdoor unit.'],
+      uk: ['Мульти-спліт системи', 'multy-split', 'Зовнішні мульти-спліт блоки та сумісні внутрішні блоки Daikin і Samsung — кілька кімнат на один зовнішній блок.'],
+    },
+  ]),
   {
     slug: 'mobilne-klimatizacie',
     parentSlug: 'klimatizacie',
@@ -231,7 +285,7 @@ export const categories: SeedCategory[] = [
         h1: 'Tepelné čerpadlá vzduch–voda a vzduch–vzduch',
         metaTitle: 'Tepelné čerpadlá vzduch–voda s montážou',
         metaDescription:
-          'Tepelné čerpadlá Daikin Altherma a Mitsubishi Ecodan pre rodinné domy 100–250 m². Návrh výkonu, montáž certifikovanou firmou, podklady k dotácii.',
+          'Tepelné čerpadlá Daikin Altherma pre rodinné domy 100–250 m². Návrh výkonu, montáž certifikovanou firmou, podklady k dotácii.',
       },
       en: {
         name: 'Heat pumps',
@@ -239,7 +293,7 @@ export const categories: SeedCategory[] = [
         h1: 'Air-to-water and air-to-air heat pumps',
         metaTitle: 'Air-to-water heat pumps with installation',
         metaDescription:
-          'Daikin Altherma and Mitsubishi Ecodan heat pumps for family homes of 100–250 m². Capacity design, certified installation, subsidy paperwork.',
+          'Daikin Altherma heat pumps for family homes of 100–250 m². Capacity design, certified installation, subsidy paperwork.',
       },
       de: {
         name: 'Wärmepumpen',
@@ -247,7 +301,7 @@ export const categories: SeedCategory[] = [
         h1: 'Luft-Wasser- und Luft-Luft-Wärmepumpen',
         metaTitle: 'Luft-Wasser-Wärmepumpen mit Montage',
         metaDescription:
-          'Wärmepumpen Daikin Altherma und Mitsubishi Ecodan für Einfamilienhäuser mit 100–250 m². Leistungsauslegung, zertifizierte Montage, Förderunterlagen.',
+          'Wärmepumpen Daikin Altherma für Einfamilienhäuser mit 100–250 m². Leistungsauslegung, zertifizierte Montage, Förderunterlagen.',
       },
       // REVIEW: native check
       uk: {
@@ -256,7 +310,7 @@ export const categories: SeedCategory[] = [
         h1: 'Теплові насоси повітря–вода та повітря–повітря',
         metaTitle: 'Теплові насоси повітря–вода з монтажем',
         metaDescription:
-          'Теплові насоси Daikin Altherma та Mitsubishi Ecodan для приватних будинків 100–250 м². Розрахунок потужності, монтаж сертифікованою компанією.',
+          'Теплові насоси Daikin Altherma для приватних будинків 100–250 м². Розрахунок потужності, монтаж сертифікованою компанією.',
       },
     },
   },

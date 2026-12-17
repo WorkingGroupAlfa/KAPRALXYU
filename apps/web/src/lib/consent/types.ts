@@ -1,9 +1,9 @@
 /**
  * Consent model shared by the CMP (client), the layout (server) and the log endpoint.
- * The decision lives in the first-party cookie `karpan_consent` (12 months, JSON) — a NECESSARY
+ * The decision lives in the first-party cookie `terra_consent` (12 months, JSON) — a NECESSARY
  * cookie itself, because it records the refusal as well as the acceptance.
  */
-export const CONSENT_COOKIE = 'karpan_consent';
+export const CONSENT_COOKIE = 'terra_consent';
 export const CONSENT_MAX_AGE_DAYS = 365;
 
 export const CONSENT_CATEGORIES = ['NECESSARY', 'FUNCTIONAL', 'ANALYTICS', 'MARKETING'] as const;

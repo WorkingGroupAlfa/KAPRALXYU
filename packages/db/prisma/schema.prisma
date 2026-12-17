@@ -1,4 +1,4 @@
-// Karpan store — Prisma schema.
+// Terra Energia store — Prisma schema.
 // Conventions:
 //  - money is Int cents (EUR), VAT rates are basis points (2300 = 23 %)
 //  - translatable content lives in *Translation tables keyed by (entityId, locale)
@@ -582,7 +582,7 @@ model Customer {
   /// Verified F-gas certified business (allows CERTIFIED_BUSINESS install choice).
   isCertifiedInstaller Boolean   @default(false)
   /// B2B display preference: show prices without VAT. Reserved for customer accounts (not yet built);
-  /// the storefront price mode today is the `karpan_price_mode` cookie toggled in the topbar.
+  /// the storefront price mode today is the `terra_price_mode` cookie toggled in the topbar.
   showPricesWithoutVat Boolean   @default(false)
   defaultLocale        Locale    @default(SK)
   marketingConsentAt   DateTime?

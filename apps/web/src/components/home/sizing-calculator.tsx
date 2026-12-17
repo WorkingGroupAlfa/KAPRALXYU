@@ -22,8 +22,8 @@ import { StockStatus } from '@/components/catalog/stock-status';
  * The last result is kept in localStorage and restored on return, keyed by an anonymous id.
  */
 
-const STORAGE_KEY = 'karpan.sizing.last';
-const ANON_KEY = 'karpan.anon';
+const STORAGE_KEY = 'terra.sizing.last';
+const ANON_KEY = 'terra.anon';
 
 const formSchema = sizingInputSchema.pick({ areaM2: true, roomType: true, insulation: true });
 type FormValues = z.input<typeof formSchema>;

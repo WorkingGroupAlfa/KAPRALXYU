@@ -1,4 +1,4 @@
-import { unstable_cache } from 'next/cache';
+import { unstable_cache } from '@/lib/data-cache';
 import { toDbLocale, type AppLocale } from '@karpan/shared';
 import type { EnergyClass, ProductType, StockPolicy } from '@karpan/db';
 import { Prisma, prisma } from '@/lib/db';
@@ -8,6 +8,7 @@ import { routing } from '@/i18n/routing';
 import { PAGE_SIZE, type ListingFilters } from './filters';
 import { collectCategoryIds, flattenTree, getCategoryTree, type CategoryNode } from './tree';
 import { sanitizeHtml } from '@/lib/html/sanitize';
+import { mediaUrl } from '@/lib/media';
 
 /**
  * Product read models. Everything returned here is plain JSON (no Decimal/Date instances)
@@ -151,9 +152,6 @@ export interface ProductDetailDto extends ProductCardDto {
   updatedAt: string;
 }
 
-const mediaBase = (
-  process.env.NEXT_PUBLIC_MEDIA_BASE_URL ?? 'http://localhost:9000/karpan-media'
-).replace(/\/$/, '');
 
 function toImage(
   media: {
@@ -175,7 +173,7 @@ function toImage(
     media.altSk ??
     '';
   return {
-    url: media.sizeBytes > 0 ? `${mediaBase}/${media.storageKey}` : null,
+    url: media.sizeBytes > 0 ? mediaUrl(media.storageKey) : null,
     alt,
     width: media.width ?? 1200,
     height: media.height ?? 900,
@@ -560,7 +558,7 @@ function toDetail(row: DetailRow, locale: AppLocale): ProductDetailDto | null {
       .filter((d, i, arr) => arr.findIndex((x) => x.kind === d.kind) === i)
       .map((d) => ({
         kind: d.kind,
-        url: `${mediaBase}/${d.media.storageKey}`,
+        url: mediaUrl(d.media.storageKey),
         hasFile: d.media.sizeBytes > 0,
       })),
     variants: row.variants.map((v) => ({

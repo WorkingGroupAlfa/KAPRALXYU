@@ -18,7 +18,6 @@ export interface LegalTokens {
 const LOCALE_TAG: Record<AppLocale, string> = {
   sk: 'sk-SK',
   en: 'en-GB',
-  de: 'de-DE',
   uk: 'uk-UA',
 };
 

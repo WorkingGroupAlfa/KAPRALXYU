@@ -248,10 +248,10 @@ export const categoryContent2: Record<string, Omit<CategoryContent, 'uk'>> = {
           uk: 'Чи підійде модуль Wi‑Fi до мого старішого блоку?',
         },
         answer: {
-          sk: 'Pri Daikin a Mitsubishi Electric spravidla áno pre modely od roku 2015; pri každom module uvádzame kompatibilné rady. Napíšte nám typové označenie a overíme to.',
-          en: 'For Daikin and Mitsubishi Electric usually yes for models from 2015; each module lists compatible ranges. Send us the model code and we check.',
-          de: 'Bei Daikin und Mitsubishi Electric meist ja für Modelle ab 2015; bei jedem Modul stehen die kompatiblen Baureihen. Schicken Sie uns die Typenbezeichnung, wir prüfen es.',
-          uk: 'Для Daikin і Mitsubishi Electric зазвичай так — для моделей від 2015 року; у кожного модуля вказано сумісні серії. Надішліть нам код моделі, і ми перевіримо.',
+          sk: 'Pri Daikin a Samsung spravidla áno pre modely od roku 2015; pri každom module uvádzame kompatibilné rady. Napíšte nám typové označenie a overíme to.',
+          en: 'For Daikin and Samsung usually yes for models from 2015; each module lists compatible ranges. Send us the model code and we check.',
+          de: 'Bei Daikin und Samsung meist ja für Modelle ab 2015; bei jedem Modul stehen die kompatiblen Baureihen. Schicken Sie uns die Typenbezeichnung, wir prüfen es.',
+          uk: 'Для Daikin і Samsung зазвичай так — для моделей від 2015 року; у кожного модуля вказано сумісні серії. Надішліть нам код моделі, і ми перевіримо.',
         },
       },
       {

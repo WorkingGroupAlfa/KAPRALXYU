@@ -1,5 +1,6 @@
 import 'server-only';
 import { createHmac, createHash } from 'node:crypto';
+import { siteUrl } from '@/lib/site';
 
 /**
  * Minimal S3-compatible client (AWS SigV4) for MinIO / S3 without an SDK dependency:
@@ -103,7 +104,9 @@ export function presignPut(
 /** Public URL of an object (served via NEXT_PUBLIC_MEDIA_BASE_URL). */
 export function publicMediaUrl(key: string): string {
   const base = (
-    process.env.NEXT_PUBLIC_MEDIA_BASE_URL ?? 'http://localhost:9000/karpan-media'
+    process.env.NEXT_PUBLIC_MEDIA_BASE_URL ?? 'http://localhost:9000/terra-media'
   ).replace(/\/$/, '');
+  // Files bundled in apps/web/public (catalogue photos) are served by the site itself.
+  if (key.startsWith('/')) return `${siteUrl}${key.split('#')[0]}`;
   return `${base}/${key}`;
 }

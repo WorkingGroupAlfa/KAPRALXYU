@@ -59,7 +59,7 @@ export function StickyBar({
           onClick={() =>
             startTransition(async () => {
               const r = await addToCart({ variantId, quantity: 1 });
-              if (r.ok) window.dispatchEvent(new Event('karpan:cart'));
+              if (r.ok) window.dispatchEvent(new Event('terra:cart'));
               toast(r.ok ? t('cart.added') : t('cart.errors.generic'));
             })
           }

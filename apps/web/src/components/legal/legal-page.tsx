@@ -244,7 +244,7 @@ async function ShippingTable({ locale }: { locale: AppLocale }) {
   ]);
   const money = (c: number) => format.number(c / 100, 'currency');
   const pick = (sk: string, en: string, de: string, uk?: string | null) =>
-    locale === 'en' ? en : locale === 'de' ? de : locale === 'uk' ? uk?.trim() || en : sk;
+    locale === 'en' ? en : locale === 'uk' ? uk?.trim() || en : sk;
   return (
     // A horizontally scrolling table must be reachable by keyboard (axe: scrollable-region-focusable).
     <div

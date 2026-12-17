@@ -1,6 +1,6 @@
 {
   "common": {
-    "siteName": "Karpan",
+    "siteName": "Terra Energia",
     "tagline": "Klimatizácie, tepelné čerpadlá a vykurovanie s montážou",
     "skipToContent": "Preskočiť na obsah",
     "close": "Zavrieť",
@@ -290,7 +290,17 @@
       "included_pipe_length": "Potrubie v cene",
       "extra_metre_price": "Každý ďalší meter",
       "duration": "Trvanie montáže",
-      "team": "Tím"
+      "team": "Tím",
+      "series": "Rada",
+      "system": "Systém",
+      "finish": "Farebné prevedenie",
+      "airflow": "Prietok vzduchu",
+      "heat_recovery_efficiency": "Účinnosť rekuperácie tepla",
+      "heater_power": "Výkon ohrievača",
+      "duct_diameter": "Priemer potrubia",
+      "compatible_with": "Použiteľné s",
+      "noise_level": "Hlučnosť",
+      "award": "Ocenenie"
     },
     "reviews": {
       "summary": "Priemerné hodnotenie {average, number, ::.0} z 5 na základe {count, plural, =1 {1 recenzie} few {# recenzií} other {# recenzií}} overených zákazníkov.",
@@ -399,7 +409,7 @@
   "catalog": {
     "title": "Katalóg",
     "metaDescription": "Klimatizácie, tepelné čerpadlá, vykurovanie, rekuperácia a ohrievače vody s montážou po celom Slovensku.",
-    "intro": "Vyberte kategóriu. Pri každom produkte uvádzame výkon, odporúčanú plochu, hlučnosť, energetickú triedu a reálny stav skladu.",
+    "intro": "Vyberte, čo potrebujete — jedným klikom ste pri modeloch.",
     "aboutCategory": "O kategórii",
     "subcategories": "Podkategórie",
     "results": "{count, plural, =0 {Žiadne produkty} =1 {1 produkt} few {# produkty} other {# produktov}}",
@@ -437,6 +447,22 @@
       "label": "Stránkovanie",
       "previous": "Predchádzajúca strana",
       "next": "Nasledujúca strana"
+    },
+    "index": {
+      "acByType": "Klimatizácie podľa typu",
+      "more": "Ďalší sortiment",
+      "browse": "Zobraziť",
+      "hints": {
+        "nastenne-klimatizacie": "Najčastejšia voľba — jedna miestnosť, byt aj dom",
+        "parapetne-klimatizacie": "Pod okno, ideálne aj na vykurovanie",
+        "kazetove-klimatizacie": "Do podhľadu — kancelárie, obchody, veľké priestory",
+        "kanalove-klimatizacie": "Skryté v strope, vzduch do viacerých miestností",
+        "multisplit-klimatizacie": "Viac miestností na jednu vonkajšiu jednotku",
+        "mobilne-klimatizacie": "Bez montáže vonkajšej jednotky",
+        "vetranie-rekuperacia": "Čerstvý vzduch bez tepelných strát",
+        "prislusenstvo": "Panely, ovládače a Wi-Fi moduly",
+        "sluzby": "Montáž certifikovanými technikmi"
+      }
     }
   },
   "search": {
