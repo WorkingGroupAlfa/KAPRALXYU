@@ -118,14 +118,14 @@
       "mapCaption": "Montáž a servis len na území Slovenska, do 100 km od Bratislavy"
     },
     "proof": {
-      "title": "Hodnotenia a naše realizácie",
-      "lead": "Čo o nás píšu zákazníci na Google a ako vyzerá hotová montáž.",
+      "title": "Naše realizácie",
+      "lead": "Fotografie z našich montáží v domoch aj firemných priestoroch.",
       "google": "Hodnotenia z Google",
       "count": "{count, plural, =1 {# hodnotenie na Google} few {# hodnotenia na Google} other {# hodnotení na Google}}",
       "stars": "Hodnotenie {value} z 5",
       "reviewPlace": "Miesto pre hodnotenie z Google",
-      "worksTitle": "Príklady našich prác",
-      "workPlace": "Miesto pre fotografiu montáže"
+      "more": "Ďalšie fotografie ({count})",
+      "less": "Zobraziť menej"
     },
     "guides": {
       "title": "Skôr než si vyberiete",

@@ -8,7 +8,6 @@ import { CompareToggle } from './compare-toggle';
 import { EnergyClassBadge } from './energy-label';
 import { MediaImage } from './media-image';
 import { Price } from './price';
-import { StockStatus } from './stock-status';
 
 /**
  * Listing card, in the order a buyer decides: which unit and whether it is a complete set, room size /
@@ -182,7 +181,6 @@ export function ProductCard({
               lowest30d: t('common.lowestPrice30d'),
             }}
           />
-          <StockStatus stock={product.stock} size="sm" className="mt-1 [&_[aria-hidden]]:hidden" />
           <div className="mt-4">
             {soldOut ? (
               <a

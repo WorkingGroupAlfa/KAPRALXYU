@@ -1,30 +1,76 @@
 import Image from 'next/image';
-import { ImageIcon, Star } from 'lucide-react';
+import { ChevronDown, Star } from 'lucide-react';
 import { getFormatter, getLocale, getTranslations } from 'next-intl/server';
 import { cn } from '@/lib/cn';
 import type { Locale } from '@/i18n/routing';
-import { FINISHED_WORKS, GOOGLE_PROFILE, GOOGLE_REVIEWS } from '@/content/social-proof';
+import {
+  FINISHED_WORKS,
+  GOOGLE_PROFILE,
+  GOOGLE_REVIEWS,
+  type FinishedWork,
+} from '@/content/social-proof';
 
 const REVIEW_PLACES = 3;
-const WORK_PLACES = 5;
+const LEAD_WORKS = 5;
 
-/** Google reviews and finished installations (content/social-proof.ts). */
+/** Finished installations and Google reviews (content/social-proof.ts). */
 export async function SocialProof() {
   const locale = (await getLocale()) as Locale;
   const t = await getTranslations('home.proof');
   const format = await getFormatter();
   const { url, rating, count } = GOOGLE_PROFILE;
   const reviews = GOOGLE_REVIEWS.slice(0, REVIEW_PLACES);
-  const works = FINISHED_WORKS.slice(0, WORK_PLACES);
 
   return (
     <section className="section-gap border-b border-border">
       <div className="container-content">
-        <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-5">
-          <div>
-            <h2>{t('title')}</h2>
-            <p className="mt-3 text-steel">{t('lead')}</p>
-          </div>
+        <h2>{t('title')}</h2>
+        <p className="mt-3 text-steel">{t('lead')}</p>
+
+        <ul className="mt-6 grid grid-cols-2 gap-x-3 gap-y-6 md:mt-8 md:gap-x-4 lg:grid-cols-4 lg:grid-rows-2">
+          {FINISHED_WORKS.slice(0, LEAD_WORKS).map((w, i) => (
+            <li key={w.src} className={cn(i === 0 && 'col-span-2 lg:row-span-2')}>
+              <Work
+                work={w}
+                locale={locale}
+                sizes={
+                  i === 0 ? '(min-width: 1024px) 50vw, 100vw' : '(min-width: 1024px) 25vw, 50vw'
+                }
+                frame={i === 0 ? 'aspect-[4/3] lg:aspect-auto lg:flex-1' : 'aspect-[4/3]'}
+              />
+            </li>
+          ))}
+        </ul>
+        {FINISHED_WORKS.length > LEAD_WORKS ? (
+          <details className="group mt-6 md:mt-8">
+            <summary className="mx-auto flex h-12 w-fit cursor-pointer list-none items-center gap-2 rounded border border-border-strong px-5 font-semibold hover:border-ink [&::-webkit-details-marker]:hidden">
+              <span className="group-open:hidden">
+                {t('more', { count: FINISHED_WORKS.length - LEAD_WORKS })}
+              </span>
+              <span className="hidden group-open:inline">{t('less')}</span>
+              <ChevronDown
+                className="size-5 transition-transform group-open:rotate-180"
+                aria-hidden="true"
+                strokeWidth={1.5}
+              />
+            </summary>
+            <ul className="mt-6 grid grid-cols-2 gap-x-3 gap-y-6 md:mt-8 md:grid-cols-3 md:gap-x-4">
+              {FINISHED_WORKS.slice(LEAD_WORKS).map((w) => (
+                <li key={w.src}>
+                  <Work
+                    work={w}
+                    locale={locale}
+                    sizes="(min-width: 768px) 33vw, 50vw"
+                    frame="aspect-square"
+                  />
+                </li>
+              ))}
+            </ul>
+          </details>
+        ) : null}
+
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-x-10 gap-y-4 md:mt-14">
+          <h3 className="text-xl md:text-2xl">{t('google')}</h3>
           <div className="flex items-center gap-3">
             <GoogleMark className="size-8 shrink-0" />
             {rating !== null && count !== null && url ? (
@@ -39,13 +85,11 @@ export async function SocialProof() {
                   {t('count', { count })}
                 </span>
               </a>
-            ) : (
-              <span className="font-semibold">{t('google')}</span>
-            )}
+            ) : null}
           </div>
         </div>
 
-        <ul className="mt-6 grid gap-4 md:mt-8 md:grid-cols-3">
+        <ul className="mt-4 grid gap-4 md:mt-6 md:grid-cols-3">
           {reviews.length > 0
             ? reviews.map((r) => (
                 <li
@@ -77,49 +121,39 @@ export async function SocialProof() {
                 </li>
               ))}
         </ul>
-
-        <h3 className="mt-10 text-xl md:mt-14 md:text-2xl">{t('worksTitle')}</h3>
-        <ul className="mt-4 grid grid-cols-2 gap-3 md:mt-6 md:gap-4 lg:grid-cols-4 lg:grid-rows-2">
-          {Array.from({ length: works.length || WORK_PLACES }, (_, i) => {
-            const work = works[i];
-            return (
-              <li
-                key={work?.src ?? i}
-                className={cn(
-                  'relative overflow-hidden rounded bg-surface',
-                  i === 0 ? 'col-span-2 aspect-[4/3] lg:row-span-2 lg:aspect-auto' : 'aspect-[4/3]',
-                )}
-              >
-                {work ? (
-                  <figure>
-                    <Image
-                      src={work.src}
-                      alt={work.title[locale]}
-                      fill
-                      sizes={
-                        i === 0
-                          ? '(min-width: 1024px) 50vw, 100vw'
-                          : '(min-width: 1024px) 25vw, 50vw'
-                      }
-                      className="object-cover"
-                    />
-                    <figcaption className="absolute inset-x-0 bottom-0 bg-linear-to-t from-ink/80 to-transparent p-3 pt-10 text-sm text-white md:p-4 md:pt-12">
-                      <span className="block font-semibold">{work.title[locale]}</span>
-                      {work.place}
-                    </figcaption>
-                  </figure>
-                ) : (
-                  <div className="flex h-full flex-col items-center justify-center gap-2 p-4 text-center text-sm text-steel">
-                    <ImageIcon className="size-6" aria-hidden="true" strokeWidth={1.5} />
-                    {t('workPlace')}
-                  </div>
-                )}
-              </li>
-            );
-          })}
-        </ul>
       </div>
     </section>
+  );
+}
+
+function Work({
+  work,
+  locale,
+  sizes,
+  frame,
+}: {
+  work: FinishedWork;
+  locale: Locale;
+  sizes: string;
+  frame: string;
+}) {
+  return (
+    <figure className="flex h-full flex-col">
+      <div className={cn('relative overflow-hidden rounded bg-surface', frame)}>
+        <Image
+          src={work.src}
+          alt={work.title[locale]}
+          fill
+          sizes={sizes}
+          className="object-cover"
+          style={work.position ? { objectPosition: work.position } : undefined}
+        />
+      </div>
+      <figcaption className="mt-3">
+        <span className="block font-semibold leading-snug">{work.title[locale]}</span>
+        <span className="mt-1 block text-sm text-steel">{work.text[locale]}</span>
+      </figcaption>
+    </figure>
   );
 }
 

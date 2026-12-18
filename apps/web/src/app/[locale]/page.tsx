@@ -183,7 +183,7 @@ export default async function HomePage({ params }: Props) {
                 </a>
               </div>
               {/* Phones: a swipeable row, the next card peeks in; from sm up a grid. */}
-              <ul className="-mx-[16px] mt-4 flex snap-x snap-mandatory scroll-px-[16px] gap-3 overflow-x-auto px-[16px] [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 md:mt-6 lg:grid-cols-4">
+              <ul className="relative -mx-[16px] mt-4 flex snap-x snap-mandatory scroll-px-[16px] gap-3 overflow-x-auto px-[16px] [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 md:mt-6 lg:grid-cols-4">
                 {home.products.map((p) => (
                   <li key={p.id} className="w-[82%] shrink-0 snap-start sm:w-auto">
                     <ProductCard product={p} className="h-full" />

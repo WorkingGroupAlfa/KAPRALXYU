@@ -118,14 +118,14 @@
       "mapCaption": "Installation and service in Slovakia only, within 100 km of Bratislava"
     },
     "proof": {
-      "title": "Reviews and our work",
-      "lead": "What customers say about us on Google, and what a finished installation looks like.",
+      "title": "Our work",
+      "lead": "Photos from our installations in homes and commercial buildings.",
       "google": "Google reviews",
       "count": "{count, plural, =1 {# Google review} other {# Google reviews}}",
       "stars": "Rated {value} out of 5",
       "reviewPlace": "Place for a Google review",
-      "worksTitle": "Examples of our work",
-      "workPlace": "Place for an installation photo"
+      "more": "More photos ({count})",
+      "less": "Show less"
     },
     "guides": {
       "title": "Before you choose",
