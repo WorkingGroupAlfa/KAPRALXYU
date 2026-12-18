@@ -1,7 +1,6 @@
 import type { Metadata } from 'next';
 import {
   ArrowRight,
-  Building2,
   Droplets,
   Flame,
   HardHat,
@@ -93,7 +92,7 @@ export default async function HomePage({ params }: Props) {
   const services = [
     { key: 'survey', icon: Ruler, href: `${installHref}#obhliadka` },
     { key: 'install', icon: Wrench, href: installHref },
-    { key: 'multi', icon: Building2, href: `${installHref}#obhliadka` },
+    { key: 'heatPump', icon: Thermometer, href: `${installHref}#obhliadka` },
     { key: 'care', icon: ShieldCheck, href: getPathname({ href: '/kontakt', locale }) },
   ] as const;
 

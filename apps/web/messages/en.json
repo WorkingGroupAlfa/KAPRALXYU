@@ -94,9 +94,9 @@
         "text": "We mount the indoor and outdoor unit, run the piping, start the system and show you the controls.",
         "link": "Installation prices"
       },
-      "multi": {
-        "title": "Systems for several rooms",
-        "text": "We design and install multi-split, cassette and ducted systems for houses, offices and shops.",
+      "heatPump": {
+        "title": "Heat pump installation",
+        "text": "We choose the right heat pump for your house, mount the units, connect it to heating and hot water and set it up.",
         "link": "Get a quote"
       },
       "care": {

@@ -94,9 +94,9 @@
         "text": "Osadíme vnútornú aj vonkajšiu jednotku, natiahneme potrubie, zariadenie spustíme a ukážeme ovládanie.",
         "link": "Cenník montáže"
       },
-      "multi": {
-        "title": "Systémy pre viac miestností",
-        "text": "Navrhneme a namontujeme multisplit, kazetové aj kanálové klimatizácie do domov, kancelárií a prevádzok.",
+      "heatPump": {
+        "title": "Montáž tepelných čerpadiel",
+        "text": "Vyberieme tepelné čerpadlo pre váš dom, osadíme jednotky, napojíme ho na kúrenie a teplú vodu a nastavíme.",
         "link": "Získať cenovú ponuku"
       },
       "care": {
