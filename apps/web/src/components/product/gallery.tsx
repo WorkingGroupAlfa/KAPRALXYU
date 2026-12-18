@@ -57,7 +57,7 @@ export function Gallery({ images, productName }: { images: ImageDto[]; productNa
                   image={image}
                   sizes="(min-width: 1024px) 640px, 100vw"
                   priority={index === 0}
-                  caption={image?.url ? undefined : `[FOTO: ${productName}]`}
+                  caption={image?.url ? undefined : productName}
                 />
               </div>
             ))}

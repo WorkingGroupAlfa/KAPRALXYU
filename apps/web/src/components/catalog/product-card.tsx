@@ -81,7 +81,7 @@ export function ProductCard({
           // download a half-width image for a full-width card.
           sizes="(min-width: 1280px) 300px, (min-width: 640px) 45vw, 100vw"
           priority={priority}
-          caption={product.image?.url ? undefined : `[FOTO: ${product.name}]`}
+          caption={product.image?.url ? undefined : product.name}
           className="rounded"
         />
         <CompareToggle
