@@ -440,7 +440,7 @@ dialog[open].ui-sheet-bottom {
  * ------------------------------------------------------------------------- */
 .hero-screen {
   /* header 4rem + search row 3.25rem + bottom bar 3.5rem + borders */
-  min-height: calc(100svh - 10.75rem - 2px - env(safe-area-inset-bottom, 0px));
+  min-height: calc(100svh - 10.75rem - 3px - env(safe-area-inset-bottom, 0px));
 }
 @media (min-width: 48rem) {
   .hero-screen {

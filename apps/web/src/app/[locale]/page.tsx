@@ -96,16 +96,16 @@ export default async function HomePage({ params }: Props) {
       {/* HERO — pain → solution headline and the enquiry form, filling the screen under the header. */}
       <section className="hero-screen relative isolate flex items-center overflow-hidden bg-ink text-white">
         <HeroVideo />
-        <div className="absolute inset-0 bg-ink/70" aria-hidden="true" />
-        <div className="container-content relative py-6 md:py-12">
-          <h1 className="max-w-[56rem] text-2xl text-white md:text-4xl">
+        <div className="absolute inset-0 bg-linear-to-b from-ink/65 to-ink/55 md:bg-linear-to-r md:from-ink/75 md:to-ink/25" aria-hidden="true" />
+        <div className="container-content relative py-4 md:py-12">
+          <h1 className="max-w-[56rem] text-xl text-white md:text-4xl">
             <span className="block text-[#ff8a70]">{t('hero.pain')}</span>
             <span className="mt-1 block text-[#5fd98c] md:mt-2">{t('hero.solution')}</span>
           </h1>
           <p className="mt-3 max-w-[44rem] text-base text-white/90 md:mt-5 md:text-lg">
             {t('heroSubtitle')}
           </p>
-          <div className="mt-5 md:mt-10">
+          <div className="mt-4 md:mt-10">
             <HeroForm phone={{ display: company.phone, href: company.phoneHref }} />
           </div>
         </div>
