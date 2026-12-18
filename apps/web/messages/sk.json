@@ -56,8 +56,8 @@
   },
   "home": {
     "hero": {
-      "pain": "Doma raz horúco, raz zima?",
-      "solution": "Klimatizáciu vám profesionálne namontujeme v Bratislave.",
+      "line1": "Vy si vyberiete komfort.",
+      "line2": "O zvyšok sa postaráme my.",
       "form": {
         "label": "Dopyt na montáž",
         "name": "Meno",
@@ -67,14 +67,14 @@
         "submit": "Odoslať dopyt",
         "notReady": "Online dopyty zatiaľ nespracúvame, formulár sa neodoslal. Zavolajte nám:",
         "services": {
-          "install": "Montáž klimatizácie",
-          "supplyInstall": "Klimatizácia aj s montážou",
-          "service": "Servis a čistenie",
+          "install": "Montáž zariadenia",
+          "supplyInstall": "Zariadenie aj s montážou",
+          "service": "Servis a údržba",
           "advice": "Poradiť s výberom"
         }
       }
     },
-    "heroSubtitle": "Nechajte nám kontakt. Poradíme s výberom, cenu montáže poznáte vopred a o zapojenie sa postará certifikovaný technik.",
+    "heroSubtitle": "Profesionálna montáž klimatizačnej a vykurovacej techniky v Bratislave a okolí",
     "axis": {
       "cooling": "chladenie",
       "heating": "vykurovanie",

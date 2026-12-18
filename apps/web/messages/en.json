@@ -56,8 +56,8 @@
   },
   "home": {
     "hero": {
-      "pain": "Too hot one day, too cold the next?",
-      "solution": "We install air conditioning professionally in Bratislava.",
+      "line1": "You choose the comfort.",
+      "line2": "We take care of the rest.",
       "form": {
         "label": "Installation enquiry",
         "name": "Name",
@@ -67,14 +67,14 @@
         "submit": "Send enquiry",
         "notReady": "Online enquiries are not live yet, so nothing was sent. Please call us:",
         "services": {
-          "install": "Air conditioner installation",
-          "supplyInstall": "Air conditioner with installation",
-          "service": "Service and cleaning",
+          "install": "Equipment installation",
+          "supplyInstall": "Equipment with installation",
+          "service": "Service and maintenance",
           "advice": "Help with choosing"
         }
       }
     },
-    "heroSubtitle": "Leave us your number. We help you choose, you know the installation price in advance, and a certified technician does the work.",
+    "heroSubtitle": "Professional installation of heating and cooling equipment in and around Bratislava",
     "axis": {
       "cooling": "cooling",
       "heating": "heating",

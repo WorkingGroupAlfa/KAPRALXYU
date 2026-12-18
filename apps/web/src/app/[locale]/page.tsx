@@ -93,16 +93,16 @@ export default async function HomePage({ params }: Props) {
     <>
       <JsonLd data={websiteJsonLd(locale, getPathname({ href: '/vyhladavanie', locale }))} />
 
-      {/* HERO — pain → solution headline and the enquiry form, filling the screen under the header. */}
+      {/* HERO — one promise to the customer and the enquiry form, filling the screen under the header. */}
       <section className="hero-screen relative isolate flex items-center overflow-hidden bg-ink text-white">
         <HeroVideo />
-        <div className="absolute inset-0 bg-linear-to-b from-ink/65 to-ink/55 md:bg-linear-to-r md:from-ink/75 md:to-ink/25" aria-hidden="true" />
+        <div className="absolute inset-0 bg-linear-to-b from-ink/65 to-ink/55 md:from-ink/55 md:to-ink/45" aria-hidden="true" />
         <div className="container-content relative py-4 md:py-12">
-          <h1 className="max-w-[56rem] text-xl text-white md:text-4xl">
-            <span className="block text-[#ff8a70]">{t('hero.pain')}</span>
-            <span className="mt-1 block text-[#5fd98c] md:mt-2">{t('hero.solution')}</span>
+          <h1 className="text-center text-2xl text-white md:text-4xl">
+            <span className="block">{t('hero.line1')}</span>
+            <span className="block">{t('hero.line2')}</span>
           </h1>
-          <p className="mt-3 max-w-[44rem] text-base text-white/90 md:mt-5 md:text-lg">
+          <p className="mx-auto mt-3 max-w-[40rem] text-center text-base text-white/90 md:mt-5 md:text-lg">
             {t('heroSubtitle')}
           </p>
           <div className="mt-4 md:mt-10">
