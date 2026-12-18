@@ -26,7 +26,7 @@
     "regionLabel": "Delivery, installation and contact",
     "freeShippingAbove": "Free shipping over {amount}",
     "freeShippingNone": "Shipping by weight",
-    "installationRegion": "Installation: Bratislava and up to 100 km around"
+    "installationRegion": "Installation: Slovakia, within 100 km of Bratislava"
   },
   "nav": {
     "catalog": "Catalogue",
@@ -82,7 +82,7 @@
     },
     "installation": {
       "title": "We visit, advise and install",
-      "body": "You know the price, materials included, before work starts. We cover Bratislava and up to 100 km around it.",
+      "body": "You know the price, materials included, before work starts. We work in Slovakia: in Bratislava and within 100 km of it.",
       "steps": {
         "1": "Site visit or phone consultation",
         "2": "Exact quote including materials",
@@ -90,7 +90,7 @@
         "4": "Handover, training and warranty certificate"
       },
       "cta": "Book a site visit",
-      "mapCaption": "Installation and service: Bratislava and up to 100 km around"
+      "mapCaption": "Installation and service in Slovakia only, within 100 km of Bratislava"
     },
     "guides": {
       "title": "Before you choose",
@@ -417,7 +417,7 @@
   },
   "catalog": {
     "title": "Catalogue",
-    "metaDescription": "Air conditioners, heat pumps, heating and water heaters with installation in Bratislava and up to 100 km around.",
+    "metaDescription": "Air conditioners, heat pumps, heating and water heaters installed in Slovakia, in Bratislava and within 100 km of it.",
     "intro": "Pick what you need — one click takes you to the models.",
     "aboutCategory": "About this category",
     "subcategories": "Subcategories",
@@ -507,7 +507,7 @@
     "metaTitle": "Air-conditioner and heat-pump installation — price up front",
     "metaDescription": "Installation of split air conditioners and heat pumps. Price up front including materials, date within 10 days.",
     "title": "We visit, advise and install",
-    "lead": "You know the price, materials included, before work starts. We cover Bratislava and up to 100 km around it.",
+    "lead": "You know the price, materials included, before work starts. We work in Slovakia: in Bratislava and within 100 km of it.",
     "fgas": "Under Regulation (EU) 2024/573 equipment pre-charged with fluorinated refrigerant may only be commissioned by a certified person. That is why every order of a split air conditioner or heat pump asks you to choose: our installation, your own technician's certificate number, or confirmation that you are a certified company.",
     "howTitle": "How the installation works",
     "stepDetails": {
