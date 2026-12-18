@@ -38,12 +38,12 @@ export default async function ContactPage({ params }: Props) {
     { name: t('title'), href: getPathname({ href: '/kontakt', locale }) },
   ];
   return (
-    <div className="container-content py-8 md:py-12">
+    <div className="container-content page-gap">
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <Breadcrumbs items={crumbs} />
       <h1 className="mt-4">{t('title')}</h1>
       <p className="mt-3 max-w-[40rem] text-lg text-steel">{t('lead')}</p>
-      <div className="mt-10 grid gap-10 lg:grid-cols-12">
+      <div className="mt-8 grid gap-10 lg:grid-cols-12">
         <div className="lg:col-span-6">
           <ul className="flex flex-col divide-y divide-border border-y border-border">
             <li className="flex items-start gap-4 py-4">
@@ -101,16 +101,17 @@ export default async function ContactPage({ params }: Props) {
                   {company.street}, {company.postalCode} {company.city}
                 </p>
                 <p className="mt-2 text-sm text-steel">
-                  {tf('ico')}: <span className="data">{company.ico}</span> · {tf('dic')}:{' '}
-                  <span className="data">{company.dic}</span>
+                  {tf('ico')}: <span className="data">{company.ico}</span>
+                  <br />
+                  {tf('dic')}: <span className="data">{company.dic}</span>
                   {company.icDph ? (
                     <>
-                      {' '}
-                      · {tf('icDph')}: <span className="data">{company.icDph}</span>
+                      <br />
+                      {tf('icDph')}: <span className="data">{company.icDph}</span>
                     </>
                   ) : null}
                 </p>
-                <p className="text-sm text-steel">{company.registry}</p>
+                <p className="mt-2 text-sm text-steel">{company.registry}</p>
                 <p className="mt-2 text-sm text-steel">
                   {tf('supervisor')}: {company.supervisor}
                 </p>
@@ -122,7 +123,7 @@ export default async function ContactPage({ params }: Props) {
           ) : null}
         </div>
         <div className="lg:col-span-5 lg:col-start-8">
-          <div className="rounded border border-border p-5">
+          <div className="rounded border border-border p-4 sm:p-6">
             <h2 className="text-xl">{t('callback.title')}</h2>
             <p className="mb-5 mt-1 text-sm text-steel">{t('callback.lead')}</p>
             <CallbackForm />

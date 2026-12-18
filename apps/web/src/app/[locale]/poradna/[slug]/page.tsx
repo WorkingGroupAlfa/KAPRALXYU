@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { ArrowRight } from 'lucide-react';
 import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { getPathname } from '@/i18n/navigation';
@@ -72,41 +73,48 @@ export default async function GuidePage({ params }: Props) {
 
   return (
     <AlternateLinksProvider links={page.pathsByLocale}>
-      <article className="container-content py-8 md:py-12">
+      <article className="container-content page-gap">
         <JsonLd data={[breadcrumbJsonLd(crumbs), faqJsonLd(page.faq)]} />
         <Breadcrumbs items={crumbs} />
-        <header className="mt-4 max-w-[46rem]">
-          <h1>{page.title}</h1>
-          {page.publishedAt ? (
-            <p className="mt-3 text-sm text-steel">
-              <time dateTime={page.publishedAt}>
-                {format.dateTime(new Date(page.publishedAt), 'long')}
-              </time>
-            </p>
+        <div className="mt-4 lg:grid lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-8">
+            <header className="max-w-[46rem]">
+              <h1 className="lg:text-3xl">{page.title}</h1>
+              {page.publishedAt ? (
+                <p className="mt-3 text-sm text-steel">
+                  <time dateTime={page.publishedAt}>
+                    {format.dateTime(new Date(page.publishedAt), 'long')}
+                  </time>
+                </p>
+              ) : null}
+            </header>
+            <div
+              className="mt-6 max-w-[68ch] [&_h2]:mb-3 [&_h2]:mt-10 [&_a]:font-semibold [&_h3]:mb-2 [&_h3]:mt-6 [&_li]:mt-1 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mt-4 [&_table]:mt-4 [&_ul]:list-disc [&_ul]:pl-6"
+              dangerouslySetInnerHTML={{ __html: page.bodyHtml }}
+            />
+            {page.faq.length ? (
+              <div className="mt-12 max-w-[46rem]">
+                <FaqAccordion items={page.faq} title={t('faq')} />
+              </div>
+            ) : null}
+          </div>
+          {relatedHref && related ? (
+            <aside className="mt-10 lg:col-span-4 lg:mt-0">
+              <div className="rounded bg-surface p-5 lg:sticky lg:top-24">
+                <p className="eyebrow">{t('relatedCategory')}</p>
+                <a
+                  href={relatedHref}
+                  className="mt-1 flex min-h-10 items-center justify-between gap-3 font-display text-lg font-semibold no-underline hover:underline"
+                >
+                  {related.translations[locale]?.name}
+                  <ArrowRight className="size-5 shrink-0" aria-hidden="true" strokeWidth={1.5} />
+                </a>
+              </div>
+            </aside>
           ) : null}
-        </header>
-        <div
-          className="mt-8 max-w-[68ch] [&_h2]:mb-3 [&_h2]:mt-10 [&_h3]:mb-2 [&_h3]:mt-6 [&_li]:mt-1 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mt-4 [&_table]:mt-4 [&_ul]:list-disc [&_ul]:pl-6"
-          dangerouslySetInnerHTML={{ __html: page.bodyHtml }}
-        />
-        {page.faq.length ? (
-          <div className="mt-12 max-w-[46rem]">
-            <FaqAccordion items={page.faq} title={t('faq')} />
-          </div>
-        ) : null}
-        {relatedHref && related ? (
-          <div className="mt-12 max-w-[46rem] rounded border border-border bg-surface p-5">
-            <p className="eyebrow">{t('relatedCategory')}</p>
-            <a
-              href={relatedHref}
-              className="mt-2 inline-block font-display text-xl font-semibold no-underline hover:underline"
-            >
-              {related.translations[locale]?.name}
-            </a>
-          </div>
-        ) : null}
+        </div>
         {products.length ? (
-          <section className="mt-12" aria-labelledby="guide-products-title">
+          <section className="mt-16" aria-labelledby="guide-products-title">
             <h2 id="guide-products-title">{t('products')}</h2>
             <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
               {products.map((p) => (
@@ -118,16 +126,17 @@ export default async function GuidePage({ params }: Props) {
           </section>
         ) : null}
         {others.length ? (
-          <section className="mt-12" aria-labelledby="guide-related-title">
+          <section className="mt-16" aria-labelledby="guide-related-title">
             <h2 id="guide-related-title">{t('related')}</h2>
-            <ul className="mt-4 grid gap-4 md:grid-cols-3">
+            <ul className="mt-6 grid gap-4 md:grid-cols-3">
               {others.map((g) => (
                 <li key={g.id}>
                   <a
                     href={g.href}
-                    className="block rounded border border-border p-4 font-semibold no-underline hover:border-ink"
+                    className="flex h-full items-center justify-between gap-3 rounded border border-border p-4 font-semibold no-underline transition-colors hover:border-ink"
                   >
                     {g.title}
+                    <ArrowRight className="size-4 shrink-0" aria-hidden="true" strokeWidth={1.5} />
                   </a>
                 </li>
               ))}

@@ -35,19 +35,19 @@ export default async function GuidesPage({ params }: Props) {
     { name: t('title'), href: getPathname({ href: '/poradna', locale }) },
   ];
   return (
-    <div className="container-content py-8 md:py-12">
+    <div className="container-content page-gap">
       <JsonLd data={breadcrumbJsonLd(crumbs)} />
       <Breadcrumbs items={crumbs} />
       <h1 className="mt-4">{t('title')}</h1>
-      <p className="mt-3 max-w-[40rem] text-steel">{t('intro')}</p>
-      <ul className="mt-10 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+      <p className="mt-3 max-w-[40rem] text-lg text-steel">{t('intro')}</p>
+      <ul className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {guides.map((g) => (
           <li key={g.id}>
             <a
               href={g.href}
               className="flex h-full flex-col gap-3 rounded border border-border p-5 no-underline transition-colors hover:border-ink"
             >
-              <span className="font-display text-xl font-semibold leading-tight">{g.title}</span>
+              <span className="font-display text-lg font-semibold leading-snug">{g.title}</span>
               {g.excerpt ? <span className="text-sm text-steel">{g.excerpt}</span> : null}
               <span className="mt-auto flex items-center gap-1 text-sm font-semibold">
                 {t('read')}

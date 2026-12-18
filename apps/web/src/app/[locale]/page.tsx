@@ -93,13 +93,16 @@ export default async function HomePage({ params }: Props) {
       {/* HERO — one promise to the customer and the enquiry form, filling the screen under the header. */}
       <section className="hero-screen relative isolate flex items-center overflow-hidden bg-ink text-white">
         <HeroVideo />
-        <div className="absolute inset-0 bg-linear-to-b from-ink/65 to-ink/55 md:from-ink/55 md:to-ink/45" aria-hidden="true" />
+        <div
+          className="absolute inset-0 bg-linear-to-b from-ink/65 to-ink/55 md:from-ink/55 md:to-ink/45"
+          aria-hidden="true"
+        />
         <div className="container-content relative py-4 md:py-12">
-          <h1 className="text-center text-2xl text-white md:text-4xl">
+          <h1 className="text-center text-[clamp(1.375rem,6.8vw,1.9412rem)] text-white md:text-4xl">
             <span className="block">{t('hero.line1')}</span>
             <span className="block">{t('hero.line2')}</span>
           </h1>
-          <p className="mx-auto mt-3 max-w-[40rem] text-center text-base text-white/90 md:mt-5 md:text-lg">
+          <p className="mx-auto mt-3 max-w-[48rem] text-center text-base text-white/90 md:mt-5 md:text-lg">
             {t('heroSubtitle')}
           </p>
           <div className="mt-4 md:mt-10">
@@ -121,11 +124,11 @@ export default async function HomePage({ params }: Props) {
               axis: t('axis.label'),
             }}
           >
-            <ol className="mt-6 grid gap-3 md:grid-cols-3 lg:grid-cols-5">
+            <ol className="mt-5 grid gap-2 md:mt-6 md:grid-cols-3 md:gap-4 lg:grid-cols-5">
               {axisCategories.map((c) => {
                 const tr = c.translations[locale];
                 const href = categoryHref(c, locale);
-                const Icon = c.iconKey ? ICONS[c.iconKey] : undefined;
+                const Icon = (c.iconKey && ICONS[c.iconKey]) || Wind;
                 if (!tr || !href) return null;
                 const pos = c.thermalPosition ?? 0;
                 const tone = pos < -30 ? 'bg-frost' : pos > 30 ? 'bg-ember' : 'temp-axis';
@@ -133,21 +136,22 @@ export default async function HomePage({ params }: Props) {
                   <li key={c.id}>
                     <a
                       href={href}
-                      className="group flex h-full flex-col gap-3 rounded border border-border bg-paper p-4 no-underline transition-colors hover:border-ink"
+                      className="group flex h-full min-h-14 items-center gap-3 rounded border border-border bg-paper px-4 py-3 no-underline transition-colors hover:border-ink md:flex-col md:items-start md:p-5"
                     >
-                      <span className={`h-[3px] w-10 rounded ${tone}`} aria-hidden="true" />
+                      <span
+                        className={`h-6 w-[3px] shrink-0 rounded md:h-[3px] md:w-10 ${tone}`}
+                        aria-hidden="true"
+                      />
                       <span className="flex items-center gap-2">
-                        {Icon ? (
-                          <Icon
-                            className="size-5 text-steel"
-                            aria-hidden="true"
-                            strokeWidth={1.5}
-                          />
-                        ) : null}
+                        <Icon
+                          className="size-5 shrink-0 text-steel"
+                          aria-hidden="true"
+                          strokeWidth={1.5}
+                        />
                         <span className="font-semibold group-hover:underline">{tr.name}</span>
                       </span>
-                      <span className="mt-auto flex items-center gap-1 text-sm text-steel">
-                        {t('axis.browse')}
+                      <span className="ml-auto flex items-center gap-1 text-sm text-steel md:ml-0 md:mt-auto md:pt-2">
+                        <span className="hidden md:inline">{t('axis.browse')}</span>
                         <ArrowRight className="size-4" aria-hidden="true" strokeWidth={1.5} />
                       </span>
                     </a>
@@ -163,16 +167,16 @@ export default async function HomePage({ params }: Props) {
       {highlights.length > 0 ? (
         <section className="section-gap border-b border-border">
           <div className="container-content">
-            <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
               <div>
                 <h2>{t('inStock.title')}</h2>
                 <p className="mt-2 text-steel">{t('inStock.subtitle')}</p>
               </div>
-              <a href={catalogHref} className="font-semibold">
+              <a href={catalogHref} className="inline-flex min-h-10 items-center font-semibold">
                 {t('inStock.all')}
               </a>
             </div>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {highlights.map((p, i) => (
                 <li key={p.id}>
                   <ProductCard product={p} priority={i < 2} className="h-full" />
@@ -185,18 +189,15 @@ export default async function HomePage({ params }: Props) {
 
       {/* INSTALLATION */}
       <section className="section-gap border-b border-border">
-        <div className="container-content grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-5">
+        <div className="container-content grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-5">
             <h2>{t('installation.title')}</h2>
             <p className="mt-4 text-steel">{t('installation.body')}</p>
             <ol className="mt-6 flex flex-col divide-y divide-border border-y border-border">
               {steps.map((step, index) => (
-                <li key={step} className="flex gap-5 py-3">
-                  <span
-                    className="data w-8 shrink-0 text-lg font-medium text-steel"
-                    aria-hidden="true"
-                  >
-                    {String(index + 1).padStart(2, '0')}
+                <li key={step} className="flex gap-4 py-3">
+                  <span className="data w-5 shrink-0 font-semibold text-steel" aria-hidden="true">
+                    {index + 1}
                   </span>
                   <span>{t(`installation.steps.${step}`)}</span>
                 </li>
@@ -206,7 +207,7 @@ export default async function HomePage({ params }: Props) {
               {t('installation.cta')}
             </ButtonLink>
           </div>
-          <div className="md:col-span-6 md:col-start-7">
+          <div className="lg:col-span-6 lg:col-start-7">
             <ServiceZoneMap caption={t('installation.mapCaption')} />
           </div>
         </div>
@@ -216,21 +217,23 @@ export default async function HomePage({ params }: Props) {
       {guides.length > 0 ? (
         <section className="section-gap">
           <div className="container-content">
-            <div className="flex flex-wrap items-end justify-between gap-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
               <h2>{t('guides.title')}</h2>
-              <a href={getPathname({ href: '/poradna', locale })} className="font-semibold">
+              <a
+                href={getPathname({ href: '/poradna', locale })}
+                className="inline-flex min-h-10 items-center font-semibold"
+              >
                 {t('guides.all')}
               </a>
             </div>
-            <ul className="mt-8 grid gap-4 md:grid-cols-3">
+            <ul className="mt-6 grid gap-4 md:grid-cols-3">
               {guides.map((g) => (
                 <li key={g.id}>
                   <a
                     href={g.href}
                     className="flex h-full flex-col gap-3 rounded border border-border p-5 no-underline transition-colors hover:border-ink"
                   >
-                    <span className="eyebrow">{t('guides.eyebrow')}</span>
-                    <span className="font-display text-xl font-semibold leading-tight">
+                    <span className="font-display text-lg font-semibold leading-snug">
                       {g.title}
                     </span>
                     {g.excerpt ? <span className="text-sm text-steel">{g.excerpt}</span> : null}

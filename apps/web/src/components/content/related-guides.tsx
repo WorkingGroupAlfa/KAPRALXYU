@@ -25,8 +25,7 @@ export async function RelatedGuides({
               href={g.href}
               className="group flex h-full flex-col rounded border border-border p-5 no-underline transition-colors hover:border-ink"
             >
-              <span className="eyebrow">{t('eyebrow')}</span>
-              <span className="mt-2 font-display text-lg font-semibold leading-snug group-hover:underline">
+              <span className="font-display text-lg font-semibold leading-snug group-hover:underline">
                 {g.title}
               </span>
               {g.excerpt ? <span className="mt-2 text-sm text-steel">{g.excerpt}</span> : null}

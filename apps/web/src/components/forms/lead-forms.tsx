@@ -112,7 +112,7 @@ export function CallbackForm({ compact, onDone }: { compact?: boolean; onDone?: 
         aria-hidden="true"
         ref={honeypot}
       />
-      <Button type="submit" size="lg" loading={pending}>
+      <Button type="submit" variant="ember" size="lg" fullWidth loading={pending}>
         {t('callback.submit')}
       </Button>
       <p className="text-xs text-steel">{t('privacyNote')}</p>
@@ -212,6 +212,7 @@ export function SiteVisitForm() {
       <Field
         label={t('visit.area')}
         optionalLabel={t('optional')}
+        className="md:justify-end"
         error={e.roomAreaM2 ? t('errors.area') : undefined}
       >
         <Input
@@ -223,7 +224,7 @@ export function SiteVisitForm() {
           {...form.register('roomAreaM2')}
         />
       </Field>
-      <Field label={t('visit.buildingType')} required>
+      <Field label={t('visit.buildingType')} required className="md:justify-end">
         <Select
           options={[
             { value: 'flat', label: t('visit.building.flat') },
@@ -251,7 +252,7 @@ export function SiteVisitForm() {
         ref={honeypot}
       />
       <div className="md:col-span-2">
-        <Button type="submit" size="lg" loading={pending}>
+        <Button type="submit" variant="ember" size="lg" fullWidth loading={pending}>
           {t('visit.submit')}
         </Button>
         <p className="mt-3 text-xs text-steel">{t('privacyNote')}</p>
