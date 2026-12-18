@@ -145,30 +145,52 @@
     "soldOut": "Vypredané"
   },
   "product": {
-    "forArea": "pre {min}–{max} m²",
-    "from": "od",
     "notifyShort": "Upozorniť na naskladnenie",
     "color": "Farba vnútornej jednotky",
     "variant": "Prevedenie",
     "recyclingFee": "Vrátane recyklačného poplatku {amount}",
     "addToCart": "Pridať do košíka",
     "buy": "Kúpiť",
-    "fullSet": "Komplet: vnútorná + vonkajšia",
-    "outdoorUnit": "Vonkajšia jednotka",
-    "forMultisplit": "Pre multisplit systémy",
-    "spec": { "power": "Výkon", "noise": "Hlučnosť", "area": "Plocha", "refrigerant": "Chladivo" },
+    "kind": {
+      "set": "Komplet: vnútorná + vonkajšia",
+      "setLong": "Kompletná súprava: vnútorná aj vonkajšia jednotka",
+      "indoor": "Len vnútorná jednotka (multisplit)",
+      "indoorNote": "Na chladenie potrebuje vonkajšiu multisplit jednotku {brand}. Tá nie je v cene.",
+      "outdoor": "Len vonkajšia jednotka (multisplit)",
+      "outdoorNote": "Pripájajú sa k nej vnútorné multisplit jednotky {brand}. Tie nie sú v cene.",
+      "browse": "Zobraziť multisplit jednotky {brand}"
+    },
+    "spec": {
+      "area": "Miestnosť",
+      "areaApprox": "cca {m2} m²",
+      "power": "Výkon",
+      "cooling": "Chladenie",
+      "heating": "Kúrenie",
+      "noise": "Hlučnosť",
+      "kw": "{value} kW",
+      "db": "od {value} dB",
+      "fits": "Pre rady"
+    },
+    "units": {},
+    "roomNote": "Veľkosť miestnosti je orientačná: 100 W na m² pri bežnej výške stropu. Podkrovie a veľké okná potrebujú vyšší výkon.",
     "priceWithInstallation": "Cena s montážou",
+    "withInstallationFrom": "S montážou od {amount} s DPH",
+    "install": {
+      "standard": "Štandardná montáž v servisnej zóne: do 3 m potrubia vrátane materiálu.",
+      "survey": "Cena neobsahuje montáž. Montáž tohto zariadenia naceníme podľa obhliadky.",
+      "labour": "Montáž do {m} m potrubia",
+      "height": "Práca vo výške od {floor}. poschodia"
+    },
     "orderWithInstallation": "Objednať s montážou",
     "warrantyLine": "Záruka {years, plural, =1 {1 rok} few {# roky} other {# rokov}} pri montáži certifikovanou firmou",
     "returnLine": "Vrátenie do 14 dní bez udania dôvodu",
     "operatingRange": "Rozsah vonkajších teplôt",
     "stickyBar": "Rýchly nákup",
-    "together": "Často kupujú spolu",
+    "accessories": "Príslušenstvo k tomuto zariadeniu",
     "alternatives": "Alternatívy s podobným výkonom",
     "tabs": {
       "description": "Popis",
       "parameters": "Parametre",
-      "documents": "Dokumenty",
       "installation": "Montáž",
       "faq": "Otázky",
       "reviews": "Recenzie ({count})"
@@ -176,7 +198,7 @@
     "safety": {
       "title": "Bezpečnostné informácie",
       "body": "Zariadenie inštalujte a používajte podľa návodu výrobcu {brand}. Pred prvým spustením si prečítajte bezpečnostné pokyny; zásahy do chladiaceho okruhu smie vykonávať len certifikovaný technik.",
-      "importer": "Predajca a distribútor na Slovensku: {company}, {address}. Vyhlásenie o zhode a bezpečnostné upozornenia nájdete v záložke Dokumenty.",
+      "importer": "Predajca a distribútor na Slovensku: {company}, {address}.",
       "manufacturer": "Výrobca: {name}, {address}. Kontakt: {email}.",
       "euResponsible": "Zodpovedná osoba v EÚ (nariadenie (EÚ) 2023/988): {name}, {address}. Kontakt: {email}.",
       "manufacturerMissing": "Údaje o výrobcovi doplníme pred zverejnením produktu."
@@ -194,6 +216,7 @@
       "none": "K tomuto produktu nie sú priložené dokumenty."
     },
     "fgas": "Toto zariadenie je predplnené chladivom {refrigerant}. Podľa nariadenia EÚ ho smie inštalovať len certifikovaná firma. Pri objednávke si vyberiete montáž od nás alebo zadáte číslo certifikátu vášho technika.",
+    "fgasIndoor": "Toto zariadenie pracuje s chladivom {refrigerant}. Podľa nariadenia EÚ ho smie inštalovať len certifikovaná firma. Pri objednávke si vyberiete montáž od nás alebo zadáte číslo certifikátu vášho technika.",
     "notify": {
       "title": "Upozorniť na naskladnenie",
       "body": "Zadajte e-mail a napíšeme vám hneď, ako bude model opäť skladom. Nižšie nájdete alternatívy s podobným výkonom.",

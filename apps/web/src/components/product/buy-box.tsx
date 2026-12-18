@@ -58,6 +58,12 @@ export function BuyBox({
   const canInstall = product.requiresCertifiedInstall && installationVariantId !== null;
   const quote = quoteInstallation(variant.priceCents, install, tariff);
   const money = (c: number) => format.number(c / 100, 'currency');
+  // The cheapest standard installation the tariff allows: an honest "from" before any choice is made.
+  const fromCents = quoteInstallation(
+    variant.priceCents,
+    { pipeLengthM: 3, floor: '1', condensatePump: false },
+    tariff,
+  ).totalCents;
 
   const add = (withInstallation: boolean) => {
     startTransition(async () => {
@@ -136,7 +142,7 @@ export function BuyBox({
                 />
                 {v.options.map((o) => o.value).join(', ') || v.sku}
                 {v.stock.status === 'sold_out' ? (
-                  <span className="text-steel">· {t('stock.soldOut')}</span>
+                  <span className="text-steel">({t('stock.soldOut')})</span>
                 ) : null}
               </label>
             ))}
@@ -163,7 +169,7 @@ export function BuyBox({
             {t('product.recyclingFee', { amount: money(variant.recyclingFeeCents) })}
           </p>
         ) : null}
-        <StockStatus stock={variant.stock} />
+        <StockStatus stock={variant.stock} className="[&_[aria-hidden]]:hidden" />
       </div>
 
       {!soldOut ? (
@@ -177,17 +183,23 @@ export function BuyBox({
               variant="secondary"
               size="lg"
               fullWidth
+              className="max-sm:px-3 max-sm:text-base"
               aria-expanded={panelOpen}
               aria-controls={panelId}
               onClick={() => setPanelOpen((o) => !o)}
             >
-              {t('product.priceWithInstallation')}
+              {t('product.withInstallationFrom', { amount: money(fromCents) })}
               <ChevronDown
-                className={cn('size-5 transition-transform', panelOpen && 'rotate-180')}
+                className={cn('size-5 shrink-0 transition-transform', panelOpen && 'rotate-180')}
                 aria-hidden="true"
                 strokeWidth={1.5}
               />
             </Button>
+          ) : null}
+          {product.requiresCertifiedInstall ? (
+            <p className="text-sm text-steel">
+              {t(canInstall ? 'product.install.standard' : 'product.install.survey')}
+            </p>
           ) : null}
         </div>
       ) : null}
@@ -242,13 +254,13 @@ export function BuyBox({
             {quote.lines.map((line) => (
               <div key={line.key} className="flex justify-between py-2">
                 <dt className="text-steel">{t(`installation.lines.${line.key}`)}</dt>
-                <dd className="data">{money(line.cents)}</dd>
+                <dd className="tabular-nums">{money(line.cents)}</dd>
               </div>
             ))}
           </dl>
           <div className="mt-4 flex flex-wrap items-end justify-between gap-3">
             <div>
-              <p className="eyebrow">{t('installation.total')}</p>
+              <p className="text-sm font-semibold">{t('installation.total')}</p>
               <p className="font-display text-3xl font-semibold tabular-nums">
                 {money(quote.totalCents)}
               </p>
