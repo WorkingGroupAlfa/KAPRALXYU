@@ -2,7 +2,7 @@
 
 import * as React from 'react';
 import { SlidersHorizontal, X } from 'lucide-react';
-import { useTranslations } from 'next-intl';
+import { useLocale, useTranslations } from 'next-intl';
 import { usePathname, useRouter } from 'next/navigation';
 import type { EnergyClass } from '@karpan/db';
 import { cn } from '@/lib/cn';
@@ -10,6 +10,7 @@ import { energyClassLabel } from '@/lib/catalog/energy-class';
 import { serializeFilters, SORT_OPTIONS, type ListingFilters } from '@/lib/catalog/filters';
 import type { ListingResult } from '@/lib/catalog/products';
 import { Button } from '@/components/ui/button';
+import { Select } from '@/components/ui/select';
 import { Sheet } from '@/components/ui/sheet';
 
 /**
@@ -24,10 +25,10 @@ interface FiltersProps {
 }
 
 const KW_STEPS = [
-  { min: 2, max: 3, label: '2–3 kW' },
-  { min: 3, max: 4, label: '3–4 kW' },
-  { min: 4, max: 6, label: '4–6 kW' },
-  { min: 6, max: 10, label: '6–10 kW' },
+  { min: 2, max: 3, label: '2–3' },
+  { min: 3, max: 4, label: '3–4' },
+  { min: 4, max: 6, label: '4–6' },
+  { min: 6, max: 10, label: '6–10' },
 ] as const;
 
 const NOISE_STEPS = [20, 22, 25, 30] as const;
@@ -123,23 +124,19 @@ export function SortSelect({
       <label htmlFor={id} className="sr-only shrink-0 text-sm text-steel sm:not-sr-only">
         {t('label')}
       </label>
-      <select
+      <Select
         id={id}
         value={filters.sort}
         onChange={(e) => apply({ ...filters, sort: e.target.value as ListingFilters['sort'] })}
-        className="h-12 min-w-0 max-w-full rounded border border-border-strong bg-paper px-2 text-base lg:h-10"
-      >
-        {SORT_OPTIONS.map((o) => (
-          <option key={o} value={o}>
-            {t(o)}
-          </option>
-        ))}
-      </select>
+        options={SORT_OPTIONS.map((o) => ({ value: o, label: t(o) }))}
+        className="lg:h-10"
+      />
     </div>
   );
 }
 
 function FilterForm({ filters, facets }: FiltersProps) {
+  const locale = useLocale();
   const t = useTranslations('catalog.filters');
   const apply = useApply();
   const set = (patch: Partial<ListingFilters>) => apply({ ...filters, ...patch });
@@ -184,7 +181,9 @@ function FilterForm({ filters, facets }: FiltersProps) {
                   onClick={() => checked && set({ kw: undefined })}
                   className="size-5 shrink-0 accent-frost"
                 />
-                <span className="data">{s.label}</span>
+                <span className="data">
+                  {s.label} {locale === 'uk' ? 'кВт' : 'kW'}
+                </span>
               </label>
             );
           })}
@@ -308,7 +307,9 @@ function FilterForm({ filters, facets }: FiltersProps) {
               onClick={() => filters.noise === n && set({ noise: undefined })}
               className="size-5 shrink-0 accent-frost"
             />
-            <span className="data">≤ {n} dB</span>
+            <span className="data">
+              ≤ {n} {locale === 'uk' ? 'дБ' : 'dB'}
+            </span>
           </label>
         ))}
       </fieldset>

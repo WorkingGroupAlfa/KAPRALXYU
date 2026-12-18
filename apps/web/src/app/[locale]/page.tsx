@@ -116,7 +116,7 @@ export default async function HomePage({ params }: Props) {
       {/* CATEGORY AXIS — position on the cooling↔heating axis carries meaning. */}
       <section className="section-gap border-b border-border">
         <div className="container-content">
-          <h2 className="sr-only">{t('axis.label')}</h2>
+          <h2 className="mb-6 md:mb-8">{t('axis.title')}</h2>
           <TempAxisTrack
             labels={{
               cooling: t('axis.cooling'),
@@ -142,9 +142,9 @@ export default async function HomePage({ params }: Props) {
                         className={`h-6 w-[3px] shrink-0 rounded md:h-[3px] md:w-10 ${tone}`}
                         aria-hidden="true"
                       />
-                      <span className="flex items-center gap-2">
+                      <span className="flex items-start gap-2">
                         <Icon
-                          className="size-5 shrink-0 text-steel"
+                          className="mt-1 size-5 shrink-0 text-steel"
                           aria-hidden="true"
                           strokeWidth={1.5}
                         />

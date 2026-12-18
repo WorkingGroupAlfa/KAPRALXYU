@@ -73,7 +73,8 @@
       "cooling": "chladenie",
       "heating": "vykurovanie",
       "label": "Kategórie podľa režimu: od chladenia po vykurovanie",
-      "browse": "Prezrieť ponuku"
+      "title": "Katalóg produktov",
+      "browse": "Zobraziť produkty"
     },
     "inStock": {
       "title": "Obľúbené klimatizácie",

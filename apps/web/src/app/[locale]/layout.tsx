@@ -10,6 +10,7 @@ import { BottomBar } from '@/components/layout/bottom-bar';
 import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
 import { DeferredIslands } from '@/components/layout/deferred-islands';
+import { InputModality } from '@/components/layout/input-modality';
 import { SkipLink } from '@/components/layout/skip-link';
 import { Topbar } from '@/components/layout/topbar';
 import { JsonLd } from '@/components/seo/json-ld';
@@ -76,6 +77,7 @@ export default async function LocaleLayout({
         <NextIntlClientProvider>
           <ConsentProvider policyVersion={policyVersion} gtmId={gtmId}>
             <PriceModeProvider>
+              <InputModality />
               <SkipLink />
               <Topbar />
               <Header phone={phone} />

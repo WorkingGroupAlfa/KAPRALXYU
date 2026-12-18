@@ -216,6 +216,61 @@
     outline: none;
   }
 
+  /* Selects: the closed control is ours everywhere, the open list where the browser allows it. */
+  select {
+    appearance: none;
+  }
+  @supports (appearance: base-select) {
+    select,
+    select::picker(select) {
+      appearance: base-select;
+    }
+    select {
+      display: inline-flex;
+      align-items: center;
+      overflow: hidden;
+      white-space: nowrap;
+      text-align: start;
+    }
+    select::picker-icon {
+      display: none;
+    }
+    select::picker(select) {
+      margin-block: 0.375rem;
+      padding: 0.25rem;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: 0 12px 28px -12px rgb(20 24 29 / 0.28);
+    }
+    select option {
+      min-height: 2.75rem;
+      padding: 0.5rem 0.75rem;
+      border-radius: calc(var(--radius) - 1px);
+      font-size: var(--fs-base);
+      font-weight: 400;
+      white-space: normal;
+      cursor: pointer;
+    }
+    select option:is(:hover, :focus-visible):not(:disabled) {
+      outline: none;
+      background: var(--surface);
+    }
+    select option:checked {
+      background: var(--frost-tint);
+      color: var(--frost-strong);
+      font-weight: 600;
+    }
+    select option::checkmark {
+      display: none;
+    }
+    select option:disabled {
+      color: var(--steel);
+      cursor: default;
+    }
+  }
+
   ::selection {
     background: color-mix(in srgb, var(--frost) 20%, transparent);
   }
@@ -366,6 +421,22 @@
   padding-block: var(--section-gap-mobile);
   @media (min-width: 1024px) {
     padding-block: var(--section-gap);
+  }
+}
+
+/*
+ * The focus ring is for keyboard navigation. Browsers also draw it when a script moves the focus (a
+ * panel opens or closes), which on phones put a frame around controls nobody touched.
+ * <InputModality> keeps data-input current. Unlayered on purpose: it must beat the utilities.
+ * Transparent rather than none, so Windows High Contrast still shows it.
+ */
+html[data-input='pointer'] :focus-visible {
+  outline-color: transparent;
+}
+@supports selector(:open) {
+  html[data-input='pointer'] select:focus-visible:not(:open) {
+    border-color: var(--border-strong);
+    box-shadow: none;
   }
 }
 

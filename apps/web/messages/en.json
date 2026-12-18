@@ -73,7 +73,8 @@
       "cooling": "cooling",
       "heating": "heating",
       "label": "Categories by mode: from cooling to heating",
-      "browse": "Browse"
+      "title": "Product catalogue",
+      "browse": "View products"
     },
     "inStock": {
       "title": "Popular air conditioners",

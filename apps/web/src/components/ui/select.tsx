@@ -22,7 +22,8 @@ export interface SelectProps extends Omit<
 
 /**
  * Native <select>: the most robust and accessible choice for short option lists
- * (keyboard, screen readers, mobile pickers all work without custom code).
+ * (keyboard, screen readers, mobile pickers all work without custom code). The open list is styled
+ * in globals.css through `appearance: base-select`; other browsers show their own list.
  */
 export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(function Select(
   { className, options, placeholder, id, required, disabled, defaultValue, value, ...rest },
@@ -48,7 +49,7 @@ export const Select = React.forwardRef<HTMLSelectElement, SelectProps>(function 
         disabled={control.disabled}
         aria-describedby={control['aria-describedby']}
         aria-invalid={control['aria-invalid']}
-        className={cn(controlClassName, 'h-12 appearance-none pr-10', className)}
+        className={cn(controlClassName, 'h-12 pr-10', className)}
       >
         {placeholder ? (
           <option value="" disabled>

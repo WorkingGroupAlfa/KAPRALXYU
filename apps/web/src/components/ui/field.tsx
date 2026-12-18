@@ -120,6 +120,7 @@ export const controlClassName =
   'w-full min-w-0 max-w-full rounded border bg-paper px-3 text-base text-ink placeholder:text-steel/80 ' +
   'transition-[border-color,box-shadow] duration-150 ' +
   'border-border-strong hover:border-ink ' +
-  'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-frost ' +
+  // Focus thickens the field's own border instead of drawing a second frame around it.
+  'focus-visible:outline-transparent focus-visible:border-frost focus-visible:shadow-[inset_0_0_0_1px_var(--frost)] ' +
   'disabled:cursor-not-allowed disabled:bg-surface disabled:text-steel disabled:hover:border-border-strong ' +
   'aria-[invalid=true]:border-error aria-[invalid=true]:hover:border-error';
