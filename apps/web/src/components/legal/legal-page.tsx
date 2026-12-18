@@ -27,7 +27,7 @@ import { DataRequestForm } from './data-request-form';
  */
 
 const PROSE =
-  'legal-prose max-w-[72ch] text-[1.0625rem] leading-relaxed [&_h2]:mb-3 [&_h2]:mt-10 [&_h2]:scroll-mt-24 [&_h3]:mb-2 [&_h3]:mt-6 [&_h3]:scroll-mt-24 [&_li]:mt-1.5 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mt-4 [&_ul]:list-disc [&_ul]:pl-6 [&_.lead]:text-lg [&_.lead]:text-steel [&_table]:mt-4 [&_table]:w-full [&_table]:text-sm [&_th]:border-b [&_th]:border-border-strong [&_th]:py-2 [&_th]:pr-3 [&_th]:text-left [&_th]:align-bottom [&_td]:border-b [&_td]:border-border [&_td]:py-2 [&_td]:pr-3 [&_td]:align-top [&_.table-wrap]:overflow-x-auto [&_code]:font-data [&_code]:text-[0.9em]';
+  'legal-prose max-w-[72ch] text-[1.0625rem] leading-relaxed [&_h2]:mb-3 [&_h2]:mt-10 [&_h2]:scroll-mt-24 [&_h3]:mb-2 [&_h3]:mt-6 [&_h3]:scroll-mt-24 [&_li]:mt-1.5 [&_ol]:list-decimal [&_ol]:pl-6 [&_p]:mt-4 [&_ul]:list-disc [&_ul]:pl-6 [&_.lead]:text-lg [&_.lead]:text-steel [&_table]:mt-4 [&_table]:w-full [&_table]:text-sm [&_th]:border-b [&_th]:border-border-strong [&_th]:py-2 [&_th]:pr-3 [&_th]:text-left [&_th]:align-bottom [&_td]:border-b [&_td]:border-border [&_td]:py-2 [&_td]:pr-3 [&_td]:align-top [&_.table-wrap]:overflow-x-auto [&_code]:font-body [&_code]:text-[0.9em]';
 
 export async function legalMetadata(pageKey: LegalKey, locale: AppLocale): Promise<Metadata> {
   const page = await getLegalPage(pageKey, locale);
@@ -76,10 +76,10 @@ export async function LegalPage({ pageKey, locale }: { pageKey: LegalKey; locale
   return (
     <article className="container-content py-10 md:py-14">
       <header className="max-w-[72ch]">
-        <p className="eyebrow font-data text-xs font-medium tracking-[0.08em] text-steel">
+        <p className="eyebrow">
           {t('eyebrow')}
         </p>
-        <h1 className="mt-2 font-display text-3xl font-bold tracking-tight md:text-4xl">
+        <h1 className="mt-2">
           {page.title}
         </h1>
         {page.excerpt ? (

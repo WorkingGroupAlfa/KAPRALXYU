@@ -81,9 +81,12 @@
   --color-warning: var(--warning);
   --color-warning-tint: var(--warning-tint);
 
-  --font-display: var(--font-archivo), 'Archivo', system-ui, sans-serif;
-  --font-body: var(--font-source-sans), 'Source Sans 3', system-ui, sans-serif;
-  --font-data: var(--font-plex-mono), 'IBM Plex Mono', ui-monospace, monospace;
+  /* Cyrillic first: those faces have a unicode-range, see lib/fonts.ts. */
+  --font-display:
+    var(--font-libre-franklin-cyrillic), var(--font-libre-franklin), system-ui, sans-serif;
+  --font-body:
+    var(--font-source-sans-cyrillic), var(--font-source-sans), system-ui, sans-serif;
+  --font-wordmark: var(--font-archivo-wordmark), system-ui, sans-serif;
 
   --text-xs: var(--fs-xs);
   --text-xs--line-height: 1.5;
@@ -171,6 +174,11 @@
     }
   }
 
+  b,
+  strong {
+    font-weight: 600;
+  }
+
   p,
   li {
     max-width: var(--measure);
@@ -206,7 +214,6 @@
   }
 
   input[type='number'] {
-    font-family: var(--font-data);
     font-variant-numeric: tabular-nums;
   }
   input::-webkit-outer-spin-button,
@@ -308,17 +315,19 @@
   max-width: var(--measure);
 }
 
+/** Small label above or beside content (brand, group name): sentence case, weight instead of tracking. */
 @utility eyebrow {
-  font-family: var(--font-data);
-  font-size: var(--fs-xs);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.4;
   color: var(--steel);
 }
 
+/** Numbers, units and codes: body face, lining figures of equal width so columns align. */
 @utility data {
-  font-family: var(--font-data);
-  font-variant-numeric: tabular-nums;
+  font-family: var(--font-body);
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 /** Long unbroken identifiers (SKU, IBAN, e-mail) may break anywhere rather than widen the layout. */

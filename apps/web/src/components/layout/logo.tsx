@@ -2,7 +2,7 @@ import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/cn';
 
 /**
- * Wordmark: Archivo, wide, with a small temperature-axis tick under the name.
+ * Wordmark: Archivo Bold (its own tiny font file) with a small temperature-axis tick under the name.
  * The tick is the only decorative use of the signature element and it is what makes
  * the mark ours rather than a generic bold word.
  */
@@ -14,8 +14,7 @@ export function Logo({ className, siteName }: { className?: string; siteName: st
       aria-label={siteName}
     >
       <span
-        className="font-display text-lg font-bold leading-none tracking-tight text-ink sm:text-2xl"
-        style={{ fontStretch: '112%' }}
+        className="font-wordmark text-lg font-bold leading-none tracking-tight text-ink sm:text-2xl"
       >
         {siteName}
       </span>

@@ -39,7 +39,7 @@ export default function GlobalError({
         <main style={{ maxWidth: 640, margin: '0 auto', padding: '64px 24px' }}>
           <p
             style={{
-              fontFamily: 'ui-monospace, monospace',
+              fontFamily: 'system-ui, sans-serif',
               fontSize: 12,
               letterSpacing: 2,
               color: '#5B6672',
@@ -57,7 +57,7 @@ export default function GlobalError({
             </span>
           </p>
           {error.digest ? (
-            <p style={{ fontFamily: 'ui-monospace, monospace', fontSize: 13, color: '#5B6672' }}>
+            <p style={{ fontFamily: 'system-ui, sans-serif', fontSize: 13, color: '#5B6672' }}>
               Kód: {error.digest}
             </p>
           ) : null}

@@ -27,9 +27,9 @@ interface FontSpec {
 
 const FONT_SPECS: FontSpec[] = [
   {
-    name: 'Archivo',
+    name: 'Libre Franklin',
     weight: 700,
-    css: 'https://fonts.googleapis.com/css2?family=Archivo:wght@700',
+    css: 'https://fonts.googleapis.com/css2?family=Libre+Franklin:wght@700',
   },
   {
     name: 'Source Sans 3',
@@ -87,7 +87,7 @@ export interface OgCardProps {
 /** Builds the ImageResponse for a card. Kept as plain JSX so every route file stays a few lines. */
 export async function ogCard(props: OgCardProps): Promise<ImageResponse> {
   const fonts = await ogFonts();
-  const display = fonts.some((f) => f.name === 'Archivo') ? 'Archivo' : 'sans-serif';
+  const display = fonts.some((f) => f.name === 'Libre Franklin') ? 'Libre Franklin' : 'sans-serif';
   const body = fonts.some((f) => f.name === 'Source Sans 3') ? 'Source Sans 3' : 'sans-serif';
   const title = props.title.length > 90 ? `${props.title.slice(0, 87)}…` : props.title;
   const titleSize = title.length > 60 ? 52 : title.length > 36 ? 62 : 74;

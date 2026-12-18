@@ -16,7 +16,7 @@ const variants: Record<BadgeVariant, string> = {
 
 export interface BadgeProps extends React.HTMLAttributes<HTMLSpanElement> {
   variant?: BadgeVariant;
-  /** Mono font for technical values (kW, dB, class). */
+  /** Equal-width figures for technical values (kW, dB, class). */
   data?: boolean;
 }
 
@@ -25,7 +25,7 @@ export function Badge({ variant = 'neutral', data, className, ...rest }: BadgePr
     <span
       className={cn(
         'inline-flex h-7 items-center gap-1 rounded border px-2 text-sm font-semibold leading-none',
-        data && 'data font-medium',
+        data && 'data',
         variants[variant],
         className,
       )}

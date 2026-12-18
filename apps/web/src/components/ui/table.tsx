@@ -3,7 +3,7 @@ import { cn } from '@/lib/cn';
 
 /**
  * Data table primitives. Zero radius, horizontal hairlines only, no zebra.
- * Numeric cells use the data (mono) font and align right via `numeric`.
+ * Numeric cells use the data style (equal-width figures) and align right via `numeric`.
  * Wrap in <TableScroll> so wide tables scroll inside their own container.
  */
 

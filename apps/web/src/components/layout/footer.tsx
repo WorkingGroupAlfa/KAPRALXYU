@@ -51,7 +51,7 @@ export async function Footer() {
         </div>
 
         <div className="md:col-span-4">
-          <h2 className="eyebrow mb-4 font-data text-xs font-medium normal-case tracking-[0.08em]">
+          <h2 className="mb-4 font-body text-base tracking-normal">
             {t('footer.legal')}
           </h2>
           <ul className="flex flex-col gap-1 text-sm">
@@ -79,7 +79,7 @@ export async function Footer() {
         </div>
 
         <div className="md:col-span-4">
-          <h2 className="eyebrow mb-4 font-data text-xs font-medium tracking-[0.08em]">
+          <h2 className="mb-4 font-body text-base tracking-normal">
             {t('footer.company')}
           </h2>
           <address className="flex flex-col gap-1 text-sm not-italic text-ink">

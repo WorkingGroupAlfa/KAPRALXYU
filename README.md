@@ -144,7 +144,7 @@ Cache tags: `products`, `categories`, `pages`, `settings`, `product:{id}`, `cate
   (`seed/data/category-content*.ts` with the Ukrainian block in `category-content-uk.ts`, merged into the category seed).
 - **Redirects** — table `Redirect` (admin → Obsah → Presmerovania) is applied in the middleware: the edge fetches
   `/api/redirects` (cached under tag `redirects`, 60 s in-memory), 301 by default, hit counter via `/api/redirects/hit`.
-- **Open Graph images** — generated with `next/og` (`lib/og/render.tsx`, Archivo/Source Sans fetched from Google Fonts at
+- **Open Graph images** — generated with `next/og` (`lib/og/render.tsx`, Libre Franklin/Source Sans fetched from Google Fonts at
   runtime with in-memory cache): `[locale]/opengraph-image.tsx` (default), product, guide, and `/api/og/category` for the
   catch-all category route.
 - **Feeds** — `/feeds/google-merchant.xml` (RSS 2.0 + `g:` incl. `energy_efficiency_class`, min/max class, shipping),

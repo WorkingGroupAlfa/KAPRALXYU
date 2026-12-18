@@ -7,7 +7,7 @@ import { controlClassName, useControlProps } from './field';
 export interface InputProps extends React.InputHTMLAttributes<HTMLInputElement> {
   /** Unit or icon rendered inside the control on the right, e.g. "m²". */
   suffix?: React.ReactNode;
-  /** Use the data (mono) font, e.g. for numbers, SKU, IBAN. */
+  /** Use the data style (equal-width figures), e.g. for numbers, SKU, IBAN. */
   data?: boolean;
 }
 
