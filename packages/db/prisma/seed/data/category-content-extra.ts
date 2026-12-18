@@ -35,11 +35,6 @@ export const categoryContentExtraSk: Record<string, { intro: string; seo: string
       '<p>Skladom máme najžiadanejšie výkony 6 – 10 kW; ostatné dodáme do dvoch týždňov. Termín montáže dohodneme po obhliadke, spravidla do troch týždňov.</p>',
     seo: '<h2>Životnosť a čo ovplyvňuje</h2><p>Kompresor je srdcom systému a jeho životnosť skracuje časté cyklovanie — dôsledok predimenzovania alebo chýbajúcej akumulačnej nádoby. Správne navrhnutý systém beží dlho a plynulo v nízkych otáčkach, má vyšší SCOP a vydrží 20 rokov. Ročný servis s kontrolou tesnosti a nastavenia je preto investíciou, nie nákladom.</p>',
   },
-  'vetranie-rekuperacia': {
-    intro:
-      '<p>Rekuperáciu do rodinného domu navrhujeme spolu s klimatizáciou alebo tepelným čerpadlom, aby sa rozvody a technická miestnosť riešili naraz.</p>',
-    seo: '<h2>Rekuperácia a dotácie</h2><p>Riadené vetranie so spätným získavaním tepla je oprávneným výdavkom v programe Obnov dom, ak je súčasťou komplexnej obnovy domu; samostatne dotované nie je. Pri novostavbách ho vyžaduje energetický štandard A0 prakticky vždy.</p>',
-  },
   vykurovanie: {
     intro:
       '<p>Pri výbere pomôže jednoduché pravidlo: čím kratšie a nepravidelnejšie kúrite, tým viac sa oplatí lacný elektrický zdroj; pri celodennom kúrení vždy tepelné čerpadlo.</p>',
@@ -141,26 +136,6 @@ const categoryContentExtraBase: Record<string, Record<'sk' | 'en' | 'de', Catego
         '<p>Zu jeder Wärmepumpe bieten wir die schlüsselfertige Umsetzung: Ortstermin, hydraulische Planung, Montage, Inbetriebnahme, Prüfbericht und Förderunterlagen. Ein Fördervorschuss ist nicht nötig — den Gutschein verrechnen wir direkt auf der Rechnung.</p>',
       seoExtra:
         '<h2>Warum nicht „nur das Gerät“ kaufen</h2><p>Die halbe Effizienz einer Wärmepumpe steckt in Planung und Montage: richtig dimensionierter Pufferspeicher, hydraulische Trennung, witterungsgeführte Regelung und Bivalenzpunkt entscheiden, ob der reale SCOP den Katalogwert erreicht. Deshalb empfehlen wir bei jedem Modell das Paket mit unserer Montage — der Preis steht vorab fest, und die Garantie läuft über einen Betrieb.</p>',
-    },
-  },
-  'vetranie-rekuperacia': {
-    sk: {
-      introExtra:
-        '<p>Rekuperáciu si často všimnete až v zime, keď sa okná neroshujú a v spálni ráno nebolí hlava. Návrh centrálneho systému robíme z pôdorysu zdarma; decentrálne jednotky dodáme s montážnou sadou a nastavíme do páru tak, aby jedna nasávala a druhá odvádzala.</p>',
-      seoExtra:
-        '<h2>Rekuperácia v byte</h2><p>Do bytu odporúčame dve až štyri decentrálne jednotky (spálne + obývačka), prípadne kompaktnú centrálnu jednotku do podhľadu chodby s krátkymi rozvodmi. Do kúpeľne a kuchyne stačí odvod, prívod ide do obytných miestností. Pri paneláku s vysokou vlhkosťou riešte najprv vetranie, až potom klimatizáciu — vlhký vzduch sa chladí ťažšie.</p><h2>Čo ovplyvňuje účinnosť</h2><p>Krátke, tesné a izolované rozvody, čisté filtre a správne nastavený pomer prívodu a odvodu. Predimenzované jednotky bežia na najnižší stupeň, kde je účinnosť výmenníka najvyššia a hluk najnižší.</p>',
-    },
-    en: {
-      introExtra:
-        '<p>You often notice heat recovery only in winter, when windows stop fogging and mornings in the bedroom come without a headache. We design central systems from your floor plan free of charge; decentralised units ship with a mounting kit and are paired so one supplies while the other extracts.</p>',
-      seoExtra:
-        '<h2>Heat recovery in a flat</h2><p>For a flat we recommend two to four decentralised units (bedrooms + living room), or a compact central unit in the hallway ceiling with short ducts. Bathroom and kitchen only need extraction, supply goes to living rooms. In a damp panel-building flat solve ventilation first, then air conditioning — humid air is harder to cool.</p><h2>What affects efficiency</h2><p>Short, tight and insulated ducts, clean filters and a correctly balanced supply/extract ratio. Generously sized units run on the lowest speed, where exchanger efficiency is highest and noise lowest.</p>',
-    },
-    de: {
-      introExtra:
-        '<p>Die Wärmerückgewinnung bemerken Sie oft erst im Winter, wenn die Fenster nicht mehr beschlagen und der Morgen im Schlafzimmer ohne Kopfschmerzen beginnt. Zentrale Systeme planen wir aus dem Grundriss kostenlos; dezentrale Geräte liefern wir mit Montageset und stellen sie paarweise so ein, dass eines zuführt und das andere absaugt.</p>',
-      seoExtra:
-        '<h2>Wärmerückgewinnung in der Wohnung</h2><p>Für eine Wohnung empfehlen wir zwei bis vier dezentrale Geräte (Schlafzimmer + Wohnzimmer) oder ein kompaktes zentrales Gerät in der Flurdecke mit kurzen Kanälen. Bad und Küche brauchen nur Abluft, Zuluft geht in die Wohnräume. In einer feuchten Plattenbauwohnung erst lüften, dann klimatisieren — feuchte Luft kühlt sich schwerer.</p><h2>Was die Effizienz beeinflusst</h2><p>Kurze, dichte und gedämmte Kanäle, saubere Filter und ein richtig abgeglichenes Zu-/Abluftverhältnis. Großzügig ausgelegte Geräte laufen in der niedrigsten Stufe, wo der Wirkungsgrad des Tauschers am höchsten und die Lautstärke am niedrigsten ist.</p>',
     },
   },
   vykurovanie: {

@@ -35,7 +35,6 @@ const CATEGORY_ART: Record<string, string> = {
   'kazetove-klimatizacie': 'cassette',
   'kanalove-klimatizacie': 'ducted',
   'multisplit-klimatizacie': 'multi-split',
-  'vetranie-rekuperacia': 'ventilation',
   prislusenstvo: 'accessories',
   sluzby: 'installation',
 };

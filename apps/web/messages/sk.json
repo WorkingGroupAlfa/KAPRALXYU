@@ -401,7 +401,7 @@
   },
   "catalog": {
     "title": "Katalóg",
-    "metaDescription": "Klimatizácie, tepelné čerpadlá, vykurovanie, rekuperácia a ohrievače vody s montážou po celom Slovensku.",
+    "metaDescription": "Klimatizácie, tepelné čerpadlá, vykurovanie a ohrievače vody s montážou po celom Slovensku.",
     "intro": "Vyberte, čo potrebujete — jedným klikom ste pri modeloch.",
     "aboutCategory": "O kategórii",
     "subcategories": "Podkategórie",
@@ -452,7 +452,6 @@
         "kanalove-klimatizacie": "Skryté v strope, vzduch do viacerých miestností",
         "multisplit-klimatizacie": "Viac miestností na jednu vonkajšiu jednotku",
         "mobilne-klimatizacie": "Bez montáže vonkajšej jednotky",
-        "vetranie-rekuperacia": "Čerstvý vzduch bez tepelných strát",
         "prislusenstvo": "Panely, ovládače a Wi-Fi moduly",
         "sluzby": "Montáž certifikovanými technikmi"
       }

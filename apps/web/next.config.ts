@@ -51,6 +51,10 @@ const nextConfig: NextConfig = {
     return [
       { source: '/de', destination: '/', permanent: true },
       { source: '/de/:path*', destination: '/', permanent: true },
+      // Ventilation is no longer offered.
+      { source: '/vetranie-a-rekuperacia', destination: '/katalog', permanent: false },
+      { source: '/en/ventilation-and-heat-recovery', destination: '/en/catalogue', permanent: false },
+      { source: '/uk/ventylyatsiya-ta-rekuperatsiya', destination: '/uk/katalog', permanent: false },
     ];
   },
   async headers() {

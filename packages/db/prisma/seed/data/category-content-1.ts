@@ -1,7 +1,7 @@
 import type { CategoryContent } from './category-content.js';
 
 /**
- * Long-form category copy, part 1: wall-mounted AC, portable AC, heat pumps, ventilation.
+ * Long-form category copy, part 1: wall-mounted AC, portable AC, heat pumps.
  * SK is primary; EN/DE are translations (REVIEW: native check). Prices/figures are mid-2026
  * orientation values (REVIEW: facts).
  */
@@ -285,96 +285,4 @@ export const categoryContent1: Record<string, Omit<CategoryContent, 'uk'>> = {
     ],
   },
 
-  'vetranie-rekuperacia': {
-    sk: {
-      introHtml:
-        '<p>Rekuperačná jednotka privádza do domu čerstvý filtrovaný vzduch a odovzdáva mu teplo z odpadového vzduchu — až 90 % tepla zostane doma. V zateplených domoch a bytoch s tesnými oknami je riadené vetranie jediný spôsob, ako udržať nízku vlhkosť a CO₂ bez otvárania okien a strát tepla.</p><p>Ponúkame centrálne jednotky pre rodinné domy (200 – 500 m³/h) aj decentrálne jednotky do steny pre jednotlivé miestnosti a byty. Pri každej uvádzame účinnosť rekuperácie, prietok, hlučnosť, triedu filtrov a spotrebu; k centrálnym jednotkám navrhneme rozvody a montáž.</p>',
-      seoFooterHtml:
-        '<h2>Prečo riadené vetranie</h2><p>Štvorčlenná domácnosť vyprodukuje denne 10 – 15 litrov vodnej pary a v spálni bez vetrania stúpne CO₂ cez noc na 2 000 – 3 000 ppm — dvojnásobok odporúčaného maxima. Vetranie oknom to rieši za cenu úniku tepla: v zime uniká oknom až 30 % tepelných strát domu. Rekuperácia vymení vzduch kontinuálne, teplo vráti a navyše filtruje peľ a prach (filtre ISO ePM1 zachytia väčšinu jemných častíc).</p><h2>Centrálna alebo decentrálna</h2><p><strong>Centrálna jednotka</strong> je v technickej miestnosti alebo podkroví a rozvodmi privádza vzduch do obytných miestností a odvádza z kuchyne, kúpeľne a WC. Účinnosť 85 – 93 %, hlučnosť v miestnostiach pod 25 dB(A), možnosť predohrevu alebo chladenia. Vyžaduje projekt a rozvody — ideálne pri stavbe alebo rekonštrukcii. <strong>Decentrálna jednotka</strong> sa osadí do otvoru v obvodovej stene jednej miestnosti (priemer 160 – 200 mm), pracuje v pároch alebo s regeneračným výmenníkom; účinnosť 75 – 85 %, montáž za pol dňa, vhodná do bytov a pri dodatočnej inštalácii.</p><h2>Ako zvoliť výkon</h2><p>Počítajte s výmenou 0,3 – 0,5 objemu domu za hodinu alebo 25 – 30 m³/h na osobu; dom 120 m² s výškou 2,6 m potrebuje 150 – 250 m³/h. Jednotku voľte tak, aby v bežnom režime bežala na 40 – 60 % výkonu — je tichšia a filtre vydržia dlhšie.</p><h2>Prevádzka a údržba</h2><p>Spotreba centrálnej jednotky je 20 – 60 W, ročne okolo 40 – 60 € elektriny, pričom ušetrí 1 500 – 3 000 kWh tepla. Filtre sa menia každých 3 – 6 mesiacov (sada 20 – 40 €), výmenník sa čistí raz za 2 roky. Entalpický výmenník vracia aj vlhkosť a bráni presušeniu vzduchu v zime.</p><h2>Rekuperácia a klimatizácia spolu</h2><p>Rekuperačná jednotka vetrá, ale nechladí; v lete ju dopĺňa nástenná alebo kanálová klimatizácia. Naopak, klimatizácia neprivádza čerstvý vzduch — obe zariadenia sa dopĺňajú a často ich montujeme spolu.</p>',
-    },
-    en: {
-      introHtml:
-        '<p>A heat-recovery ventilation unit brings fresh, filtered air into the house and transfers heat from the exhaust air to it — up to 90 % of the heat stays inside. In insulated houses and flats with tight windows, controlled ventilation is the only way to keep humidity and CO₂ low without opening windows and losing heat.</p><p>We offer central units for family houses (200 – 500 m³/h) and decentralised through-the-wall units for single rooms and flats. For each we list recovery efficiency, airflow, noise, filter class and consumption; for central units we design the ductwork and install.</p>',
-      seoFooterHtml:
-        "<h2>Why controlled ventilation</h2><p>A family of four produces 10 – 15 litres of water vapour a day and CO₂ in an unventilated bedroom rises overnight to 2,000 – 3,000 ppm — twice the recommended maximum. Window ventilation solves it at the cost of heat: in winter up to 30 % of a house's heat loss escapes through windows. Heat recovery exchanges the air continuously, returns the heat and also filters pollen and dust (ISO ePM1 filters catch most fine particles).</p><h2>Central or decentralised</h2><p>A <strong>central unit</strong> sits in the utility room or attic and supplies living rooms and extracts from kitchen, bathroom and WC through ducts. Efficiency 85 – 93 %, room noise below 25 dB(A), optional pre-heating or cooling. It needs a design and ducts — ideal during construction or renovation. A <strong>decentralised unit</strong> is fitted in a hole in the external wall of one room (160 – 200 mm), working in pairs or with a regenerative exchanger; efficiency 75 – 85 %, half a day to install, suited to flats and retrofits.</p><h2>How to size</h2><p>Allow 0.3 – 0.5 air changes per hour or 25 – 30 m³/h per person; a 120 m² house with 2.6 m ceilings needs 150 – 250 m³/h. Choose the unit so it runs at 40 – 60 % in normal mode — quieter and filters last longer.</p><h2>Running and maintenance</h2><p>A central unit draws 20 – 60 W, about 40 – 60 € of electricity a year, while saving 1,500 – 3,000 kWh of heat. Filters are replaced every 3 – 6 months (set 20 – 40 €), the exchanger cleaned every 2 years. An enthalpy exchanger also returns moisture and prevents dry winter air.</p><h2>Ventilation and air conditioning together</h2><p>A recovery unit ventilates but does not cool; in summer a wall or ducted air conditioner complements it. Conversely, air conditioning brings no fresh air — the two complement each other and we often install them together.</p>",
-    },
-    de: {
-      introHtml:
-        '<p>Eine Lüftungsanlage mit Wärmerückgewinnung führt dem Haus frische, gefilterte Luft zu und überträgt ihr die Wärme der Abluft — bis zu 90 % der Wärme bleiben im Haus. In gedämmten Häusern und Wohnungen mit dichten Fenstern ist kontrollierte Lüftung der einzige Weg, Feuchte und CO₂ niedrig zu halten, ohne Fenster zu öffnen und Wärme zu verlieren.</p><p>Wir bieten zentrale Geräte für Einfamilienhäuser (200 – 500 m³/h) und dezentrale Wandgeräte für einzelne Räume und Wohnungen. Bei jedem nennen wir Wärmerückgewinnungsgrad, Volumenstrom, Lautstärke, Filterklasse und Verbrauch; zu zentralen Geräten planen wir Kanäle und Montage.</p>',
-      seoFooterHtml:
-        '<h2>Warum kontrollierte Lüftung</h2><p>Ein Vier-Personen-Haushalt erzeugt täglich 10 – 15 Liter Wasserdampf, und im ungelüfteten Schlafzimmer steigt das CO₂ über Nacht auf 2 000 – 3 000 ppm — das Doppelte des empfohlenen Maximums. Fensterlüften löst das auf Kosten der Wärme: Im Winter entweichen bis zu 30 % der Wärmeverluste durchs Fenster. Wärmerückgewinnung tauscht die Luft kontinuierlich, gibt die Wärme zurück und filtert zudem Pollen und Staub (ISO-ePM1-Filter halten die meisten Feinpartikel zurück).</p><h2>Zentral oder dezentral</h2><p>Das <strong>zentrale Gerät</strong> steht im Technikraum oder Dachboden und versorgt Wohnräume über Kanäle, abgesaugt wird in Küche, Bad und WC. Wirkungsgrad 85 – 93 %, Lautstärke in den Räumen unter 25 dB(A), optional Vorheizung oder Kühlung. Es braucht Planung und Kanäle — ideal bei Neubau oder Sanierung. Das <strong>dezentrale Gerät</strong> sitzt in einer Öffnung der Außenwand eines Raums (160 – 200 mm), arbeitet paarweise oder mit Regenerativ-Wärmetauscher; Wirkungsgrad 75 – 85 %, Montage in einem halben Tag, geeignet für Wohnungen und Nachrüstung.</p><h2>Auslegung</h2><p>Rechnen Sie mit 0,3 – 0,5 Luftwechseln pro Stunde oder 25 – 30 m³/h pro Person; ein Haus mit 120 m² und 2,6 m Höhe braucht 150 – 250 m³/h. Wählen Sie das Gerät so, dass es im Normalbetrieb bei 40 – 60 % läuft — leiser, und Filter halten länger.</p><h2>Betrieb und Wartung</h2><p>Ein zentrales Gerät nimmt 20 – 60 W auf, jährlich rund 40 – 60 € Strom, spart aber 1 500 – 3 000 kWh Wärme. Filter werden alle 3 – 6 Monate gewechselt (Satz 20 – 40 €), der Wärmetauscher alle 2 Jahre gereinigt. Ein Enthalpie-Tauscher gibt auch Feuchte zurück und verhindert trockene Winterluft.</p><h2>Lüftung und Klimaanlage zusammen</h2><p>Die Lüftungsanlage lüftet, kühlt aber nicht; im Sommer ergänzt sie eine Wand- oder Kanalklimaanlage. Umgekehrt bringt die Klimaanlage keine Frischluft — beide ergänzen sich, und wir montieren sie oft gemeinsam.</p>',
-    },
-    faq: [
-      {
-        question: {
-          sk: 'Dá sa rekuperácia dodatočne namontovať do bytu?',
-          en: 'Can heat recovery be retrofitted in a flat?',
-          de: 'Lässt sich Wärmerückgewinnung in einer Wohnung nachrüsten?',
-          uk: 'Чи можна встановити рекуперацію в готовій квартирі?',
-        },
-        answer: {
-          sk: 'Áno, decentrálnymi jednotkami do obvodovej steny — bez rozvodov, jeden otvor na miestnosť. Montáž trvá pol dňa.',
-          en: 'Yes, with decentralised units in the external wall — no ducts, one opening per room. Installation takes half a day.',
-          de: 'Ja, mit dezentralen Geräten in der Außenwand — ohne Kanäle, eine Öffnung pro Raum. Montage in einem halben Tag.',
-          uk: 'Так, за допомогою децентралізованих блоків у зовнішній стіні — без повітроводів, один отвір на кімнату. Монтаж триває пів дня.',
-        },
-      },
-      {
-        question: {
-          sk: 'Je rekuperácia hlučná?',
-          en: 'Is it noisy?',
-          de: 'Ist die Anlage laut?',
-          uk: 'Чи шумна рекуперація?',
-        },
-        answer: {
-          sk: 'Centrálna jednotka je v technickej miestnosti; v izbách je hluk pod 25 dB(A). Decentrálne jednotky majú v nízkom stupni 17 – 22 dB(A).',
-          en: 'A central unit sits in the utility room; in rooms noise is below 25 dB(A). Decentralised units run at 17 – 22 dB(A) on low.',
-          de: 'Das zentrale Gerät steht im Technikraum; in den Zimmern liegt der Pegel unter 25 dB(A). Dezentrale Geräte haben in niedriger Stufe 17 – 22 dB(A).',
-          uk: 'Центральний блок стоїть у технічному приміщенні; у кімнатах рівень шуму нижчий за 25 дБ(А). Децентралізовані блоки на низькій швидкості працюють на рівні 17 – 22 дБ(А).',
-        },
-      },
-      {
-        question: {
-          sk: 'Ako často meniť filtre?',
-          en: 'How often to change filters?',
-          de: 'Wie oft Filter wechseln?',
-          uk: 'Як часто міняти фільтри?',
-        },
-        answer: {
-          sk: 'Každé 3 – 6 mesiacov podľa prašnosti prostredia; jednotka na výmenu upozorní. Sada filtrov stojí 20 – 40 €.',
-          en: 'Every 3 – 6 months depending on dust; the unit signals when. A filter set costs 20 – 40 €.',
-          de: 'Alle 3 – 6 Monate je nach Staubbelastung; das Gerät meldet den Wechsel. Ein Filtersatz kostet 20 – 40 €.',
-          uk: 'Кожні 3 – 6 місяців залежно від запиленості; пристрій сам сигналізує. Комплект фільтрів коштує 20 – 40 €.',
-        },
-      },
-      {
-        question: {
-          sk: 'Vysúša rekuperácia vzduch v zime?',
-          en: 'Does it dry the air in winter?',
-          de: 'Trocknet sie im Winter die Luft aus?',
-          uk: 'Чи пересушує вона повітря взимку?',
-        },
-        answer: {
-          sk: 'Štandardný výmenník áno, mierne. Entalpický výmenník vracia späť aj vlhkosť a udrží 40 – 50 % relatívnej vlhkosti.',
-          en: 'A standard exchanger slightly, yes. An enthalpy exchanger returns moisture and keeps 40 – 50 % relative humidity.',
-          de: 'Ein Standard-Tauscher leicht, ja. Ein Enthalpie-Tauscher gibt Feuchte zurück und hält 40 – 50 % relative Feuchte.',
-          uk: 'Стандартний теплообмінник — трохи так. Ентальпійний теплообмінник повертає вологу і підтримує відносну вологість 40 – 50 %.',
-        },
-      },
-      {
-        question: {
-          sk: 'Koľko elektriny spotrebuje?',
-          en: 'How much electricity does it use?',
-          de: 'Wie viel Strom verbraucht sie?',
-          uk: 'Скільки він споживає електроенергії?',
-        },
-        answer: {
-          sk: 'Centrálna jednotka 20 – 60 W trvalo, ročne 40 – 60 €; ušetrí pritom 1 500 – 3 000 kWh tepla.',
-          en: 'A central unit 20 – 60 W continuously, 40 – 60 € a year; it saves 1,500 – 3,000 kWh of heat.',
-          de: 'Ein zentrales Gerät 20 – 60 W dauerhaft, 40 – 60 € pro Jahr; es spart 1 500 – 3 000 kWh Wärme.',
-          uk: 'Центральний блок — 20 – 60 Вт постійно, тобто 40 – 60 € на рік; при цьому він заощаджує 1 500 – 3 000 кВт·год тепла.',
-        },
-      },
-    ],
-  },
 };

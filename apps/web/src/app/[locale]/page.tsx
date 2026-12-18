@@ -124,7 +124,7 @@ export default async function HomePage({ params }: Props) {
               axis: t('axis.label'),
             }}
           >
-            <ol className="mt-6 grid gap-3 md:grid-cols-3 lg:grid-cols-6">
+            <ol className="mt-6 grid gap-3 md:grid-cols-3 lg:grid-cols-5">
               {axisCategories.map((c) => {
                 const tr = c.translations[locale];
                 const href = categoryHref(c, locale);

@@ -401,7 +401,7 @@
   },
   "catalog": {
     "title": "Catalogue",
-    "metaDescription": "Air conditioners, heat pumps, heating, heat recovery and water heaters with installation across Slovakia.",
+    "metaDescription": "Air conditioners, heat pumps, heating and water heaters with installation across Slovakia.",
     "intro": "Pick what you need — one click takes you to the models.",
     "aboutCategory": "About this category",
     "subcategories": "Subcategories",
@@ -452,7 +452,6 @@
         "kanalove-klimatizacie": "Hidden in the ceiling, air to several rooms",
         "multisplit-klimatizacie": "Several rooms on one outdoor unit",
         "mobilne-klimatizacie": "No outdoor unit installation",
-        "vetranie-rekuperacia": "Fresh air without heat loss",
         "prislusenstvo": "Panels, controllers and Wi-Fi modules",
         "sluzby": "Installation by certified technicians"
       }

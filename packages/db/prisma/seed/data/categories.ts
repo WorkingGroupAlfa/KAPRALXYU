@@ -315,47 +315,6 @@ export const categories: SeedCategory[] = [
     },
   },
   {
-    slug: 'vetranie-rekuperacia',
-    sortOrder: 30,
-    iconKey: 'Wind',
-    thermalPosition: 10,
-    translations: {
-      sk: {
-        name: 'Vetranie a rekuperácia',
-        slug: 'vetranie-a-rekuperacia',
-        h1: 'Vetranie a rekuperácia',
-        metaTitle: 'Rekuperačné jednotky a vetranie',
-        metaDescription:
-          'Lokálne a centrálne rekuperačné jednotky pre byty a domy. Čerstvý vzduch bez tepelných strát.',
-      },
-      en: {
-        name: 'Ventilation and heat recovery',
-        slug: 'ventilation-and-heat-recovery',
-        h1: 'Ventilation and heat recovery',
-        metaTitle: 'Heat recovery ventilation units',
-        metaDescription:
-          'Decentralised and central heat recovery units for flats and houses. Fresh air without heat loss.',
-      },
-      de: {
-        name: 'Lüftung und Wärmerückgewinnung',
-        slug: 'lueftung-und-waermerueckgewinnung',
-        h1: 'Lüftung und Wärmerückgewinnung',
-        metaTitle: 'Lüftungsgeräte mit Wärmerückgewinnung',
-        metaDescription:
-          'Dezentrale und zentrale Lüftungsgeräte mit Wärmerückgewinnung für Wohnung und Haus. Frische Luft ohne Wärmeverlust.',
-      },
-      // REVIEW: native check
-      uk: {
-        name: 'Вентиляція та рекуперація',
-        slug: 'ventylyatsiya-ta-rekuperatsiya',
-        h1: 'Вентиляція та рекуперація',
-        metaTitle: 'Рекуператори та вентиляція',
-        metaDescription:
-          'Локальні та централізовані рекуператори для квартир і будинків. Свіже повітря без тепловтрат.',
-      },
-    },
-  },
-  {
     slug: 'vykurovanie',
     sortOrder: 40,
     iconKey: 'Flame',

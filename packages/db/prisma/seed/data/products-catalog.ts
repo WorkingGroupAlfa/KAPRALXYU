@@ -83,7 +83,8 @@ interface Series {
   finishImages?: Record<string, string>;
 }
 
-const series = SERIES as unknown as Series[];
+// Ventilation (VAM units, duct heaters) is in the supplier catalogue but not offered in the shop.
+const series = (SERIES as unknown as Series[]).filter((s) => s.system !== 'ventilation');
 const features = FEATURES as unknown as Record<string, Label>;
 const finishes = FINISHES as unknown as Record<string, Label>;
 const unitTypes = UNIT_TYPES as unknown as Record<string, Label>;
@@ -173,9 +174,9 @@ const TEXT = {
   accessory: { sk: 'príslušenstvo', en: 'accessory', uk: 'аксесуар' },
   compatibleWith: { sk: 'Príslušenstvo pre rady', en: 'Accessory for the ranges', uk: 'Аксесуар для серій' },
   priceNote: {
-    sk: 'Cena je uvedená za zariadenie podľa cenníka výrobcu 2026. Štandardnú montáž nástennej klimatizácie pridáte v košíku; kazetové, kanálové, multisplit a vetracie systémy naceníme podľa obhliadky.',
-    en: 'The price is for the equipment, per the 2026 manufacturer price list. Standard installation of a wall-mounted unit can be added in the cart; cassette, ducted, multi-split and ventilation systems are quoted after a site survey.',
-    uk: 'Ціна вказана за обладнання згідно з прайсом виробника 2026. Стандартний монтаж настінного кондиціонера можна додати в кошику; касетні, канальні, мульти-спліт і вентиляційні системи розраховуємо після огляду об’єкта.',
+    sk: 'Cena je uvedená za zariadenie podľa cenníka výrobcu 2026. Štandardnú montáž nástennej klimatizácie pridáte v košíku; kazetové, kanálové a multisplit systémy naceníme podľa obhliadky.',
+    en: 'The price is for the equipment, per the 2026 manufacturer price list. Standard installation of a wall-mounted unit can be added in the cart; cassette, ducted and multi-split systems are quoted after a site survey.',
+    uk: 'Ціна вказана за обладнання згідно з прайсом виробника 2026. Стандартний монтаж настінного кондиціонера можна додати в кошику; касетні, канальні та мульти-спліт системи розраховуємо після огляду об’єкта.',
   },
   outdoorPairing: {
     sk: 'Kombinujte s vnútornými multisplit jednotkami rovnakej značky — počet a výkon pripojených jednotiek overíme pri návrhu.',

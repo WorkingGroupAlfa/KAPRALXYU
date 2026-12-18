@@ -14,12 +14,12 @@ export const brands: SeedBrand[] = [
       sk: {
         name: 'Daikin',
         description:
-          'Japonský výrobca klimatizácií a tepelných čerpadiel s európskou výrobou v Belgicku a Česku. V ponuke rady Stylish, Emura, Perfera, Ururu Sarara, Comfora a Sensira, kazetové, kanálové a multisplit systémy aj vetracie jednotky VAM.',
+          'Japonský výrobca klimatizácií a tepelných čerpadiel s európskou výrobou v Belgicku a Česku. V ponuke rady Stylish, Emura, Perfera, Ururu Sarara, Comfora a Sensira, kazetové, kanálové a multisplit systémy.',
       },
       en: {
         name: 'Daikin',
         description:
-          'Japanese manufacturer of air conditioners and heat pumps with European production in Belgium and Czechia. Ranges on offer: Stylish, Emura, Perfera, Ururu Sarara, Comfora and Sensira, plus cassette, ducted and multi-split systems and VAM ventilation units.',
+          'Japanese manufacturer of air conditioners and heat pumps with European production in Belgium and Czechia. Ranges on offer: Stylish, Emura, Perfera, Ururu Sarara, Comfora and Sensira, plus cassette, ducted and multi-split systems.',
       },
       de: {
         name: 'Daikin',
@@ -30,7 +30,7 @@ export const brands: SeedBrand[] = [
       uk: {
         name: 'Daikin',
         description:
-          'Японський виробник кондиціонерів і теплових насосів із європейським виробництвом у Бельгії та Чехії. У пропозиції серії Stylish, Emura, Perfera, Ururu Sarara, Comfora і Sensira, касетні, канальні та мульти-спліт системи, а також вентиляційні установки VAM.',
+          'Японський виробник кондиціонерів і теплових насосів із європейським виробництвом у Бельгії та Чехії. У пропозиції серії Stylish, Emura, Perfera, Ururu Sarara, Comfora і Sensira, касетні, канальні та мульти-спліт системи.',
       },
     },
   },
