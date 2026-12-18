@@ -11,7 +11,7 @@ import type { Locale } from '@/i18n/routing';
 export type AlternateLinks = Partial<Record<Locale, string>>;
 
 /**
- * A module store rather than a context: the header and the suggestion banner are rendered by the
+ * A module store rather than a context: the header and the device-language redirect are rendered by the
  * layout, i.e. above the page that knows the paths, where a context provided by the page cannot
  * reach them. Written from an effect only, so nothing leaks between requests on the server.
  */

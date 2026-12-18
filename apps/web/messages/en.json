@@ -48,12 +48,6 @@
     "de": "Deutsch",
     "uk": "Українська"
   },
-  "localeBanner": {
-    "title": "This page is also available in {language}.",
-    "switch": "Switch to {language}",
-    "dismiss": "Stay in English",
-    "region": "Language suggestion"
-  },
   "home": {
     "hero": {
       "line1": "You choose the comfort.",

@@ -48,12 +48,6 @@
     "de": "Deutsch",
     "uk": "Ukrajinčina"
   },
-  "localeBanner": {
-    "title": "Táto stránka je dostupná aj v jazyku {language}.",
-    "switch": "Prepnúť na {language}",
-    "dismiss": "Zostať v slovenčine",
-    "region": "Ponuka jazyka"
-  },
   "home": {
     "hero": {
       "line1": "Vy si vyberiete komfort.",

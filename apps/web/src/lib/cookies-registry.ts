@@ -17,7 +17,7 @@ export interface CookieEntry {
 
 export const COOKIE_REGISTRY: CookieEntry[] = [
   {
-    name: 'NEXT_LOCALE',
+    name: 'terra_lang',
     category: 'NECESSARY',
     provider: 'first-party',
     lifetime: '1 rok',
@@ -77,15 +77,15 @@ export const COOKIE_REGISTRY: CookieEntry[] = [
     },
   },
   {
-    name: 'terra.compare / terra.sizing.last / terra.locale.chosen',
+    name: 'terra.compare / terra.sizing.last',
     category: 'NECESSARY',
     provider: 'first-party',
     lifetime: 'do vymazania',
     storage: 'localStorage',
     purpose: {
-      sk: 'Ukladá sa iba vtedy, keď funkciu použijete: zoznam porovnávaných produktov, posledný výpočet výkonu, potvrdenie voľby jazyka. Bez osobných údajov.',
-      en: 'Stored only when you use the feature: comparison list, last sizing result, language choice. No personal data.',
-      uk: 'Зберігається лише тоді, коли ви користуєтеся функцією: список порівняння, останній розрахунок потужності, підтвердження вибору мови. Без персональних даних.',
+      sk: 'Ukladá sa iba vtedy, keď funkciu použijete: zoznam porovnávaných produktov, posledný výpočet výkonu. Bez osobných údajov.',
+      en: 'Stored only when you use the feature: comparison list and last sizing result. No personal data.',
+      uk: 'Зберігається лише тоді, коли ви користуєтеся функцією: список порівняння, останній розрахунок потужності. Без персональних даних.',
     },
   },
   {
