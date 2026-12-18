@@ -18,7 +18,8 @@ export function usePendingBar(pending: boolean): void {
   }, [pending]);
 }
 
-function Pending() {
+/** Put inside a link: shows the progress line while the page behind that link is on its way. */
+export function Pending() {
   usePendingBar(useLinkStatus().pending);
   return null;
 }
