@@ -20,12 +20,14 @@ export function organizationJsonLd(company: CompanyInfo): JsonLd {
     url: siteUrl,
     telephone: company.phone,
     email: company.email,
-    vatID: company.icDph,
+    ...(company.icDph ? { vatID: company.icDph } : {}),
     taxID: company.dic,
+    foundingDate: company.foundedOn,
     address: {
       '@type': 'PostalAddress',
       streetAddress: company.street,
-      addressLocality: company.city,
+      // Without the borough ("Bratislava – mestská časť …").
+      addressLocality: company.city.split(' – ')[0],
       postalCode: company.postalCode,
       addressCountry: company.countryCode,
     },

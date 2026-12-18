@@ -89,10 +89,10 @@ async function companyView(): Promise<OrderMailView['company']> {
       city: string;
     }> | null) ?? null;
   return {
-    name: c?.legalName ?? 'Terra Energia',
+    name: c?.legalName ?? 'Terra Energia s. r. o.',
     phone: c?.phone ?? '+421 XXX XXX XXX', // REVIEW: company data
     email: c?.email ?? env.MAIL_FROM ?? 'info@terraenergia.sk',
-    address: c ? `${c.street ?? ''}, ${c.postalCode ?? ''} ${c.city ?? ''}`.trim() : 'Bratislava', // REVIEW: company data
+    address: c ? `${c.street ?? ''}, ${c.postalCode ?? ''} ${c.city ?? ''}`.trim() : 'Landererova 7743/8, 811 09 Bratislava – mestská časť Staré Mesto',
   };
 }
 

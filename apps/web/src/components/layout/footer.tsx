@@ -93,9 +93,11 @@ export async function Footer() {
             <span>
               {t('footer.dic')}: <span className="data">{company.dic}</span>
             </span>
-            <span>
-              {t('footer.icDph')}: <span className="data">{company.icDph}</span>
-            </span>
+            {company.icDph ? (
+              <span>
+                {t('footer.icDph')}: <span className="data">{company.icDph}</span>
+              </span>
+            ) : null}
             <span className="mt-2 text-steel">
               {t('footer.registry')}: {company.registry}
             </span>

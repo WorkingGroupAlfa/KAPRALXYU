@@ -21,7 +21,7 @@ export const legalEn: LegalTexts = {
 <p class="lead">These general terms and conditions ("Terms") govern the rights and obligations of the seller and the buyer when purchasing goods and ordering services through the online shop operated on this domain (the "shop"). The contract is concluded in Slovak; this English version is provided for information and the Slovak wording prevails in case of conflict.</p>
 
 <h2 id="seller">1. Seller</h2>
-<p><strong>{{legalName}}</strong>, registered office {{address}}, Company ID (IČO) {{ico}}, Tax ID (DIČ) {{dic}}, VAT ID {{icDph}}, registered in {{registry}} (the "seller", "we").<br>E-mail: <a href="mailto:{{email}}">{{email}}</a> · Phone: {{phone}} · Office hours: Monday – Friday 8:00 – 17:00.</p>
+<p><strong>{{legalName}}</strong>, registered office {{address}}, Company ID (IČO) {{ico}}, Tax ID (DIČ) {{dic}}{{icDph}}, registered in {{registry}} (the "seller", "we").<br>E-mail: <a href="mailto:{{email}}">{{email}}</a> · Phone: {{phone}} · Office hours: Monday – Friday 8:00 – 17:00.</p>
 <p>Supervisory authority: {{supervisor}}.</p>
 
 <h2 id="definitions">2. Definitions</h2>

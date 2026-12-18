@@ -39,7 +39,7 @@ export function applyTokens(html: string, t: LegalTokens): string {
     postalCode: c.postalCode,
     ico: c.ico,
     dic: c.dic,
-    icDph: c.icDph,
+    icDph: c.icDph ? `, IČ DPH ${c.icDph}` : '', // whole clause: empty until the number is known
     registry: c.registry,
     email: c.email,
     phone: c.phone,

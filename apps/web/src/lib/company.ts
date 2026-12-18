@@ -5,15 +5,15 @@
  */
 export const company = {
   brandName: 'Terra Energia',
-  legalName: 'Terra Energia s. r. o.', // REVIEW: company data
-  street: 'Ulica 1', // REVIEW: company data
-  city: 'Bratislava', // REVIEW: company data
-  postalCode: '811 01', // REVIEW: company data
+  legalName: 'Terra Energia s. r. o.',
+  street: 'Landererova 7743/8',
+  city: 'Bratislava – mestská časť Staré Mesto',
+  postalCode: '811 09',
   countryCode: 'SK',
-  ico: '00 000 000', // REVIEW: company data
-  dic: '2000000000', // REVIEW: company data
-  icDph: 'SK2000000000', // REVIEW: company data
-  registry: 'Obchodný register Mestského súdu Bratislava III, oddiel Sro, vložka č. 00000/B', // REVIEW: company data
+  ico: '57 642 753',
+  dic: '2122983731',
+  icDph: '', // Not provided yet: hidden everywhere while empty. REVIEW: company data
+  registry: 'Obchodný register Mestského súdu Bratislava III, oddiel Sro, vložka č. 201575/B',
   supervisor:
     'Slovenská obchodná inšpekcia (SOI), Inšpektorát SOI pre Bratislavský kraj, Bajkalská 21/A, 827 99 Bratislava',
   phone: '+421 XXX XXX XXX', // REVIEW: company data
@@ -21,8 +21,7 @@ export const company = {
   email: 'info@terraenergia.sk', // REVIEW: company data
   openingHours: { days: 'Mo-Fr', opens: '08:00', closes: '17:00' },
   odrUrl: 'https://ec.europa.eu/consumers/odr',
-  foundedYear: 2014, // "12 rokov na trhu" as of 2026 — REVIEW: company data
-  completedInstallations: 4800, // REVIEW: company data
+  foundedOn: '2026-07-17', // date of registration
   serviceRegion: 'Bratislavský kraj', // REVIEW: company data
 } as const;
 

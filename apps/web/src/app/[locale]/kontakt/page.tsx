@@ -102,8 +102,13 @@ export default async function ContactPage({ params }: Props) {
                 </p>
                 <p className="mt-2 text-sm text-steel">
                   {tf('ico')}: <span className="data">{company.ico}</span> · {tf('dic')}:{' '}
-                  <span className="data">{company.dic}</span> · {tf('icDph')}:{' '}
-                  <span className="data">{company.icDph}</span>
+                  <span className="data">{company.dic}</span>
+                  {company.icDph ? (
+                    <>
+                      {' '}
+                      · {tf('icDph')}: <span className="data">{company.icDph}</span>
+                    </>
+                  ) : null}
                 </p>
                 <p className="text-sm text-steel">{company.registry}</p>
                 <p className="mt-2 text-sm text-steel">

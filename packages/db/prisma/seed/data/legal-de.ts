@@ -21,7 +21,7 @@ export const legalDe: LegalTexts = {
 <p class="lead">Diese Allgemeinen Geschäftsbedingungen („AGB“) regeln die Rechte und Pflichten von Verkäufer und Käufer beim Kauf von Waren und der Bestellung von Leistungen über den auf dieser Domain betriebenen Onlineshop („Shop“). Der Vertrag wird in slowakischer Sprache geschlossen; diese deutsche Fassung dient der Information, bei Abweichungen gilt der slowakische Wortlaut.</p>
 
 <h2 id="verkaeufer">1. Verkäufer</h2>
-<p><strong>{{legalName}}</strong>, Sitz {{address}}, Firmen-ID (IČO) {{ico}}, Steuernummer (DIČ) {{dic}}, USt-IdNr. {{icDph}}, eingetragen im {{registry}} („Verkäufer“, „wir“).<br>E-Mail: <a href="mailto:{{email}}">{{email}}</a> · Telefon: {{phone}} · Geschäftszeiten: Montag – Freitag 8:00 – 17:00 Uhr.</p>
+<p><strong>{{legalName}}</strong>, Sitz {{address}}, Firmen-ID (IČO) {{ico}}, Steuernummer (DIČ) {{dic}}{{icDph}}, eingetragen im {{registry}} („Verkäufer“, „wir“).<br>E-Mail: <a href="mailto:{{email}}">{{email}}</a> · Telefon: {{phone}} · Geschäftszeiten: Montag – Freitag 8:00 – 17:00 Uhr.</p>
 <p>Aufsichtsbehörde: {{supervisor}}.</p>
 
 <h2 id="begriffe">2. Begriffe</h2>

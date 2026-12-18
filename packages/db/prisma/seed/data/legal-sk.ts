@@ -19,7 +19,7 @@ export const legalSk: LegalTexts = {
 <p class="lead">Tieto všeobecné obchodné podmienky (ďalej „VOP“) upravujú práva a povinnosti medzi predávajúcim a kupujúcim pri kúpe tovaru a objednávaní služieb prostredníctvom internetového obchodu prevádzkovaného na tejto doméne (ďalej „obchod“).</p>
 
 <h2 id="predavajuci">1. Predávajúci</h2>
-<p><strong>{{legalName}}</strong>, so sídlom {{address}}, IČO {{ico}}, DIČ {{dic}}, IČ DPH {{icDph}}, zapísaná v {{registry}} (ďalej „predávajúci“ alebo „my“).<br>E-mail: <a href="mailto:{{email}}">{{email}}</a> · Telefón: {{phone}} · Prevádzkové hodiny: pondelok – piatok 8:00 – 17:00.</p>
+<p><strong>{{legalName}}</strong>, so sídlom {{address}}, IČO {{ico}}, DIČ {{dic}}{{icDph}}, zapísaná v {{registry}} (ďalej „predávajúci“ alebo „my“).<br>E-mail: <a href="mailto:{{email}}">{{email}}</a> · Telefón: {{phone}} · Prevádzkové hodiny: pondelok – piatok 8:00 – 17:00.</p>
 <p>Orgán dozoru: {{supervisor}}.</p>
 
 <h2 id="pojmy">2. Vymedzenie pojmov</h2>

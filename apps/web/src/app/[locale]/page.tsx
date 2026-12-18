@@ -11,7 +11,7 @@ import {
   type LucideIcon,
 } from 'lucide-react';
 import { hasLocale } from 'next-intl';
-import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
+import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { getPathname } from '@/i18n/navigation';
 import { routing, type Locale } from '@/i18n/routing';
@@ -72,7 +72,6 @@ export default async function HomePage({ params }: Props) {
   setRequestLocale(locale);
   const t = await getTranslations('home');
   const tc = await getTranslations('common');
-  const format = await getFormatter();
 
   const [tree, wallMounted, highlights, guides] = await Promise.all([
     getCategoryTree(),
@@ -86,7 +85,6 @@ export default async function HomePage({ params }: Props) {
     .sort((a, b) => (a.thermalPosition ?? 0) - (b.thermalPosition ?? 0));
   const catalogHref =
     (wallMounted && categoryHref(wallMounted, locale)) ?? getPathname({ href: '/katalog', locale });
-  const yearsOnMarket = new Date().getFullYear() - company.foundedYear;
   const steps = ['1', '2', '3', '4'] as const;
 
   return (
@@ -215,22 +213,10 @@ export default async function HomePage({ params }: Props) {
         </div>
       </section>
 
-      {/* TRUST — numbers, not cards. */}
+      {/* TRUST */}
       <section className="section-gap border-b border-border">
         <div className="container-content">
-          <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            <li className="flex flex-col gap-2">
-              <span className="font-display text-4xl font-semibold leading-none">
-                {yearsOnMarket}
-              </span>
-              <span className="text-steel">{t('trust.years')}</span>
-            </li>
-            <li className="flex flex-col gap-2">
-              <span className="font-display text-4xl font-semibold leading-none">
-                {format.number(company.completedInstallations)}
-              </span>
-              <span className="text-steel">{t('trust.installs')}</span>
-            </li>
+          <ul className="grid gap-8 sm:grid-cols-2">
             <li className="font-display text-xl font-semibold">{t('trust.fgas')}</li>
             <li className="font-display text-xl font-semibold">{t('trust.service')}</li>
           </ul>
