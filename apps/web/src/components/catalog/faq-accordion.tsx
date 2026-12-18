@@ -25,7 +25,7 @@ export function FaqAccordion({
       >
         {items.map((item) => (
           <details key={item.question} className="group py-1">
-            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-2.5 text-base font-semibold md:text-lg [&::-webkit-details-marker]:hidden">
+            <summary className="link-fill flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 py-2.5 text-base font-semibold md:text-lg [&::-webkit-details-marker]:hidden">
               {item.question}
               <ChevronDown
                 className="size-5 shrink-0 text-steel transition-transform group-open:rotate-180"

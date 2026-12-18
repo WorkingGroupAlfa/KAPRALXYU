@@ -159,7 +159,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
                   <li key={child.id}>
                     <a
                       href={href}
-                      className="inline-flex h-10 items-center rounded border border-border-strong bg-paper px-3 text-sm font-semibold no-underline hover:border-ink"
+                      className="inline-flex h-10 items-center rounded border border-border-strong bg-paper px-3 text-sm font-semibold no-underline press-box"
                     >
                       {ct.name}
                     </a>
@@ -201,7 +201,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
               <div className="mt-10 rounded border border-border bg-paper p-8 text-center">
                 <p className="mx-auto font-semibold">{t('empty.title')}</p>
                 <p className="mx-auto mt-2 text-steel">{t('empty.body')}</p>
-                <a href={currentHref} className="mt-4 inline-block font-semibold">
+                <a href={currentHref} className="link-fill mt-4 inline-block font-semibold">
                   {t('filters.reset')}
                 </a>
               </div>

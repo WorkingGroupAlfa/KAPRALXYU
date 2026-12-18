@@ -72,7 +72,7 @@ export default async function CartPage({ params }: Props) {
                   <MediaImage image={line.image} sizes="96px" className="rounded" />
                 </div>
                 <div className="min-w-0">
-                  <a href={line.href} className="font-semibold no-underline hover:underline">
+                  <a href={line.href} className="font-semibold no-underline link-fill">
                     {line.name}
                   </a>
                   {line.variantLabel ? (
@@ -121,7 +121,7 @@ export default async function CartPage({ params }: Props) {
           </ul>
           <a
             href={getPathname({ href: '/katalog', locale })}
-            className="mt-4 inline-flex min-h-10 items-center gap-2 font-semibold no-underline hover:underline"
+            className="mt-4 inline-flex min-h-10 items-center gap-2 font-semibold no-underline link-fill"
           >
             <ArrowLeft className="size-4" aria-hidden="true" strokeWidth={1.5} />
             {t('continueShopping')}
@@ -198,7 +198,7 @@ export default async function CartPage({ params }: Props) {
                 <Phone className="size-4" aria-hidden="true" strokeWidth={1.5} />
                 <a
                   href={company.phoneHref}
-                  className="data inline-flex min-h-6 items-center font-semibold text-ink no-underline hover:underline"
+                  className="data inline-flex min-h-6 items-center font-semibold text-ink no-underline link-fill"
                 >
                   {company.phone}
                 </a>

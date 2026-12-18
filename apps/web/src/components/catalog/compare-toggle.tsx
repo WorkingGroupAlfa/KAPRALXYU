@@ -28,7 +28,7 @@ export function CompareToggle({
       data-label-in={t('inList')}
       aria-pressed="false"
       className={cn(
-        'inline-flex items-center gap-1.5 rounded border border-border-strong bg-paper px-2 font-semibold text-ink transition-colors hover:border-ink',
+        'inline-flex items-center gap-1.5 rounded border border-border-strong bg-paper px-2 font-semibold text-ink press-box',
         'aria-pressed:border-frost aria-pressed:bg-frost-tint aria-pressed:text-frost-strong',
         size === 'sm' ? 'h-9 text-sm' : 'h-12 px-4 text-base',
         iconOnly && 'w-9 justify-center px-0',

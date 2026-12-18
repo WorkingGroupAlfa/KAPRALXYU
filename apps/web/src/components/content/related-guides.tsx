@@ -23,11 +23,9 @@ export async function RelatedGuides({
           <li key={g.id}>
             <a
               href={g.href}
-              className="group flex h-full flex-col rounded border border-border bg-paper p-5 no-underline transition-colors hover:border-ink"
+              className="group flex h-full flex-col rounded border border-border bg-paper p-5 card-fill no-underline"
             >
-              <span className="font-display text-lg font-semibold leading-snug group-hover:underline">
-                {g.title}
-              </span>
+              <span className="font-display text-lg font-semibold leading-snug">{g.title}</span>
               {g.excerpt ? <span className="mt-2 text-sm text-steel">{g.excerpt}</span> : null}
               <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold">
                 {t('read')} <ArrowRight className="size-4" aria-hidden="true" strokeWidth={1.5} />

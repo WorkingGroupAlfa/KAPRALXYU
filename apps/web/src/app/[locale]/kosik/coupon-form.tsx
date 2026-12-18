@@ -62,7 +62,7 @@ export function CouponForm({
           type="button"
           onClick={remove}
           disabled={pending}
-          className="inline-flex min-h-6 items-center gap-1 text-steel hover:text-ink"
+          className="inline-flex min-h-6 items-center gap-1 link-fill text-steel"
         >
           <X className="size-4" aria-hidden="true" strokeWidth={1.5} />
           {t('remove')}
@@ -76,7 +76,7 @@ export function CouponForm({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="mt-4 inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-ink no-underline hover:underline"
+        className="mt-4 inline-flex min-h-6 items-center gap-2 text-sm font-semibold text-ink no-underline link-fill"
       >
         <Tag className="size-4 text-steel" aria-hidden="true" strokeWidth={1.5} />
         {t('have')}

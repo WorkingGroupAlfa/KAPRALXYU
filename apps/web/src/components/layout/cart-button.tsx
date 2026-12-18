@@ -50,7 +50,7 @@ export function CartButton({
       className={cn(
         'relative text-ink no-underline',
         layout === 'inline'
-          ? 'inline-flex h-10 items-center gap-3 rounded px-3 hover:bg-surface'
+          ? 'inline-flex h-10 items-center gap-3 rounded px-3 link-fill-box'
           : 'flex h-14 w-full flex-col items-center justify-center gap-0.5 text-xs font-semibold',
         className,
       )}

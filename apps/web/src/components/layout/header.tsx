@@ -31,7 +31,7 @@ export function Header({ phone }: { phone: { display: string; href: string } }) 
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="inline-flex h-10 items-center rounded px-2 font-semibold text-ink no-underline hover:bg-surface lg:px-3"
+                  className="inline-flex h-10 items-center rounded px-2 font-semibold text-ink link-fill-box no-underline lg:px-3"
                 >
                   {item.label}
                 </Link>

@@ -115,7 +115,7 @@ export default async function CatalogPage({ params }: Props) {
       <li key={node.id}>
         <a
           href={href}
-          className={`group flex h-full overflow-hidden rounded border border-border bg-paper no-underline transition hover:border-ink hover:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.25)] focus-visible:border-ink ${size === 'lg' ? 'sm:flex-col' : ''}`}
+          className={`group flex h-full overflow-hidden rounded border border-border bg-paper card-photo no-underline ${size === 'lg' ? 'sm:flex-col' : ''}`}
         >
           <div
             className={`relative flex items-center justify-center overflow-hidden min-h-36 w-2/5 shrink-0 ${size === 'lg' ? 'sm:aspect-[4/3] sm:w-full' : 'sm:min-h-48'}`}
@@ -143,11 +143,7 @@ export default async function CatalogPage({ params }: Props) {
             {note ? <span className="mt-1.5 text-sm text-steel">{note}</span> : null}
             <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-frost-strong">
               {t('index.browse')}
-              <ArrowRight
-                className="size-4 transition-transform group-hover:translate-x-1"
-                aria-hidden="true"
-                strokeWidth={2}
-              />
+              <ArrowRight className="size-4" aria-hidden="true" strokeWidth={2} />
             </span>
           </div>
         </a>

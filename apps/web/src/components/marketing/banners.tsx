@@ -46,7 +46,7 @@ export async function Banners({
             {b.ctaHref && b.ctaLabel ? (
               <a
                 href={b.ctaHref}
-                className="inline-flex min-h-9 shrink-0 items-center rounded border border-border-strong px-3 font-semibold no-underline hover:bg-paper"
+                className="inline-flex min-h-9 shrink-0 items-center rounded border border-border-strong px-3 font-semibold press-box no-underline"
                 {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
               >
                 {b.ctaLabel}

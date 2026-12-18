@@ -23,7 +23,7 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
               ) : (
                 <a
                   href={item.href}
-                  className="inline-flex min-h-6 items-center no-underline hover:underline"
+                  className="inline-flex min-h-6 items-center no-underline link-fill"
                 >
                   {item.name}
                 </a>

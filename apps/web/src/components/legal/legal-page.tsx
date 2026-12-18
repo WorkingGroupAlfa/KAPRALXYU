@@ -96,7 +96,7 @@ export async function LegalPage({ pageKey, locale }: { pageKey: LegalKey; locale
           <span aria-hidden="true">·</span>
           <a
             href={`/api/legal/${pageKey}?locale=${locale}`}
-            className="inline-flex min-h-6 items-center font-semibold text-ink"
+            className="link-fill inline-flex min-h-6 items-center font-semibold text-ink"
           >
             {t('downloadPdf')}
           </a>
@@ -116,10 +116,7 @@ export async function LegalPage({ pageKey, locale }: { pageKey: LegalKey; locale
               <ol className="mt-2 flex flex-col gap-1.5 text-sm">
                 {toc.map((item) => (
                   <li key={item.id}>
-                    <a
-                      href={`#${item.id}`}
-                      className="text-steel no-underline hover:text-ink hover:underline"
-                    >
+                    <a href={`#${item.id}`} className="text-steel link-fill no-underline">
                       {item.label}
                     </a>
                   </li>
@@ -132,10 +129,7 @@ export async function LegalPage({ pageKey, locale }: { pageKey: LegalKey; locale
             <ul className="mt-2 flex flex-col gap-1.5 text-sm">
               {otherKeys.map((k) => (
                 <li key={k}>
-                  <Link
-                    href={LEGAL_ROUTES[k]}
-                    className="text-steel no-underline hover:text-ink hover:underline"
-                  >
+                  <Link href={LEGAL_ROUTES[k]} className="text-steel link-fill no-underline">
                     {t(`titles.${k}`)}
                   </Link>
                 </li>
@@ -182,7 +176,7 @@ async function CmpButton() {
       <button
         type="button"
         data-cmp-open
-        className="inline-flex h-12 items-center rounded border border-ink bg-paper px-5 font-semibold hover:bg-surface focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-frost"
+        className="inline-flex h-12 items-center rounded border border-ink bg-paper px-5 press-box font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-frost"
       >
         {t('cookieSettings')}
       </button>
@@ -344,7 +338,7 @@ async function WithdrawalForm({ locale }: { locale: AppLocale }) {
           href={`/api/withdrawal-form?locale=${locale}&inline=1`}
           target="_blank"
           rel="noopener"
-          className="inline-flex h-12 items-center gap-2 rounded border border-border-strong bg-paper px-5 font-semibold no-underline hover:border-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-frost"
+          className="inline-flex h-12 items-center gap-2 rounded border border-border-strong bg-paper px-5 font-semibold press-box no-underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-frost"
         >
           <Printer className="size-4" aria-hidden="true" strokeWidth={1.5} /> {t('print')}
         </a>

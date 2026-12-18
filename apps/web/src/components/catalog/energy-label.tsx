@@ -86,7 +86,7 @@ export function EnergyLabel({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="inline-flex h-9 items-center gap-2 rounded border border-border-strong bg-paper px-2.5 text-sm hover:border-ink"
+        className="inline-flex h-9 items-center gap-2 rounded border border-border-strong bg-paper px-2.5 text-sm press-box"
         aria-haspopup="dialog"
         aria-expanded={open}
       >
@@ -182,7 +182,7 @@ function DocLink({
       href={doc.url}
       target="_blank"
       rel="noopener noreferrer"
-      className="flex items-center gap-2 text-sm font-semibold no-underline hover:underline"
+      className="flex items-center gap-2 text-sm font-semibold no-underline link-fill"
     >
       <Download className="size-4" aria-hidden="true" strokeWidth={1.5} />
       {label} (PDF)

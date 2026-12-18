@@ -69,7 +69,7 @@ export function Gallery({ images, productName }: { images: ImageDto[]; productNa
               type="button"
               onClick={() => embla?.scrollPrev(reduced.current)}
               aria-label={t('previous')}
-              className="absolute left-2 top-1/2 hidden size-10 -translate-y-1/2 items-center justify-center rounded border border-border bg-paper hover:border-ink md:inline-flex"
+              className="absolute left-2 top-1/2 hidden size-10 -translate-y-1/2 items-center justify-center rounded border border-border bg-paper press-box md:inline-flex"
             >
               <ChevronLeft className="size-5" aria-hidden="true" strokeWidth={1.5} />
             </button>
@@ -77,7 +77,7 @@ export function Gallery({ images, productName }: { images: ImageDto[]; productNa
               type="button"
               onClick={() => embla?.scrollNext(reduced.current)}
               aria-label={t('next')}
-              className="absolute right-2 top-1/2 hidden size-10 -translate-y-1/2 items-center justify-center rounded border border-border bg-paper hover:border-ink md:inline-flex"
+              className="absolute right-2 top-1/2 hidden size-10 -translate-y-1/2 items-center justify-center rounded border border-border bg-paper press-box md:inline-flex"
             >
               <ChevronRight className="size-5" aria-hidden="true" strokeWidth={1.5} />
             </button>
@@ -121,7 +121,7 @@ export function Gallery({ images, productName }: { images: ImageDto[]; productNa
                 aria-current={index === selected ? 'true' : undefined}
                 className={cn(
                   'block w-full overflow-hidden rounded border',
-                  index === selected ? 'border-ink' : 'border-border hover:border-steel',
+                  index === selected ? 'border-ink' : 'border-border hover:border-frost',
                 )}
               >
                 <MediaImage image={image} sizes="80px" aspect="1/1" />

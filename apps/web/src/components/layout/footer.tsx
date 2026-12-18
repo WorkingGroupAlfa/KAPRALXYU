@@ -34,7 +34,7 @@ export async function Footer() {
           <div className="mt-6 flex flex-col gap-2 text-sm">
             <a
               href={company.phoneHref}
-              className="inline-flex min-h-6 items-center gap-2 no-underline hover:underline"
+              className="inline-flex min-h-6 items-center gap-2 no-underline link-fill"
             >
               <Phone className="size-4 text-steel" aria-hidden="true" strokeWidth={1.5} />
               <span className="data font-semibold">{company.phone}</span>
@@ -42,7 +42,7 @@ export async function Footer() {
             <p className="-mt-2 pl-6 text-steel">{t('common.phoneHours')}</p>
             <a
               href={`mailto:${company.email}`}
-              className="inline-flex min-h-6 items-center gap-2 no-underline hover:underline"
+              className="inline-flex min-h-6 items-center gap-2 no-underline link-fill"
             >
               <Mail className="size-4 text-steel" aria-hidden="true" strokeWidth={1.5} />
               {company.email}
@@ -57,7 +57,7 @@ export async function Footer() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="inline-flex min-h-10 items-center no-underline hover:underline md:min-h-8"
+                  className="inline-flex min-h-10 items-center no-underline link-fill md:min-h-8"
                 >
                   {link.label}
                 </Link>
@@ -68,7 +68,7 @@ export async function Footer() {
               <button
                 type="button"
                 data-cmp-open
-                className="inline-flex min-h-10 items-center rounded text-left md:min-h-8 no-underline hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-frost"
+                className="inline-flex min-h-10 items-center rounded text-left md:min-h-8 no-underline link-fill focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-frost"
               >
                 {t('footer.cookieSettings')}
               </button>
@@ -118,7 +118,7 @@ export async function Footer() {
             href={company.odrUrl}
             rel="noopener noreferrer"
             target="_blank"
-            className="inline-flex min-h-6 items-center no-underline hover:underline"
+            className="inline-flex min-h-6 items-center no-underline link-fill"
           >
             ec.europa.eu/consumers/odr
           </a>

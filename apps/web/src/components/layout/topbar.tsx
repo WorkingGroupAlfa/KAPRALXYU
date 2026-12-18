@@ -42,7 +42,7 @@ export async function Topbar() {
           <PriceModeToggle />
           <a
             href={company.phoneHref}
-            className="flex min-h-6 items-center gap-2 font-semibold text-ink no-underline hover:underline"
+            className="flex min-h-6 items-center gap-2 font-semibold text-ink no-underline link-fill"
           >
             <Phone className="size-4 text-steel" aria-hidden="true" strokeWidth={1.5} />
             <span className="data">{company.phone}</span>

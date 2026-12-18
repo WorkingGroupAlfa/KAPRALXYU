@@ -129,7 +129,7 @@ export function BuyBox({
                 key={v.id}
                 className={cn(
                   'flex min-h-10 cursor-pointer items-center gap-2 rounded border bg-paper px-3 text-sm',
-                  v.id === variant.id ? 'border-ink' : 'border-border-strong hover:border-ink',
+                  v.id === variant.id ? 'border-ink' : 'border-border-strong press-box',
                 )}
               >
                 <input

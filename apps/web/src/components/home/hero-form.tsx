@@ -52,7 +52,7 @@ export function HeroForm({ phone }: { phone: { display: string; href: string } }
       {submitted ? (
         <p role="status" className="col-span-full text-sm text-ink">
           {t('notReady')}{' '}
-          <a href={phone.href} className="data font-semibold">
+          <a href={phone.href} className="link-fill data font-semibold">
             {phone.display}
           </a>
         </p>

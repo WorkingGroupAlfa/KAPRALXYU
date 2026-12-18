@@ -154,7 +154,7 @@ function FilterForm({ filters, facets }: FiltersProps) {
         <button
           type="button"
           onClick={() => apply({ sort: filters.sort })}
-          className="mb-4 inline-flex min-h-10 items-center gap-1 self-start text-sm font-semibold hover:underline"
+          className="mb-4 inline-flex min-h-10 items-center gap-1 self-start text-sm font-semibold link-fill"
         >
           <X className="size-4" aria-hidden="true" strokeWidth={1.5} />
           {t('reset')} ({activeCount})
@@ -171,7 +171,7 @@ function FilterForm({ filters, facets }: FiltersProps) {
             return (
               <label
                 key={s.label}
-                className="flex min-h-11 cursor-pointer items-center gap-3 text-base lg:min-h-9"
+                className="link-fill flex min-h-11 cursor-pointer items-center gap-3 text-base lg:min-h-9"
               >
                 <input
                   type="radio"
@@ -192,7 +192,7 @@ function FilterForm({ filters, facets }: FiltersProps) {
 
       <fieldset className={groupClass}>
         <legend className={legendClass}>{t('availability')}</legend>
-        <label className="flex min-h-11 cursor-pointer items-center gap-3 text-base lg:min-h-9">
+        <label className="link-fill flex min-h-11 cursor-pointer items-center gap-3 text-base lg:min-h-9">
           <input
             type="checkbox"
             checked={Boolean(filters.stock)}
@@ -250,7 +250,7 @@ function FilterForm({ filters, facets }: FiltersProps) {
           {facets.brands.map((b) => (
             <label
               key={b.slug}
-              className="flex min-h-11 cursor-pointer items-center gap-3 text-base lg:min-h-9"
+              className="link-fill flex min-h-11 cursor-pointer items-center gap-3 text-base lg:min-h-9"
             >
               <input
                 type="checkbox"
@@ -270,7 +270,7 @@ function FilterForm({ filters, facets }: FiltersProps) {
           {facets.classes.map((c) => (
             <label
               key={c.value}
-              className="flex min-h-11 cursor-pointer items-center gap-3 text-base lg:min-h-9"
+              className="link-fill flex min-h-11 cursor-pointer items-center gap-3 text-base lg:min-h-9"
             >
               <input
                 type="checkbox"
@@ -297,7 +297,7 @@ function FilterForm({ filters, facets }: FiltersProps) {
         {NOISE_STEPS.map((n) => (
           <label
             key={n}
-            className="flex min-h-11 cursor-pointer items-center gap-3 text-base lg:min-h-9"
+            className="link-fill flex min-h-11 cursor-pointer items-center gap-3 text-base lg:min-h-9"
           >
             <input
               type="radio"
@@ -316,7 +316,7 @@ function FilterForm({ filters, facets }: FiltersProps) {
 
       <fieldset className={groupClass}>
         <legend className={legendClass}>{t('features')}</legend>
-        <label className="flex min-h-11 cursor-pointer items-center gap-3 text-base lg:min-h-9">
+        <label className="link-fill flex min-h-11 cursor-pointer items-center gap-3 text-base lg:min-h-9">
           <input
             type="checkbox"
             checked={Boolean(filters.inverter)}
@@ -325,7 +325,7 @@ function FilterForm({ filters, facets }: FiltersProps) {
           />
           {t('inverter')}
         </label>
-        <label className="flex min-h-11 cursor-pointer items-center gap-3 text-base lg:min-h-9">
+        <label className="link-fill flex min-h-11 cursor-pointer items-center gap-3 text-base lg:min-h-9">
           <input
             type="checkbox"
             checked={Boolean(filters.wifi)}
@@ -338,7 +338,7 @@ function FilterForm({ filters, facets }: FiltersProps) {
           ? facets.refrigerants.map((r) => (
               <label
                 key={r.value}
-                className="flex min-h-11 cursor-pointer items-center gap-3 text-base lg:min-h-9"
+                className="link-fill flex min-h-11 cursor-pointer items-center gap-3 text-base lg:min-h-9"
               >
                 <input
                   type="radio"

@@ -55,7 +55,7 @@ export default async function ContactPage({ params }: Props) {
               <div>
                 <a
                   href={company.phoneHref}
-                  className="data inline-flex min-h-6 items-center text-xl font-semibold no-underline hover:underline"
+                  className="data inline-flex min-h-6 items-center text-xl font-semibold no-underline link-fill"
                 >
                   {company.phone}
                 </a>
@@ -71,7 +71,7 @@ export default async function ContactPage({ params }: Props) {
               <div>
                 <a
                   href={`mailto:${company.email}`}
-                  className="inline-flex min-h-6 items-center font-semibold no-underline hover:underline"
+                  className="inline-flex min-h-6 items-center font-semibold no-underline link-fill"
                 >
                   {company.email}
                 </a>

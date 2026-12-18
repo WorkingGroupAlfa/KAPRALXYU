@@ -68,7 +68,7 @@ export function ProductCard({
   return (
     <article
       className={cn(
-        'group relative flex flex-col overflow-hidden rounded border border-border bg-paper transition-[border-color,box-shadow] hover:border-border-strong hover:shadow-[0_10px_30px_-14px_rgba(20,24,29,0.35)]',
+        'group relative flex flex-col overflow-hidden rounded border border-border bg-paper card-photo',
         className,
       )}
       aria-labelledby={`pc-${product.id}`}
@@ -86,7 +86,7 @@ export function ProductCard({
         <CompareToggle
           productId={product.id}
           iconOnly
-          className="absolute right-3 top-3 z-10 border-transparent bg-transparent text-steel hover:border-border-strong hover:text-ink"
+          className="absolute right-3 top-3 z-10 border-transparent bg-transparent text-steel"
         />
         {product.energyClassCooling || product.energyClassHeating ? (
           <div className="absolute left-3 top-3">

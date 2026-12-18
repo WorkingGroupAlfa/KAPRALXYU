@@ -29,7 +29,7 @@ export function MobileMenu({ siteName, items, phone }: MobileMenuProps) {
         aria-label={t('common.menu')}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className="-ml-2 inline-flex size-12 items-center justify-center rounded text-ink hover:bg-surface"
+        className="-ml-2 inline-flex size-12 items-center justify-center rounded text-ink link-fill-box"
       >
         <Menu className="size-6" aria-hidden="true" strokeWidth={1.5} />
       </button>
@@ -41,7 +41,7 @@ export function MobileMenu({ siteName, items, phone }: MobileMenuProps) {
                 <Link
                   href={item.href}
                   onClick={() => setOpen(false)}
-                  className="flex min-h-12 items-center py-3 text-lg font-semibold text-ink no-underline"
+                  className="link-fill flex min-h-12 items-center py-3 text-lg font-semibold text-ink no-underline"
                 >
                   {item.label}
                 </Link>

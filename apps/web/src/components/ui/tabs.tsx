@@ -158,8 +158,8 @@ export function Tab({ value, className, children, ...rest }: TabProps) {
       onClick={() => ctx.setValue(value)}
       onKeyDown={onKeyDown}
       className={cn(
-        'relative -mb-px whitespace-nowrap px-4 py-3 text-base font-semibold text-steel transition-colors duration-150',
-        'hover:text-ink focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-frost',
+        'relative -mb-px whitespace-nowrap px-4 py-3 text-base font-semibold text-steel link-fill-box',
+        'focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-frost',
         ctx.orientation === 'horizontal'
           ? 'border-b-2 border-transparent aria-selected:border-ink aria-selected:text-ink'
           : 'rounded text-left aria-selected:bg-surface aria-selected:text-ink',

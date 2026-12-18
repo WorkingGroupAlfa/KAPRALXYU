@@ -221,7 +221,7 @@ export default async function ProductPage({ params }: Props) {
                 {multisplitHref ? (
                   <a
                     href={`${multisplitHref}${product.brandSlug ? `?brand=${product.brandSlug}` : ''}`}
-                    className="mt-1 inline-flex min-h-6 items-center text-sm font-semibold"
+                    className="link-fill mt-1 inline-flex min-h-6 items-center text-sm font-semibold"
                   >
                     {t('product.kind.browse', { brand: product.brandName ?? '' })}
                   </a>
@@ -303,7 +303,7 @@ export default async function ProductPage({ params }: Props) {
                 <Undo2 className="size-4 text-steel" aria-hidden="true" strokeWidth={1.5} />
                 <Link
                   href="/odstupenie-od-zmluvy"
-                  className="inline-flex min-h-6 items-center text-ink"
+                  className="link-fill inline-flex min-h-6 items-center text-ink"
                 >
                   {t('product.returnLine')}
                 </Link>
@@ -313,7 +313,7 @@ export default async function ProductPage({ params }: Props) {
                 {t('common.callUs')}:{' '}
                 <a
                   href={company.phoneHref}
-                  className="inline-flex min-h-6 items-center font-semibold tabular-nums"
+                  className="link-fill inline-flex min-h-6 items-center font-semibold tabular-nums"
                 >
                   {company.phone}
                 </a>

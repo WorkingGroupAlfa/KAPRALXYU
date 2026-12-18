@@ -46,7 +46,7 @@ export default async function ComparePage({ params, searchParams }: Props) {
         <p className="mt-4 max-w-[40rem] text-steel">{t('compare.empty')}</p>
         <a
           href={getPathname({ href: '/katalog', locale })}
-          className="mt-6 inline-block font-semibold"
+          className="link-fill mt-6 inline-block font-semibold"
         >
           {t('compare.toCatalog')}
         </a>
@@ -109,10 +109,7 @@ export default async function ComparePage({ params, searchParams }: Props) {
                   <div className="w-24">
                     <MediaImage image={p.image} sizes="96px" className="rounded" />
                   </div>
-                  <a
-                    href={p.href}
-                    className="font-semibold leading-tight no-underline hover:underline"
-                  >
+                  <a href={p.href} className="font-semibold leading-tight no-underline link-fill">
                     {p.name}
                   </a>
                   <span className="font-display text-lg font-semibold tabular-nums">

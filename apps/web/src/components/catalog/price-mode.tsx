@@ -54,7 +54,7 @@ export function PriceModeToggle({ className }: { className?: string }) {
   const t = useTranslations('common');
   const { mode, setMode } = usePriceMode();
   const base =
-    'h-7 rounded px-2 text-xs font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-frost';
+    'h-7 rounded px-2 text-xs font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-frost';
   return (
     <div
       role="group"
@@ -68,7 +68,7 @@ export function PriceModeToggle({ className }: { className?: string }) {
         type="button"
         aria-pressed={mode === 'gross'}
         onClick={() => setMode('gross')}
-        className={`${base} ${mode === 'gross' ? 'bg-ink text-paper' : 'text-steel hover:text-ink'}`}
+        className={`${base} ${mode === 'gross' ? 'bg-ink text-paper' : 'link-fill-box text-steel'}`}
       >
         {t('withVat')}
       </button>
@@ -76,7 +76,7 @@ export function PriceModeToggle({ className }: { className?: string }) {
         type="button"
         aria-pressed={mode === 'net'}
         onClick={() => setMode('net')}
-        className={`${base} ${mode === 'net' ? 'bg-ink text-paper' : 'text-steel hover:text-ink'}`}
+        className={`${base} ${mode === 'net' ? 'bg-ink text-paper' : 'link-fill-box text-steel'}`}
       >
         {t('withoutVat')}
       </button>

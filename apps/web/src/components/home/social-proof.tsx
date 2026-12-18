@@ -43,7 +43,7 @@ export async function SocialProof() {
         </ul>
         {FINISHED_WORKS.length > LEAD_WORKS ? (
           <details className="group mt-6 md:mt-8">
-            <summary className="mx-auto flex h-12 w-fit cursor-pointer list-none items-center gap-2 rounded border border-border-strong bg-paper px-5 font-semibold hover:border-ink [&::-webkit-details-marker]:hidden">
+            <summary className="mx-auto flex h-12 w-fit cursor-pointer list-none items-center gap-2 rounded border border-border-strong bg-paper px-5 font-semibold press-box [&::-webkit-details-marker]:hidden">
               <span className="group-open:hidden">
                 {t('more', { count: FINISHED_WORKS.length - LEAD_WORKS })}
               </span>
@@ -81,7 +81,7 @@ export async function SocialProof() {
                   </span>
                   <Stars value={Math.round(rating)} label={t('stars', { value: rating })} />
                 </span>
-                <span className="mt-1 block text-sm text-steel group-hover:underline">
+                <span className="mt-1 block text-sm text-steel transition-colors group-hover:text-frost-strong">
                   {t('count', { count })}
                 </span>
               </a>

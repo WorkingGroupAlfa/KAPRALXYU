@@ -317,7 +317,7 @@ function CategoryRow({
           <p className="mt-0.5 text-sm text-steel">{description}</p>
           <button
             type="button"
-            className="mt-1 text-xs font-semibold text-steel hover:text-ink"
+            className="mt-1 text-xs font-semibold link-fill text-steel"
             aria-expanded={expanded}
             aria-controls={`${id}-list`}
             onClick={() => setExpanded((e) => !e)}

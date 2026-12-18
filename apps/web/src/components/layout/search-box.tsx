@@ -134,8 +134,8 @@ export function SearchBox({ className, compact }: { className?: string; compact?
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => window.location.assign(item.href)}
               className={cn(
-                'flex cursor-pointer items-baseline gap-3 px-3 py-2',
-                index === active && 'bg-surface',
+                'link-fill-box flex cursor-pointer items-baseline gap-3 px-3 py-2',
+                index === active && 'bg-frost-tint',
               )}
             >
               <span className="eyebrow w-16 shrink-0">{ts(`kind.${item.kind}`)}</span>
@@ -152,7 +152,7 @@ export function SearchBox({ className, compact }: { className?: string; compact?
               type="button"
               onMouseDown={(e) => e.preventDefault()}
               onClick={submit}
-              className="font-semibold hover:underline"
+              className="font-semibold link-fill"
             >
               {ts('showAll', { query })}
             </button>

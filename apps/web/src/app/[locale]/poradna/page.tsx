@@ -45,7 +45,7 @@ export default async function GuidesPage({ params }: Props) {
           <li key={g.id}>
             <a
               href={g.href}
-              className="flex h-full flex-col gap-3 rounded border border-border bg-paper p-5 no-underline transition-colors hover:border-ink"
+              className="flex h-full flex-col gap-3 rounded border border-border bg-paper p-5 card-fill no-underline"
             >
               <span className="font-display text-lg font-semibold leading-snug">{g.title}</span>
               {g.excerpt ? <span className="text-sm text-steel">{g.excerpt}</span> : null}

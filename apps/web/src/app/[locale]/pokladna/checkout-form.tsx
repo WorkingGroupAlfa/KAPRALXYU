@@ -275,7 +275,7 @@ export function CheckoutForm({
               </span>
               <a
                 href={`#step-${s.key}`}
-                className="inline-flex min-h-6 items-center no-underline hover:underline"
+                className="inline-flex min-h-6 items-center no-underline link-fill"
               >
                 {t(`steps.${s.key}`)}
               </a>
@@ -286,7 +286,7 @@ export function CheckoutForm({
 
       {/* Mobile summary */}
       <details className="rounded border border-border bg-paper lg:hidden">
-        <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 font-semibold [&::-webkit-details-marker]:hidden">
+        <summary className="link-fill-box flex cursor-pointer list-none items-center justify-between px-4 py-3 font-semibold [&::-webkit-details-marker]:hidden">
           <span>{t('summary.title')}</span>
           <span className="flex items-center gap-2">
             <span className="font-display tabular-nums">{money(totalCents)}</span>
@@ -454,9 +454,7 @@ export function CheckoutForm({
                   key={o.key}
                   className={cn(
                     'flex cursor-pointer items-start gap-3 rounded border bg-paper p-4',
-                    shippingMethodKey === o.key
-                      ? 'border-ink'
-                      : 'border-border hover:border-border-strong',
+                    shippingMethodKey === o.key ? 'border-ink' : 'border-border press-box',
                   )}
                 >
                   <input
@@ -579,9 +577,7 @@ export function CheckoutForm({
                 <label
                   className={cn(
                     'flex cursor-pointer items-start gap-3 rounded border bg-paper p-4',
-                    installChoice === 'OUR_INSTALLATION'
-                      ? 'border-ink'
-                      : 'border-border hover:border-border-strong',
+                    installChoice === 'OUR_INSTALLATION' ? 'border-ink' : 'border-border press-box',
                   )}
                 >
                   <input
@@ -648,7 +644,7 @@ export function CheckoutForm({
                     'flex cursor-pointer items-start gap-3 rounded border bg-paper p-4',
                     installChoice === 'OWN_CERTIFIED_INSTALLER'
                       ? 'border-ink'
-                      : 'border-border hover:border-border-strong',
+                      : 'border-border press-box',
                   )}
                 >
                   <input
@@ -684,7 +680,7 @@ export function CheckoutForm({
                     !isBusiness ? 'cursor-not-allowed opacity-60' : 'cursor-pointer',
                     installChoice === 'CERTIFIED_BUSINESS'
                       ? 'border-ink'
-                      : 'border-border hover:border-border-strong',
+                      : 'border-border press-box',
                   )}
                 >
                   <input
@@ -741,9 +737,7 @@ export function CheckoutForm({
                   className={cn(
                     'flex items-start gap-3 rounded border bg-paper p-4',
                     !p.available ? 'cursor-not-allowed opacity-60' : 'cursor-pointer',
-                    paymentProvider === p.provider
-                      ? 'border-ink'
-                      : 'border-border hover:border-border-strong',
+                    paymentProvider === p.provider ? 'border-ink' : 'border-border press-box',
                   )}
                 >
                   <input
@@ -968,13 +962,13 @@ export function CheckoutForm({
             <Phone className="size-3.5" aria-hidden="true" strokeWidth={1.5} />
             <a
               href={phone.href}
-              className="data inline-flex min-h-6 items-center font-semibold text-ink no-underline hover:underline"
+              className="data inline-flex min-h-6 items-center font-semibold text-ink no-underline link-fill"
             >
               {phone.display}
             </a>
           </li>
         </ul>
-        <a href={links.cart} className="inline-flex min-h-6 items-center text-sm">
+        <a href={links.cart} className="link-fill inline-flex min-h-6 items-center text-sm">
           {t('backToCart')}
         </a>
       </div>

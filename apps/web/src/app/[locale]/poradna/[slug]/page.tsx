@@ -104,7 +104,7 @@ export default async function GuidePage({ params }: Props) {
                 <p className="eyebrow">{t('relatedCategory')}</p>
                 <a
                   href={relatedHref}
-                  className="mt-1 flex min-h-10 items-center justify-between gap-3 font-display text-lg font-semibold no-underline hover:underline"
+                  className="mt-1 flex min-h-10 items-center justify-between gap-3 font-display text-lg font-semibold no-underline link-fill"
                 >
                   {related.translations[locale]?.name}
                   <ArrowRight className="size-5 shrink-0" aria-hidden="true" strokeWidth={1.5} />
@@ -133,7 +133,7 @@ export default async function GuidePage({ params }: Props) {
                 <li key={g.id}>
                   <a
                     href={g.href}
-                    className="flex h-full items-center justify-between gap-3 rounded border border-border bg-paper p-4 font-semibold no-underline transition-colors hover:border-ink"
+                    className="flex h-full items-center justify-between gap-3 rounded border border-border bg-paper p-4 font-semibold card-fill no-underline"
                   >
                     {g.title}
                     <ArrowRight className="size-4 shrink-0" aria-hidden="true" strokeWidth={1.5} />

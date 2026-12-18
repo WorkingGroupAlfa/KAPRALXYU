@@ -146,7 +146,7 @@ export default async function HomePage({ params }: Props) {
                   <li key={c.id}>
                     <a
                       href={href}
-                      className="group flex h-full min-h-14 items-center gap-3 rounded border border-border bg-paper px-4 py-3 no-underline transition-colors hover:border-ink md:flex-col md:items-start md:p-5"
+                      className="group flex h-full min-h-14 items-center gap-3 rounded border border-border bg-paper px-4 py-3 card-fill no-underline md:flex-col md:items-start md:p-5"
                     >
                       <span
                         className={`h-6 w-[3px] shrink-0 rounded md:h-[3px] md:w-10 ${tone}`}
@@ -158,7 +158,7 @@ export default async function HomePage({ params }: Props) {
                           aria-hidden="true"
                           strokeWidth={1.5}
                         />
-                        <span className="font-semibold group-hover:underline">{tr.name}</span>
+                        <span className="font-semibold">{tr.name}</span>
                       </span>
                       <span className="ml-auto flex items-center gap-1 text-sm text-steel md:ml-0 md:mt-auto md:pt-2">
                         <span className="hidden md:inline">{t('axis.browse')}</span>
@@ -177,7 +177,10 @@ export default async function HomePage({ params }: Props) {
                 <h3 className="text-xl md:text-2xl">
                   {t(home.onSale ? 'products.saleTitle' : 'products.title')}
                 </h3>
-                <a href={catalogHref} className="inline-flex min-h-10 items-center font-semibold">
+                <a
+                  href={catalogHref}
+                  className="link-fill inline-flex min-h-10 items-center font-semibold"
+                >
                   {t('products.all')}
                 </a>
               </div>
@@ -204,10 +207,10 @@ export default async function HomePage({ params }: Props) {
               <li key={key} className="flex flex-col border-t border-border-strong py-6 lg:pb-0">
                 <Icon className="size-7 text-ember" aria-hidden="true" strokeWidth={1.5} />
                 <h3 className="mt-4 text-lg">{t(`services.${key}.title`)}</h3>
-                <p className="mt-2 text-steel">{t(`services.${key}.text`)}</p>
+                <p className="mb-3 mt-2 text-steel">{t(`services.${key}.text`)}</p>
                 <a
                   href={href}
-                  className="mt-auto inline-flex min-h-10 items-center gap-1 self-start pt-4 font-semibold no-underline hover:underline"
+                  className="mt-auto inline-flex min-h-10 items-center gap-1 self-start font-semibold no-underline link-fill"
                 >
                   {t(`services.${key}.link`)}
                   <ArrowRight className="size-4" aria-hidden="true" strokeWidth={1.5} />
@@ -254,7 +257,7 @@ export default async function HomePage({ params }: Props) {
               <h2>{t('guides.title')}</h2>
               <a
                 href={getPathname({ href: '/poradna', locale })}
-                className="inline-flex min-h-10 items-center font-semibold"
+                className="link-fill inline-flex min-h-10 items-center font-semibold"
               >
                 {t('guides.all')}
               </a>
@@ -264,7 +267,7 @@ export default async function HomePage({ params }: Props) {
                 <li key={g.id}>
                   <a
                     href={g.href}
-                    className="flex h-full flex-col gap-3 rounded border border-border bg-paper p-5 no-underline transition-colors hover:border-ink"
+                    className="flex h-full flex-col gap-3 rounded border border-border bg-paper p-5 card-fill no-underline"
                   >
                     <span className="font-display text-lg font-semibold leading-snug">
                       {g.title}
