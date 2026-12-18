@@ -17,10 +17,7 @@ LATIN = (
 # Ukrainian (plus the rest of the basic block, which names may contain) and ₴.
 # Keep in sync with the unicode-range values in apps/web/src/lib/fonts.ts.
 CYRILLIC = 'U+0401,U+0404,U+0406-0407,U+0410-044F,U+0451,U+0454,U+0456-0457,U+0490-0491,U+20B4'
-# Only the letters of the wordmark, in both spellings.
-WORDMARK = ','.join(f'U+{ord(c):04X}' for c in sorted(set('TERRA ENERGIA Terra Energia')))
 FONTS = [
-    ('archivo-700-wordmark', 'Archivo:wght@700', WORDMARK),
     ('libre-franklin-600', 'Libre+Franklin:wght@600', LATIN),
     ('libre-franklin-600-cyrillic', 'Libre+Franklin:wght@600', CYRILLIC),
     ('source-sans-3-400', 'Source+Sans+3:wght@400', LATIN),

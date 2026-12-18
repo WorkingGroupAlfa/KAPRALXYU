@@ -84,7 +84,6 @@
   --font-display:
     var(--font-libre-franklin-cyrillic), var(--font-libre-franklin), system-ui, sans-serif;
   --font-body: var(--font-source-sans-cyrillic), var(--font-source-sans), system-ui, sans-serif;
-  --font-wordmark: var(--font-archivo-wordmark), system-ui, sans-serif;
 
   --text-xs: var(--fs-xs);
   --text-xs--line-height: 1.5;

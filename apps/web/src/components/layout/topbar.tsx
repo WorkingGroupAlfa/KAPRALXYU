@@ -23,7 +23,7 @@ export async function Topbar() {
       aria-label={t('topbar.regionLabel')}
       className="hidden border-b border-border bg-surface text-sm md:block"
     >
-      <div className="container-content flex h-10 items-center justify-between gap-6">
+      <div className="container-content flex h-10 items-center justify-between gap-6 whitespace-nowrap">
         <ul className="flex min-w-0 items-center gap-6 text-steel">
           <li className="flex items-center gap-2">
             <Truck className="size-4" aria-hidden="true" strokeWidth={1.5} />
@@ -46,7 +46,7 @@ export async function Topbar() {
           >
             <Phone className="size-4 text-steel" aria-hidden="true" strokeWidth={1.5} />
             <span className="data">{company.phone}</span>
-            <span className="hidden font-normal text-steel lg:inline">
+            <span className="hidden font-normal text-steel xl:inline">
               {t('common.phoneHours')}
             </span>
           </a>

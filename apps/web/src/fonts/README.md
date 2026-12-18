@@ -4,7 +4,6 @@
 | -------------------------- | ----------------------- | -------------------------------------------------- |
 | Headings, prices           | Libre Franklin 600      | `libre-franklin-600[-cyrillic].woff2`              |
 | Body text, labels, numbers | Source Sans 3 400 / 600 | `source-sans-3-{400,600}[-cyrillic].woff2`         |
-| The wordmark (`logo.tsx`)  | Archivo 700             | `archivo-700-wordmark.woff2` (letters of the name) |
 
 All are under the SIL Open Font License 1.1.
 

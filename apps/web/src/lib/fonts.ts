@@ -60,20 +60,6 @@ export const sourceSansCyrillic = localFont({
   ],
 });
 
-/** The wordmark keeps its original letterforms: a tiny file with only the letters of the name. */
-export const wordmark = localFont({
-  src: [{ path: '../fonts/archivo-700-wordmark.woff2', weight: '700', style: 'normal' }],
-  display: 'swap',
-  variable: '--font-archivo-wordmark',
-  adjustFontFallback: 'Arial',
-});
-
-export const fontClassNames = [
-  libreFranklin,
-  libreFranklinCyrillic,
-  sourceSans,
-  sourceSansCyrillic,
-  wordmark,
-]
+export const fontClassNames = [libreFranklin, libreFranklinCyrillic, sourceSans, sourceSansCyrillic]
   .map((font) => font.variable)
   .join(' ');
