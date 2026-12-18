@@ -1,5 +1,7 @@
 import { createNavigation } from 'next-intl/navigation';
 import { routing } from './routing';
 
-export const { Link, redirect, usePathname, useRouter, getPathname, permanentRedirect } =
+export { NavLink as Link } from './nav-link';
+
+export const { redirect, usePathname, useRouter, getPathname, permanentRedirect } =
   createNavigation(routing);

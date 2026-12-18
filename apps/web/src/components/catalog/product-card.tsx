@@ -1,3 +1,4 @@
+import { FastLink } from '@/components/ui/fast-link';
 import { useFormatter, useTranslations } from 'next-intl';
 import { cn } from '@/lib/cn';
 import { approxRoomM2, splitName } from '@/lib/catalog/product-name';
@@ -110,13 +111,13 @@ export function ProductCard({
             )}
             title={title}
           >
-            <a
+            <FastLink
               href={product.href}
               aria-label={product.name}
               className="no-underline after:absolute after:inset-0 after:content-[''] title-fill"
             >
               {title}
-            </a>
+            </FastLink>
           </Heading>
           {/* Half of a multi-split system must not be mistaken for a complete set. */}
           {unitKind ? (

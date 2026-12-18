@@ -17,6 +17,7 @@ import { categoryHref, getCategoryById, getCategoryTrail } from '@/lib/catalog/t
 import { buildEntityAlternates } from '@/lib/seo/alternates';
 import { breadcrumbJsonLd, faqJsonLd, productJsonLd } from '@/lib/seo/jsonld';
 import { getInstallationTariff } from '@/lib/settings';
+import { BackToListing } from '@/components/catalog/listing-memory';
 import { Breadcrumbs } from '@/components/catalog/breadcrumbs';
 import { RelatedGuides } from '@/components/content/related-guides';
 import { TrackEvent } from '@/components/analytics/track';
@@ -193,6 +194,7 @@ export default async function ProductPage({ params }: Props) {
             faqJsonLd(product.faq),
           ]}
         />
+        <BackToListing path={product.pathsByLocale[locale] ?? ''} />
         <Breadcrumbs items={crumbs} />
 
         {/* FIRST SCREEN */}

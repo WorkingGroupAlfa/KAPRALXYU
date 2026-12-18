@@ -1,3 +1,4 @@
+import { FastLink } from '@/components/ui/fast-link';
 import type { Metadata } from 'next';
 import {
   ArrowRight,
@@ -144,7 +145,8 @@ export default async function HomePage({ params }: Props) {
                 const tone = pos < -30 ? 'bg-frost' : pos > 30 ? 'bg-ember' : 'temp-axis';
                 return (
                   <li key={c.id}>
-                    <a
+                    <FastLink
+                      eager
                       href={href}
                       className="group flex h-full min-h-14 items-center gap-3 rounded border border-border bg-paper px-4 py-3 card-lift no-underline md:flex-col md:items-start md:p-5"
                     >
@@ -164,7 +166,7 @@ export default async function HomePage({ params }: Props) {
                         <span className="hidden md:inline">{t('axis.browse')}</span>
                         <ArrowRight className="size-4" aria-hidden="true" strokeWidth={1.5} />
                       </span>
-                    </a>
+                    </FastLink>
                   </li>
                 );
               })}
@@ -177,12 +179,13 @@ export default async function HomePage({ params }: Props) {
                 <h3 className="text-xl md:text-2xl">
                   {t(home.onSale ? 'products.saleTitle' : 'products.title')}
                 </h3>
-                <a
+                <FastLink
+                  eager
                   href={catalogHref}
                   className="link-fill inline-flex min-h-10 items-center font-semibold"
                 >
                   {t('products.all')}
-                </a>
+                </FastLink>
               </div>
               {/* Phones: a swipeable row, the next card peeks in; from sm up a grid. */}
               <ul className="relative -mx-[16px] mt-4 flex snap-x snap-mandatory scroll-px-[16px] gap-3 overflow-x-auto px-[16px] [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 md:mt-6 lg:grid-cols-4">
@@ -208,13 +211,13 @@ export default async function HomePage({ params }: Props) {
                 <Icon className="size-7 text-ember" aria-hidden="true" strokeWidth={1.5} />
                 <h3 className="mt-4 text-lg">{t(`services.${key}.title`)}</h3>
                 <p className="mb-3 mt-2 text-steel">{t(`services.${key}.text`)}</p>
-                <a
+                <FastLink
                   href={href}
                   className="mt-auto inline-flex min-h-10 items-center gap-1 self-start font-semibold no-underline link-fill"
                 >
                   {t(`services.${key}.link`)}
                   <ArrowRight className="size-4" aria-hidden="true" strokeWidth={1.5} />
-                </a>
+                </FastLink>
               </li>
             ))}
           </ul>
@@ -255,17 +258,17 @@ export default async function HomePage({ params }: Props) {
           <div className="container-content">
             <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
               <h2>{t('guides.title')}</h2>
-              <a
+              <FastLink
                 href={getPathname({ href: '/poradna', locale })}
                 className="link-fill inline-flex min-h-10 items-center font-semibold"
               >
                 {t('guides.all')}
-              </a>
+              </FastLink>
             </div>
             <ul className="mt-6 grid gap-4 md:grid-cols-3">
               {guides.map((g) => (
                 <li key={g.id}>
-                  <a
+                  <FastLink
                     href={g.href}
                     className="flex h-full flex-col gap-3 rounded border border-border bg-paper p-5 group card-lift no-underline"
                   >
@@ -277,7 +280,7 @@ export default async function HomePage({ params }: Props) {
                       {t('guides.read')}
                       <ArrowRight className="size-4" aria-hidden="true" strokeWidth={1.5} />
                     </span>
-                  </a>
+                  </FastLink>
                 </li>
               ))}
             </ul>

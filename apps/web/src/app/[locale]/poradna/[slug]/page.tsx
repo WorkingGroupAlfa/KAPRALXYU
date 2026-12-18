@@ -1,3 +1,4 @@
+import { FastLink } from '@/components/ui/fast-link';
 import type { Metadata } from 'next';
 import { ArrowRight } from 'lucide-react';
 import { getFormatter, getTranslations, setRequestLocale } from 'next-intl/server';
@@ -102,13 +103,13 @@ export default async function GuidePage({ params }: Props) {
             <aside className="mt-10 lg:col-span-4 lg:mt-0">
               <div className="rounded bg-panel p-5 lg:sticky lg:top-24">
                 <p className="eyebrow">{t('relatedCategory')}</p>
-                <a
+                <FastLink
                   href={relatedHref}
                   className="mt-1 flex min-h-10 items-center justify-between gap-3 font-display text-lg font-semibold no-underline link-fill"
                 >
                   {related.translations[locale]?.name}
                   <ArrowRight className="size-5 shrink-0" aria-hidden="true" strokeWidth={1.5} />
-                </a>
+                </FastLink>
               </div>
             </aside>
           ) : null}
@@ -131,13 +132,13 @@ export default async function GuidePage({ params }: Props) {
             <ul className="mt-6 grid gap-4 md:grid-cols-3">
               {others.map((g) => (
                 <li key={g.id}>
-                  <a
+                  <FastLink
                     href={g.href}
                     className="flex h-full items-center justify-between gap-3 rounded border border-border bg-paper p-4 font-semibold press-box no-underline"
                   >
                     {g.title}
                     <ArrowRight className="size-4 shrink-0" aria-hidden="true" strokeWidth={1.5} />
-                  </a>
+                  </FastLink>
                 </li>
               ))}
             </ul>

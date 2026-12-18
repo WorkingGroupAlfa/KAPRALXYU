@@ -1,20 +1,12 @@
 import { z } from 'zod';
+import { ENERGY_CLASSES, SORT_OPTIONS, type ListingFilters } from './filter-query';
+
+export * from './filter-query';
 
 /**
  * Listing filters live in the URL so pages are shareable and (for the whitelist) indexable.
  * Keys are short and stable; values are human-readable (slugs, ranges "min-max").
  */
-
-export const SORT_OPTIONS = [
-  'relevance',
-  'price-asc',
-  'price-desc',
-  'efficiency',
-  'noise',
-] as const;
-export type SortOption = (typeof SORT_OPTIONS)[number];
-
-export const ENERGY_CLASSES = ['APPP', 'APP', 'AP', 'A', 'B', 'C', 'D'] as const;
 
 const range = z
   .string()
@@ -46,7 +38,6 @@ export const filterSchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
 });
 
-export type ListingFilters = z.infer<typeof filterSchema>;
 export type RawSearchParams = Record<string, string | string[] | undefined>;
 
 export const PAGE_SIZE = 24;
@@ -72,24 +63,6 @@ export function activeFilterKeys(f: ListingFilters): string[] {
   return (
     ['kw', 'price', 'brand', 'class', 'noise', 'stock', 'inverter', 'wifi', 'refrigerant'] as const
   ).filter((k) => f[k] !== undefined);
-}
-
-/** Serialises filters back to a query string (omitting defaults). */
-export function serializeFilters(f: Partial<ListingFilters>): string {
-  const params = new URLSearchParams();
-  if (f.kw) params.set('kw', `${f.kw.min}-${f.kw.max}`);
-  if (f.price) params.set('price', `${f.price.min}-${f.price.max}`);
-  if (f.brand?.length) params.set('brand', f.brand.join(','));
-  if (f.class?.length) params.set('class', f.class.join(','));
-  if (f.noise !== undefined) params.set('noise', String(f.noise));
-  if (f.stock) params.set('stock', '1');
-  if (f.inverter) params.set('inverter', '1');
-  if (f.wifi) params.set('wifi', '1');
-  if (f.refrigerant) params.set('refrigerant', f.refrigerant);
-  if (f.sort && f.sort !== 'relevance') params.set('sort', f.sort);
-  if (f.page && f.page > 1) params.set('page', String(f.page));
-  const qs = params.toString();
-  return qs ? `?${qs}` : '';
 }
 
 export function hasActiveFilters(f: ListingFilters): boolean {

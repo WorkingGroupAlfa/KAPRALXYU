@@ -7,17 +7,29 @@ import type { Locale } from '@/i18n/routing';
 import { prisma } from '@/lib/db';
 import {
   facetQueryOf,
+  filterSegment,
   hasActiveFilters,
+  KW_STEPS,
+  NOISE_STEPS,
   parseFilters,
+  queryFromSegment,
   serializeFilters,
-  type RawSearchParams,
+  SORT_OPTIONS,
+  type ListingFilters,
 } from '@/lib/catalog/filters';
 import { listCategoryProducts } from '@/lib/catalog/products';
-import { categoryHref, getCategoryTrail, resolveCategoryPath } from '@/lib/catalog/tree';
+import {
+  categoryHref,
+  flattenTree,
+  getCategoryTrail,
+  getCategoryTree,
+  resolveCategoryPath,
+} from '@/lib/catalog/tree';
 import { getCategoryFaq, getLandingFacet } from '@/lib/content/pages';
 import { buildEntityAlternates } from '@/lib/seo/alternates';
 import { breadcrumbJsonLd, faqJsonLd } from '@/lib/seo/jsonld';
 import { siteUrl } from '@/lib/site';
+import { ListingMemory } from '@/components/catalog/listing-memory';
 import { Breadcrumbs } from '@/components/catalog/breadcrumbs';
 import { FaqAccordion } from '@/components/catalog/faq-accordion';
 import { RelatedGuides } from '@/components/content/related-guides';
@@ -26,6 +38,7 @@ import { Filters, SortSelect } from '@/components/catalog/filters';
 import { Pagination } from '@/components/catalog/pagination';
 import { ProductCard } from '@/components/catalog/product-card';
 import { AlternateLinksProvider } from '@/components/layout/alternate-links';
+import { FastLink } from '@/components/ui/fast-link';
 import { JsonLd } from '@/components/seo/json-ld';
 import { Banners } from '@/components/marketing/banners';
 import { LOCALES } from '@karpan/shared';
@@ -33,10 +46,66 @@ import { LOCALES } from '@karpan/shared';
 // ISR: segment config must be a literal (Next.js static analysis).
 export const revalidate = 3600;
 
+/** Filters most visitors start with; they are built in advance, any other mix on first use. */
+const COMMON_FILTERS: Partial<ListingFilters>[] = [
+  ...KW_STEPS.map(({ min, max }) => ({ kw: { min, max } })),
+  ...NOISE_STEPS.map((noise) => ({ noise })),
+  ...SORT_OPTIONS.filter((s) => s !== 'relevance').map((sort) => ({ sort })),
+  { inverter: true },
+  { wifi: true },
+];
+
+/**
+ * Every category in every language, its further pages and the common filters are built in advance, so
+ * they come from the CDN. No searchParams in this file: reading them would make the page dynamic.
+ */
+export async function generateStaticParams({
+  params,
+}: {
+  params: { locale: Locale };
+}): Promise<Array<{ categoryPath: string[] }>> {
+  const { locale } = params;
+  try {
+    const nodes = flattenTree(await getCategoryTree()).filter((n) => n.isActive);
+    const perCategory = await Promise.all(
+      nodes.map(async (node) => {
+        const path = node.paths[locale]?.split('/').filter(Boolean);
+        if (!path) return [];
+        const listing = await listCategoryProducts(node, locale, parseFilters({}));
+        const variants: Partial<ListingFilters>[] = [];
+        for (let page = 2; page <= listing.pageCount; page += 1) variants.push({ page });
+        if (listing.pageCount > 1) {
+          variants.push(...COMMON_FILTERS);
+          variants.push(...listing.facets.brands.map((b) => ({ brand: [b.slug] })));
+        }
+        return [
+          { categoryPath: path },
+          ...variants.map((v) => ({
+            categoryPath: [...path, filterSegment(serializeFilters(v).slice(1))],
+          })),
+        ];
+      }),
+    );
+    return perCategory.flat();
+  } catch {
+    return [];
+  }
+}
+
 type Props = {
   params: Promise<{ locale: Locale; categoryPath: string[] }>;
-  searchParams: Promise<RawSearchParams>;
 };
+
+/** Splits the filters, which the middleware put into the last segment, from the category path. */
+function readPath(segments: string[]): { categoryPath: string[]; filters: ListingFilters } {
+  const query = queryFromSegment(segments.at(-1));
+  return query === null
+    ? { categoryPath: segments, filters: parseFilters({}) }
+    : {
+        categoryPath: segments.slice(0, -1),
+        filters: parseFilters(Object.fromEntries(new URLSearchParams(query))),
+      };
+}
 
 async function resolveOrRedirect(segments: string[], locale: Locale) {
   const category = await resolveCategoryPath(segments, locale);
@@ -52,11 +121,11 @@ async function resolveOrRedirect(segments: string[], locale: Locale) {
   notFound();
 }
 
-export async function generateMetadata({ params, searchParams }: Props): Promise<Metadata> {
-  const { locale, categoryPath } = await params;
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { locale, categoryPath: segments } = await params;
+  const { categoryPath, filters } = readPath(segments);
   const category = await resolveOrRedirect(categoryPath, locale);
   const tr = category.translations[locale];
-  const filters = parseFilters(await searchParams);
   const facetQuery = facetQueryOf(filters);
   const facet = facetQuery ? await getLandingFacet(category.id, facetQuery, locale) : null;
   const paths: Partial<Record<Locale, string>> = {};
@@ -95,15 +164,15 @@ export async function generateMetadata({ params, searchParams }: Props): Promise
   };
 }
 
-export default async function CategoryPage({ params, searchParams }: Props) {
-  const { locale, categoryPath } = await params;
+export default async function CategoryPage({ params }: Props) {
+  const { locale, categoryPath: segments } = await params;
+  const { categoryPath, filters } = readPath(segments);
   setRequestLocale(locale);
   const category = await resolveOrRedirect(categoryPath, locale);
   const tr = category.translations[locale];
   if (!tr) notFound();
   const t = await getTranslations('catalog');
   const tc = await getTranslations('common');
-  const filters = parseFilters(await searchParams);
   const facetQuery = facetQueryOf(filters);
 
   const [listing, trail, faq, facet] = await Promise.all([
@@ -141,6 +210,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
     <AlternateLinksProvider links={alternateLinks}>
       <div className="container-content page-gap">
         <JsonLd data={[breadcrumbJsonLd(crumbs), faqJsonLd(faq)]} />
+        <ListingMemory path={currentHref} url={hrefFor(listing.page)} />
         <Breadcrumbs items={crumbs} />
         <Banners placement="category_top" locale={locale} className="mt-4" />
         {/* Products first: the category copy lives below the listing (see "aboutCategory"). */}
@@ -157,12 +227,13 @@ export default async function CategoryPage({ params, searchParams }: Props) {
                 if (!ct || !href) return null;
                 return (
                   <li key={child.id}>
-                    <a
+                    <FastLink
+                      eager
                       href={href}
                       className="inline-flex h-10 items-center rounded border border-border-strong bg-paper px-3 text-sm font-semibold no-underline press-box"
                     >
                       {ct.name}
-                    </a>
+                    </FastLink>
                   </li>
                 );
               })}
@@ -201,9 +272,9 @@ export default async function CategoryPage({ params, searchParams }: Props) {
               <div className="mt-10 rounded border border-border bg-paper p-8 text-center">
                 <p className="mx-auto font-semibold">{t('empty.title')}</p>
                 <p className="mx-auto mt-2 text-steel">{t('empty.body')}</p>
-                <a href={currentHref} className="link-fill mt-4 inline-block font-semibold">
+                <FastLink href={currentHref} className="link-fill mt-4 inline-block font-semibold">
                   {t('filters.reset')}
-                </a>
+                </FastLink>
               </div>
             )}
             <Pagination page={listing.page} pageCount={listing.pageCount} hrefFor={hrefFor} />

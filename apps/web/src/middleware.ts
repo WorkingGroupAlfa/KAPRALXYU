@@ -2,8 +2,35 @@ import createMiddleware from 'next-intl/middleware';
 import { NextResponse, type NextRequest } from 'next/server';
 import { CRAWLER, localeForDevice, primaryLanguage } from './i18n/device-locale';
 import { localeCookie, routing, type Locale } from './i18n/routing';
+import { FILTER_KEYS, filterSegment } from './lib/catalog/filter-query';
 
 const handleI18nRouting = createMiddleware(routing);
+
+/** First path segments of the fixed routes, per locale; everything else is the category tree. */
+const FIXED_SEGMENTS = new Set(
+  Object.values(routing.pathnames).flatMap((path) =>
+    (typeof path === 'string' ? [path] : Object.values(path)).map((p) => p.split('/')[1] ?? ''),
+  ),
+);
+
+/** A filtered category listing: served from its own static page, see filterSegment(). */
+function rewriteFilteredListing(request: NextRequest): NextResponse | null {
+  const { pathname, searchParams } = request.nextUrl;
+  const query = new URLSearchParams();
+  for (const key of FILTER_KEYS) {
+    const value = searchParams.get(key);
+    if (value) query.set(key, value);
+  }
+  if (query.size === 0) return null;
+  const segments = pathname.split('/').filter(Boolean);
+  const prefixed = (routing.locales as readonly string[]).includes(segments[0] ?? '');
+  const locale = prefixed ? segments.shift() : routing.defaultLocale;
+  if (!segments[0] || FIXED_SEGMENTS.has(segments[0])) return null;
+  const url = request.nextUrl.clone();
+  url.pathname = `/${[locale, ...segments, filterSegment(query.toString())].join('/')}`;
+  url.search = '';
+  return NextResponse.rewrite(url);
+}
 
 /**
  * DEMO BUILD: locale routing only. The admin panel and the DB-driven redirect table are not
@@ -35,7 +62,7 @@ export default function middleware(request: NextRequest) {
       return response;
     }
   }
-  return handleI18nRouting(request);
+  return rewriteFilteredListing(request) ?? handleI18nRouting(request);
 }
 
 export const config = {

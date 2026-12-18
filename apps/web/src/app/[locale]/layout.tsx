@@ -3,6 +3,7 @@ import { hasLocale, NextIntlClientProvider } from 'next-intl';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { LOCALE_TAGS } from '@karpan/shared';
+import { clientMessages } from '@/i18n/client-messages';
 import { routing, type Locale } from '@/i18n/routing';
 import { fontClassNames } from '@/lib/fonts';
 import { siteName, siteUrl } from '@/lib/site';
@@ -64,7 +65,11 @@ export default async function LocaleLayout({
 
   // No `dynamic` override here: pages stay static/ISR (the database is embedded in the build), which
   // keeps the prefetch of the other languages complete and fast.
-  const [policyVersion, company] = await Promise.all([getPolicyVersion(), getCompany()]);
+  const [policyVersion, company, messages] = await Promise.all([
+    getPolicyVersion(),
+    getCompany(),
+    clientMessages(),
+  ]);
   const gtmId = process.env.NEXT_PUBLIC_GTM_ID?.trim() || null;
   const phone = { display: company.phone, href: company.phoneHref };
 
@@ -74,7 +79,7 @@ export default async function LocaleLayout({
         <ConsentModeDefault policyVersion={policyVersion} />
       </head>
       <body className="flex min-h-dvh flex-col">
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={messages}>
           <ConsentProvider policyVersion={policyVersion} gtmId={gtmId}>
             <PriceModeProvider>
               <InputModality />

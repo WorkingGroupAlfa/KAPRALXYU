@@ -67,16 +67,23 @@ export function CompareBar() {
   const { ids, clear, toggle } = useCompare();
 
   React.useEffect(() => {
-    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-compare-id]');
-    buttons.forEach((button) => {
-      const active = ids.includes(button.dataset['compareId'] ?? '');
-      button.setAttribute('aria-pressed', active ? 'true' : 'false');
-      const label = button.querySelector('[data-compare-label]');
-      if (label)
-        label.textContent = active
-          ? (button.dataset['labelIn'] ?? '')
-          : (button.dataset['labelAdd'] ?? '');
-    });
+    const sync = () => {
+      const buttons = document.querySelectorAll<HTMLButtonElement>('[data-compare-id]');
+      buttons.forEach((button) => {
+        const active = ids.includes(button.dataset['compareId'] ?? '');
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+        const label = button.querySelector('[data-compare-label]');
+        const text = (active ? button.dataset['labelIn'] : button.dataset['labelAdd']) ?? '';
+        if (label && label.textContent !== text) label.textContent = text;
+      });
+    };
+    sync();
+    // Pages and filters change without a reload: new cards need their state too.
+    const main = document.getElementById('main');
+    if (!main) return;
+    const observer = new MutationObserver(sync);
+    observer.observe(main, { childList: true, subtree: true });
+    return () => observer.disconnect();
   }, [ids]);
 
   React.useEffect(() => {

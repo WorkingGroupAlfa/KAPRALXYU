@@ -1,3 +1,4 @@
+import { FastLink } from '@/components/ui/fast-link';
 import type { Metadata } from 'next';
 import { ArrowRight } from 'lucide-react';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
@@ -43,7 +44,7 @@ export default async function GuidesPage({ params }: Props) {
       <ul className="mt-8 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         {guides.map((g) => (
           <li key={g.id}>
-            <a
+            <FastLink
               href={g.href}
               className="flex h-full flex-col gap-3 rounded border border-border bg-paper p-5 group card-lift no-underline"
             >
@@ -55,7 +56,7 @@ export default async function GuidesPage({ params }: Props) {
                 {t('read')}
                 <ArrowRight className="size-4" aria-hidden="true" strokeWidth={1.5} />
               </span>
-            </a>
+            </FastLink>
           </li>
         ))}
       </ul>

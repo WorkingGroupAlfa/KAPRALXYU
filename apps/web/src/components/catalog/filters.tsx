@@ -8,7 +8,14 @@ import type { EnergyClass } from '@karpan/db';
 import { cn } from '@/lib/cn';
 import { fieldFocusClassName } from '@/components/ui/field';
 import { energyClassLabel } from '@/lib/catalog/energy-class';
-import { serializeFilters, SORT_OPTIONS, type ListingFilters } from '@/lib/catalog/filters';
+import {
+  KW_STEPS,
+  NOISE_STEPS,
+  serializeFilters,
+  SORT_OPTIONS,
+  type ListingFilters,
+} from '@/lib/catalog/filter-query';
+import { usePendingBar } from '@/components/ui/fast-link';
 import type { ListingResult } from '@/lib/catalog/products';
 import { Button } from '@/components/ui/button';
 import { Select } from '@/components/ui/select';
@@ -24,15 +31,6 @@ interface FiltersProps {
   facets: ListingResult['facets'];
   total: number;
 }
-
-const KW_STEPS = [
-  { min: 2, max: 3, label: '2–3' },
-  { min: 3, max: 4, label: '3–4' },
-  { min: 4, max: 6, label: '4–6' },
-  { min: 6, max: 10, label: '6–10' },
-] as const;
-
-const NOISE_STEPS = [20, 22, 25, 30] as const;
 
 /** Filter groups: a hairline between them, options close together so a group reads as one block. */
 const groupClass = 'flex flex-col border-t border-border py-4 first:border-t-0 first:pt-0';
@@ -98,27 +96,34 @@ function countActive(f: ListingFilters): number {
   ].filter(Boolean).length;
 }
 
-function useApply() {
+/**
+ * The chosen filters show at once, before the new listing arrives; a slow answer also gets the
+ * progress line at the top.
+ */
+function useApply(filters: ListingFilters) {
   const router = useRouter();
   const pathname = usePathname();
-  return React.useCallback(
-    (next: Partial<ListingFilters>) => {
-      const qs = serializeFilters({ ...next, page: 1 });
-      router.replace(`${pathname}${qs}`, { scroll: false });
-    },
-    [router, pathname],
-  );
+  const [shown, setShown] = React.useOptimistic(filters);
+  const [pending, startTransition] = React.useTransition();
+  usePendingBar(pending);
+  const apply = (next: Omit<ListingFilters, 'page'>) => {
+    startTransition(() => {
+      setShown({ ...next, page: 1 });
+      router.replace(`${pathname}${serializeFilters({ ...next, page: 1 })}`, { scroll: false });
+    });
+  };
+  return [shown, apply] as const;
 }
 
 export function SortSelect({
-  filters,
+  filters: current,
   className,
 }: {
   filters: ListingFilters;
   className?: string;
 }) {
   const t = useTranslations('catalog.sort');
-  const apply = useApply();
+  const [filters, apply] = useApply(current);
   const id = React.useId();
   return (
     <div className={cn('flex min-w-0 items-center gap-2', className)}>
@@ -136,10 +141,10 @@ export function SortSelect({
   );
 }
 
-function FilterForm({ filters, facets }: FiltersProps) {
+function FilterForm({ filters: current, facets }: FiltersProps) {
   const locale = useLocale();
   const t = useTranslations('catalog.filters');
-  const apply = useApply();
+  const [filters, apply] = useApply(current);
   const set = (patch: Partial<ListingFilters>) => apply({ ...filters, ...patch });
   const activeCount = countActive(filters);
 

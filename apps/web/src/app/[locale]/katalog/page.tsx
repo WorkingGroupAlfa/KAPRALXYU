@@ -1,3 +1,4 @@
+import { FastLink } from '@/components/ui/fast-link';
 import type { Metadata } from 'next';
 import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
@@ -113,7 +114,8 @@ export default async function CatalogPage({ params }: Props) {
     const note = hint(node.key) ?? tr.metaDescription;
     return (
       <li key={node.id}>
-        <a
+        <FastLink
+          eager
           href={href}
           className={`group flex h-full overflow-hidden rounded border border-border bg-paper card-lift no-underline ${size === 'lg' ? 'sm:flex-col' : ''}`}
         >
@@ -146,7 +148,7 @@ export default async function CatalogPage({ params }: Props) {
               <ArrowRight className="size-4" aria-hidden="true" strokeWidth={2} />
             </span>
           </div>
-        </a>
+        </FastLink>
       </li>
     );
   };
@@ -173,9 +175,13 @@ export default async function CatalogPage({ params }: Props) {
           <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 id="catalog-ac">{t('index.acByType')}</h2>
             {acHref ? (
-              <a href={acHref} className={buttonClassName('secondary', 'sm', 'no-underline')}>
+              <FastLink
+                eager
+                href={acHref}
+                className={buttonClassName('secondary', 'sm', 'no-underline')}
+              >
                 {t('index.allAc')}
-              </a>
+              </FastLink>
             ) : null}
           </div>
           <ul className="mt-5 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-5">

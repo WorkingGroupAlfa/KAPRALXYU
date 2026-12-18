@@ -590,6 +590,26 @@ html[data-input='pointer'] :focus-visible {
   }
 }
 
+/* A page is on its way (FastLink, filters). Shown only when it takes longer than a blink. */
+html[data-loading]::after {
+  content: '';
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 100;
+  height: 3px;
+  background: var(--frost);
+  transform-origin: left;
+  animation: page-loading 8s cubic-bezier(0.1, 0.7, 0.1, 1) 150ms both;
+}
+@keyframes page-loading {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(0.95);
+  }
+}
+
 /*
  * Touch feedback: the control sinks while the finger is on it and springs back. Stretched card links
  * stay still (scaling them would shrink their hit area), the card moves instead.

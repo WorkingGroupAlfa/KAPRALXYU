@@ -1,3 +1,4 @@
+import { FastLink } from '@/components/ui/fast-link';
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
 import { getPathname } from '@/i18n/navigation';
@@ -46,14 +47,14 @@ export default async function SearchPage({ params, searchParams }: Props) {
           {results.categories.length || results.guides.length ? (
             <div className="mt-8 flex flex-wrap gap-2">
               {[...results.categories, ...results.guides].map((s) => (
-                <a
+                <FastLink
                   key={`${s.kind}-${s.id}`}
                   href={s.href}
                   className="inline-flex h-10 items-center gap-2 rounded border border-border-strong bg-paper px-3 text-sm no-underline press-box"
                 >
                   <span className="eyebrow">{t(`kind.${s.kind}`)}</span>
                   <span className="font-semibold">{s.title}</span>
-                </a>
+                </FastLink>
               ))}
             </div>
           ) : null}
@@ -72,12 +73,12 @@ export default async function SearchPage({ params, searchParams }: Props) {
             <div className="mt-6 max-w-[40rem] rounded border border-border bg-paper p-6">
               <p className="font-semibold">{t('empty.title')}</p>
               <p className="mt-2 text-steel">{t('empty.body')}</p>
-              <a
+              <FastLink
                 href={getPathname({ href: '/katalog', locale })}
                 className="link-fill mt-4 inline-block font-semibold"
               >
                 {t('empty.cta')}
-              </a>
+              </FastLink>
             </div>
           )}
         </>

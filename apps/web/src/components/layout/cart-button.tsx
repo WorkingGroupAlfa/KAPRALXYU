@@ -47,6 +47,7 @@ export function CartButton({
   return (
     <Link
       href="/kosik"
+      prefetch={false}
       className={cn(
         'relative text-ink no-underline',
         layout === 'inline'

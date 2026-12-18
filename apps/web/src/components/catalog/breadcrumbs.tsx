@@ -1,3 +1,4 @@
+import { CategoryLink } from '@/components/catalog/listing-memory';
 import { ChevronRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 
@@ -21,12 +22,12 @@ export function Breadcrumbs({ items }: { items: Crumb[] }) {
                   {item.name}
                 </span>
               ) : (
-                <a
+                <CategoryLink
                   href={item.href}
                   className="inline-flex min-h-6 items-center no-underline link-fill"
                 >
                   {item.name}
-                </a>
+                </CategoryLink>
               )}
               {!last ? (
                 <ChevronRight className="size-4" aria-hidden="true" strokeWidth={1.5} />

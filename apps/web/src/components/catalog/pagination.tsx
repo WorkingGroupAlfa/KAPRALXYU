@@ -1,3 +1,4 @@
+import { FastLink } from '@/components/ui/fast-link';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { useTranslations } from 'next-intl';
 import { cn } from '@/lib/cn';
@@ -27,14 +28,14 @@ export function Pagination({
   return (
     <nav aria-label={t('label')} className="mt-10 flex items-center justify-center gap-1">
       {page > 1 ? (
-        <a
+        <FastLink
           href={hrefFor(page - 1)}
           rel="prev"
           className={cn(linkClass, 'border-border-strong bg-paper press-box')}
           aria-label={t('previous')}
         >
           <ChevronLeft className="size-4" aria-hidden="true" strokeWidth={1.5} />
-        </a>
+        </FastLink>
       ) : null}
       {items.map((item, i) =>
         item === 'gap' ? (
@@ -42,7 +43,7 @@ export function Pagination({
             …
           </span>
         ) : (
-          <a
+          <FastLink
             key={item}
             href={hrefFor(item)}
             aria-current={item === page ? 'page' : undefined}
@@ -54,18 +55,18 @@ export function Pagination({
             )}
           >
             {item}
-          </a>
+          </FastLink>
         ),
       )}
       {page < pageCount ? (
-        <a
+        <FastLink
           href={hrefFor(page + 1)}
           rel="next"
           className={cn(linkClass, 'border-border-strong bg-paper press-box')}
           aria-label={t('next')}
         >
           <ChevronRight className="size-4" aria-hidden="true" strokeWidth={1.5} />
-        </a>
+        </FastLink>
       ) : null}
     </nav>
   );
