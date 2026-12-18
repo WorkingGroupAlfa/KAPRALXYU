@@ -68,7 +68,7 @@ export function PriceModeToggle({ className }: { className?: string }) {
         type="button"
         aria-pressed={mode === 'gross'}
         onClick={() => setMode('gross')}
-        className={`${base} ${mode === 'gross' ? 'bg-ink text-paper' : 'link-fill-box text-steel'}`}
+        className={`${base} ${mode === 'gross' ? 'bg-ink text-paper' : 'link-fill text-steel'}`}
       >
         {t('withVat')}
       </button>
@@ -76,7 +76,7 @@ export function PriceModeToggle({ className }: { className?: string }) {
         type="button"
         aria-pressed={mode === 'net'}
         onClick={() => setMode('net')}
-        className={`${base} ${mode === 'net' ? 'bg-ink text-paper' : 'link-fill-box text-steel'}`}
+        className={`${base} ${mode === 'net' ? 'bg-ink text-paper' : 'link-fill text-steel'}`}
       >
         {t('withoutVat')}
       </button>

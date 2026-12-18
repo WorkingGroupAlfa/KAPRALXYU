@@ -286,7 +286,7 @@ export function CheckoutForm({
 
       {/* Mobile summary */}
       <details className="rounded border border-border bg-paper lg:hidden">
-        <summary className="link-fill-box flex cursor-pointer list-none items-center justify-between px-4 py-3 font-semibold [&::-webkit-details-marker]:hidden">
+        <summary className="link-fill flex cursor-pointer list-none items-center justify-between px-4 py-3 font-semibold [&::-webkit-details-marker]:hidden">
           <span>{t('summary.title')}</span>
           <span className="flex items-center gap-2">
             <span className="font-display tabular-nums">{money(totalCents)}</span>

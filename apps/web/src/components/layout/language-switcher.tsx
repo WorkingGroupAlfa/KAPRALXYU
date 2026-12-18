@@ -111,7 +111,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
             setOpen(true);
           }
         }}
-        className="inline-flex h-10 items-center gap-1.5 rounded px-2 text-sm font-semibold uppercase tracking-wide text-ink link-fill-box"
+        className="inline-flex h-10 items-center gap-1.5 rounded px-2 text-sm font-semibold uppercase tracking-wide text-ink link-fill"
       >
         <Globe className="size-4 text-steel" aria-hidden="true" strokeWidth={1.5} />
         <span aria-hidden="true">{locale}</span>
@@ -145,7 +145,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
               </>
             );
             const itemClass =
-              'flex w-full items-center gap-2 rounded px-2 py-2 text-left text-base no-underline link-fill-box aria-checked:font-semibold';
+              'flex w-full items-center gap-2 rounded px-2 py-2 text-left text-base no-underline link-fill aria-checked:font-semibold';
             // An entity without a translation has no page in that language.
             if (!href) {
               return (

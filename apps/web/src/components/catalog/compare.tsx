@@ -109,7 +109,7 @@ export function CompareBar() {
             type="button"
             onClick={clear}
             aria-label={t('clear')}
-            className="inline-flex size-10 items-center justify-center rounded link-fill-box"
+            className="inline-flex size-10 items-center justify-center rounded link-fill"
           >
             <X className="size-5" aria-hidden="true" strokeWidth={1.5} />
           </button>

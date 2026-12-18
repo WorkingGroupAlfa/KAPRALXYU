@@ -29,7 +29,7 @@ export function MobileMenu({ siteName, items, phone }: MobileMenuProps) {
         aria-label={t('common.menu')}
         aria-haspopup="dialog"
         aria-expanded={open}
-        className="-ml-2 inline-flex size-12 items-center justify-center rounded text-ink link-fill-box"
+        className="-ml-2 inline-flex size-12 items-center justify-center rounded text-ink link-fill"
       >
         <Menu className="size-6" aria-hidden="true" strokeWidth={1.5} />
       </button>

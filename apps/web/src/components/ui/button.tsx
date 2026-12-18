@@ -11,7 +11,7 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
 // the button instead of spilling out of it.
 const base =
   'inline-flex max-w-full items-center justify-center gap-2 rounded font-body font-semibold text-center no-underline select-none ' +
-  'transition-[background-color,background-size,border-color,color,scale] duration-200 ' +
+  'transition-[background-color,background-position,border-color,color,scale] duration-200 ' +
   'disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-frost';
 
@@ -20,7 +20,7 @@ const variants: Record<ButtonVariant, string> = {
     'bg-frost text-paper border border-frost hover:bg-frost-strong hover:border-frost-strong',
   ember: 'bg-ember text-paper border border-ember hover:bg-ember-strong hover:border-ember-strong',
   secondary: 'bg-paper text-ink border border-border-strong press-box',
-  ghost: 'bg-transparent text-ink border border-transparent link-fill-box',
+  ghost: 'bg-transparent text-ink border border-transparent link-fill',
   danger: 'bg-paper text-error border border-error hover:bg-error-tint',
 };
 

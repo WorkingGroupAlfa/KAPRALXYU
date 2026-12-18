@@ -115,7 +115,7 @@ export default async function CatalogPage({ params }: Props) {
       <li key={node.id}>
         <a
           href={href}
-          className={`group flex h-full overflow-hidden rounded border border-border bg-paper card-photo no-underline ${size === 'lg' ? 'sm:flex-col' : ''}`}
+          className={`group flex h-full overflow-hidden rounded border border-border bg-paper card-lift no-underline ${size === 'lg' ? 'sm:flex-col' : ''}`}
         >
           <div
             className={`relative flex items-center justify-center overflow-hidden min-h-36 w-2/5 shrink-0 ${size === 'lg' ? 'sm:aspect-[4/3] sm:w-full' : 'sm:min-h-48'}`}
@@ -137,7 +137,7 @@ export default async function CatalogPage({ params }: Props) {
             )}
           </div>
           <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
-            <span className="font-display text-lg font-semibold leading-snug text-ink">
+            <span className="title-fill font-display text-lg font-semibold leading-snug text-ink">
               {tr.name}
             </span>
             {note ? <span className="mt-1.5 text-sm text-steel">{note}</span> : null}

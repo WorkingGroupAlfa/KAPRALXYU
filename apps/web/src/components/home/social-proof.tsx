@@ -81,7 +81,7 @@ export async function SocialProof() {
                   </span>
                   <Stars value={Math.round(rating)} label={t('stars', { value: rating })} />
                 </span>
-                <span className="mt-1 block text-sm text-steel transition-colors group-hover:text-frost-strong">
+                <span className="mt-1 block text-sm text-steel title-fill">
                   {t('count', { count })}
                 </span>
               </a>

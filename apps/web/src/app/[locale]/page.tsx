@@ -146,7 +146,7 @@ export default async function HomePage({ params }: Props) {
                   <li key={c.id}>
                     <a
                       href={href}
-                      className="group flex h-full min-h-14 items-center gap-3 rounded border border-border bg-paper px-4 py-3 card-fill no-underline md:flex-col md:items-start md:p-5"
+                      className="group flex h-full min-h-14 items-center gap-3 rounded border border-border bg-paper px-4 py-3 card-lift no-underline md:flex-col md:items-start md:p-5"
                     >
                       <span
                         className={`h-6 w-[3px] shrink-0 rounded md:h-[3px] md:w-10 ${tone}`}
@@ -158,9 +158,9 @@ export default async function HomePage({ params }: Props) {
                           aria-hidden="true"
                           strokeWidth={1.5}
                         />
-                        <span className="font-semibold">{tr.name}</span>
+                        <span className="title-fill font-semibold">{tr.name}</span>
                       </span>
-                      <span className="ml-auto flex items-center gap-1 text-sm text-steel md:ml-0 md:mt-auto md:pt-2">
+                      <span className="title-fill ml-auto flex items-center gap-1 text-sm text-steel md:ml-0 md:mt-auto md:pt-2">
                         <span className="hidden md:inline">{t('axis.browse')}</span>
                         <ArrowRight className="size-4" aria-hidden="true" strokeWidth={1.5} />
                       </span>
@@ -267,13 +267,13 @@ export default async function HomePage({ params }: Props) {
                 <li key={g.id}>
                   <a
                     href={g.href}
-                    className="flex h-full flex-col gap-3 rounded border border-border bg-paper p-5 card-fill no-underline"
+                    className="flex h-full flex-col gap-3 rounded border border-border bg-paper p-5 group card-lift no-underline"
                   >
-                    <span className="font-display text-lg font-semibold leading-snug">
+                    <span className="title-fill font-display text-lg font-semibold leading-snug">
                       {g.title}
                     </span>
                     {g.excerpt ? <span className="text-sm text-steel">{g.excerpt}</span> : null}
-                    <span className="mt-auto flex items-center gap-1 text-sm font-semibold">
+                    <span className="title-fill mt-auto flex items-center gap-1 text-sm font-semibold">
                       {t('guides.read')}
                       <ArrowRight className="size-4" aria-hidden="true" strokeWidth={1.5} />
                     </span>

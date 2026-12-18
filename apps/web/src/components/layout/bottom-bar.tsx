@@ -7,7 +7,7 @@ import { CartButton } from './cart-button';
 export function BottomBar({ phone }: { phone: { display: string; href: string } }) {
   const t = useTranslations();
   const item =
-    'link-fill-box flex h-14 w-full min-w-0 flex-col items-center justify-center gap-0.5 px-1 text-xs font-semibold text-ink no-underline [&>span]:max-w-full [&>span]:truncate';
+    'link-fill flex h-14 w-full min-w-0 flex-col items-center justify-center gap-0.5 px-1 text-xs font-semibold text-ink no-underline [&>span]:max-w-full [&>span]:truncate';
   return (
     <nav
       aria-label={t('nav.mobileNavigation')}

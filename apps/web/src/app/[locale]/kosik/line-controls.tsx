@@ -77,7 +77,7 @@ export function CartLineControls({
         type="button"
         onClick={() => change(0)}
         disabled={pending}
-        className="inline-flex h-10 items-center gap-1 rounded px-2 text-sm text-steel link-fill-box"
+        className="inline-flex h-10 items-center gap-1 rounded px-2 text-sm text-steel link-fill"
       >
         <Trash2 className="size-4" aria-hidden="true" strokeWidth={1.5} />
         {t('remove')}

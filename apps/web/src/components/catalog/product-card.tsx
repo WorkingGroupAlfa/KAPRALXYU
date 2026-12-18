@@ -68,7 +68,7 @@ export function ProductCard({
   return (
     <article
       className={cn(
-        'group relative flex flex-col overflow-hidden rounded border border-border bg-paper card-photo',
+        'group relative flex flex-col overflow-hidden rounded border border-border bg-paper card-lift',
         className,
       )}
       aria-labelledby={`pc-${product.id}`}
@@ -113,7 +113,7 @@ export function ProductCard({
             <a
               href={product.href}
               aria-label={product.name}
-              className="no-underline after:absolute after:inset-0 after:content-[''] group-hover:text-frost-strong"
+              className="no-underline after:absolute after:inset-0 after:content-[''] title-fill"
             >
               {title}
             </a>

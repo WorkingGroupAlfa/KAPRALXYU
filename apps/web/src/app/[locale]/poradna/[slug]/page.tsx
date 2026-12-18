@@ -133,7 +133,7 @@ export default async function GuidePage({ params }: Props) {
                 <li key={g.id}>
                   <a
                     href={g.href}
-                    className="flex h-full items-center justify-between gap-3 rounded border border-border bg-paper p-4 font-semibold card-fill no-underline"
+                    className="flex h-full items-center justify-between gap-3 rounded border border-border bg-paper p-4 font-semibold press-box no-underline"
                   >
                     {g.title}
                     <ArrowRight className="size-4 shrink-0" aria-hidden="true" strokeWidth={1.5} />

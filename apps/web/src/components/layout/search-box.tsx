@@ -136,7 +136,7 @@ export function SearchBox({ className, compact }: { className?: string; compact?
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => window.location.assign(item.href)}
               className={cn(
-                'link-fill-box flex cursor-pointer items-baseline gap-3 px-3 py-2',
+                'link-fill flex cursor-pointer items-baseline gap-3 px-3 py-2',
                 index === active && 'bg-frost-tint',
               )}
             >
