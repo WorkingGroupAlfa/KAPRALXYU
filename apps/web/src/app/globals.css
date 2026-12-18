@@ -470,25 +470,35 @@ html[data-input='pointer'] :focus-visible {
  * a gradient clipped to the glyphs, its second half being the text's own colour. The empty second
  * background layer keeps the control's background-color whole (it follows the last layer's clip).
  * `color` itself stays, so icons do not vanish. data-pressed comes from <InputModality>.
+ *
+ * The pace is calm on purpose (much of the audience is older): a soft edge, over half a second, and
+ * a short wait so that a pointer merely passing by sets nothing off. On touch screens a page opens
+ * faster than any sweep could finish, so there the whole word turns blue evenly and stays blue until
+ * the page changes.
  */
 @utility text-fill {
-  background-image: linear-gradient(90deg, var(--text-fill) 46%, currentColor 54%), none;
+  background-image: linear-gradient(90deg, var(--text-fill) 39%, currentColor 61%), none;
   background-repeat: no-repeat;
   background-position:
     100% 0,
     0 0;
   background-size:
-    220% 100%,
+    260% 100%,
     auto;
   -webkit-background-clip: text, border-box;
   background-clip: text, border-box;
   -webkit-text-fill-color: transparent;
   transition:
-    background-position 300ms cubic-bezier(0.25, 0.6, 0.3, 1),
-    text-decoration-color 200ms ease-out,
-    border-color 200ms ease-out,
-    box-shadow 300ms ease-out,
+    background-position 600ms cubic-bezier(0.4, 0, 0.3, 1),
+    color 450ms ease-in-out,
+    text-decoration-color 450ms ease-in-out,
+    border-color 450ms ease-in-out,
+    box-shadow 450ms ease-in-out,
     scale 260ms ease-out;
+  @media (hover: none) {
+    background-image: none;
+    -webkit-text-fill-color: currentColor;
+  }
   /* Parts with a colour of their own keep it. */
   & :is([class*='text-steel'], [class*='text-paper'], [class*='bg-'], .eyebrow, input, select) {
     -webkit-text-fill-color: currentColor;
@@ -516,19 +526,23 @@ html[data-input='pointer'] :focus-visible {
   @apply text-fill;
   & svg {
     transition:
-      color 300ms ease-out,
+      color 450ms ease-in-out,
       rotate 200ms ease-out;
   }
-  &:is(:focus-visible, [data-pressed='in']) {
+  &:is(:focus-visible, [data-pressed='in'], [data-pressed='held']) {
     background-position: 0 0;
     text-decoration-color: transparent;
+    @media (hover: none) {
+      color: var(--text-fill);
+    }
   }
-  &:is(:focus-visible, [data-pressed='in']) svg {
+  &:is(:focus-visible, [data-pressed='in'], [data-pressed='held']) svg {
     color: var(--text-fill);
   }
   @media (hover: hover) {
     &:hover:not(:disabled) {
       background-position: 0 0;
+      transition-delay: 70ms;
       text-decoration-color: transparent;
     }
     &:hover:not(:disabled) svg {
@@ -539,7 +553,7 @@ html[data-input='pointer'] :focus-visible {
 /* Outlined controls and whole cards that are one link: the outline turns blue with the text. */
 @utility press-box {
   @apply link-fill;
-  &:is(:focus-visible, [data-pressed='in']) {
+  &:is(:focus-visible, [data-pressed='in'], [data-pressed='held']) {
     border-color: var(--frost);
   }
   @media (hover: hover) {
@@ -550,18 +564,23 @@ html[data-input='pointer'] :focus-visible {
 }
 @utility card-lift {
   transition:
-    border-color 200ms ease-out,
-    box-shadow 300ms ease-out,
+    border-color 450ms ease-in-out,
+    box-shadow 450ms ease-in-out,
     scale 260ms ease-out;
   & .lucide-arrow-right {
     transition:
-      translate 300ms cubic-bezier(0.25, 0.6, 0.3, 1),
-      color 300ms ease-out;
+      translate 600ms cubic-bezier(0.4, 0, 0.3, 1),
+      color 450ms ease-in-out;
   }
-  &:is(:focus-visible, [data-pressed='in'], :has([data-pressed='in'][class*='after:absolute'])) {
+  &:is(
+    :focus-visible,
+    [data-pressed='in'],
+    [data-pressed='held'],
+    :has([class*='after:absolute']:is([data-pressed='in'], [data-pressed='held']))
+  ) {
     border-color: var(--frost);
   }
-  &[data-pressed='in'] .lucide-arrow-right {
+  &:is([data-pressed='in'], [data-pressed='held']) .lucide-arrow-right {
     translate: 0.25rem;
     color: var(--text-fill);
   }
@@ -579,13 +598,21 @@ html[data-input='pointer'] :focus-visible {
 /* The title inside a `group` card: fills when the card is hovered or pressed. */
 @utility title-fill {
   @apply text-fill;
-  :is(.group:is(:focus-visible, [data-pressed='in']), .group:has([data-pressed='in'])) &,
-  &[data-pressed='in'] {
+  :is(
+      .group:is(:focus-visible, [data-pressed='in'], [data-pressed='held']),
+      .group:has([class*='after:absolute']:is([data-pressed='in'], [data-pressed='held']))
+    )
+    &,
+  &:is([data-pressed='in'], [data-pressed='held']) {
     background-position: 0 0;
+    @media (hover: none) {
+      color: var(--text-fill);
+    }
   }
   @media (hover: hover) {
     .group:hover & {
       background-position: 0 0;
+      transition-delay: 70ms;
     }
   }
 }
@@ -611,16 +638,17 @@ html[data-loading]::after {
 }
 
 /*
- * Touch feedback: the control sinks while the finger is on it and springs back. Stretched card links
+ * Touch feedback: the control sinks while the finger is on it ("in") and springs back; its colour
+ * stays until the next page is there ("held") and then fades ("out"). Stretched card links
  * stay still (scaling them would shrink their hit area), the card moves instead.
  */
 [data-pressed] {
   transition-property: scale, color, background-color, background-position, border-color;
-  transition-duration: 110ms;
+  transition-duration: 110ms, 220ms, 220ms, 500ms, 220ms;
   transition-timing-function: ease-out;
 }
-[data-pressed='out'] {
-  transition-duration: 320ms;
+[data-pressed]:not([data-pressed='in']) {
+  transition-duration: 260ms, 450ms, 450ms, 600ms, 450ms;
 }
 [data-pressed='in']:not([class*='after:absolute']) {
   scale: 0.965;

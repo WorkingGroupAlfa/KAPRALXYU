@@ -11,17 +11,22 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
 // the button instead of spilling out of it.
 const base =
   'inline-flex max-w-full items-center justify-center gap-2 rounded font-body font-semibold text-center no-underline select-none ' +
-  'transition-[background-color,background-position,border-color,color,scale] duration-200 ' +
   'disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-frost';
 
+// Filled buttons only: the others take their pace from link-fill / press-box.
+const filled = 'transition-[background-color,border-color,color,scale] duration-400 ease-in-out ';
+
 const variants: Record<ButtonVariant, string> = {
   primary:
+    filled +
     'bg-frost text-paper border border-frost hover:bg-frost-strong hover:border-frost-strong',
-  ember: 'bg-ember text-paper border border-ember hover:bg-ember-strong hover:border-ember-strong',
+  ember:
+    filled +
+    'bg-ember text-paper border border-ember hover:bg-ember-strong hover:border-ember-strong',
   secondary: 'bg-paper text-ink border border-border-strong press-box',
   ghost: 'bg-transparent text-ink border border-transparent link-fill',
-  danger: 'bg-paper text-error border border-error hover:bg-error-tint',
+  danger: filled + 'bg-paper text-error border border-error hover:bg-error-tint',
 };
 
 const sizes: Record<ButtonSize, string> = {

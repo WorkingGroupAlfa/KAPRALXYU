@@ -21,27 +21,48 @@ const PRESSABLE =
 const PRESS_DELAY = 50;
 /** A quick tap still shows the pressed state for this long. */
 const PRESS_MIN = 160;
-const PRESS_OUT = 320;
+/** The colour stays this long after the finger has left... */
+const HOLD_MIN = 350;
+/** ...or, on a link, until the address changes, but no longer than this. */
+const HOLD_MAX = 2500;
+const PRESS_OUT = 600;
 
 /**
  * Touch feedback. :active is unreliable on phones (a short tap may never show it), so the pressed
- * state is data-pressed: "in" under the finger, then "out" while it fades. Android also gives a
+ * state is data-pressed: "in" under the finger, "held" until the next page is there (nothing is cut
+ * off halfway), then "out" while it fades. Android also gives a
  * light tick; iPhones have no such browser API.
  */
 function trackPresses() {
   let el: HTMLElement | null = null;
   let timer = 0;
+  /** Link whose click went through: its page is on the way. */
+  let followed: Element | null = null;
   const show = () => {
     window.clearTimeout(timer);
     if (el) el.dataset.pressed = 'in';
   };
-  const release = (target: HTMLElement, wait: number) => {
+  const fade = (target: HTMLElement) => {
+    target.dataset.pressed = 'out';
     window.setTimeout(() => {
-      target.dataset.pressed = 'out';
-      window.setTimeout(() => {
-        if (target.dataset.pressed === 'out') delete target.dataset.pressed;
-      }, PRESS_OUT);
-    }, wait);
+      if (target.dataset.pressed === 'out') delete target.dataset.pressed;
+    }, PRESS_OUT);
+  };
+  const release = (target: HTMLElement) => {
+    const from = location.href;
+    const start = performance.now();
+    const isLink = target instanceof HTMLAnchorElement;
+    window.setTimeout(() => {
+      if (target.dataset.pressed === 'in' && el !== target) target.dataset.pressed = 'held';
+    }, PRESS_MIN);
+    const tick = window.setInterval(() => {
+      const passed = performance.now() - start;
+      const leaving = isLink && location.href === from && followed === target && passed < HOLD_MAX;
+      if (passed < HOLD_MIN || leaving) return;
+      window.clearInterval(tick);
+      // Pressed again meanwhile: the new press looks after itself.
+      if (target.dataset.pressed === 'held') fade(target);
+    }, 50);
   };
   const down = (e: PointerEvent) => {
     if (e.pointerType !== 'touch' || !e.isPrimary || !(e.target instanceof Element)) return;
@@ -52,15 +73,16 @@ function trackPresses() {
   const up = () => {
     if (!el) return;
     show();
-    release(el, PRESS_MIN);
+    release(el);
     el = null;
   };
   const cancel = () => {
     window.clearTimeout(timer);
-    if (el?.dataset.pressed) release(el, 0);
+    if (el?.dataset.pressed) fade(el);
     el = null;
   };
   const click = (e: MouseEvent) => {
+    followed = e.target instanceof Element ? e.target.closest('a[href]') : null;
     const touch = e instanceof PointerEvent && e.pointerType === 'touch';
     if (touch && e.target instanceof Element && e.target.closest(PRESSABLE)) {
       navigator.vibrate?.(8);
