@@ -48,12 +48,6 @@
     "de": "Deutsch",
     "uk": "Українська"
   },
-  "localeBanner": {
-    "title": "This page is also available in {language}.",
-    "switch": "Switch to {language}",
-    "dismiss": "Stay in English",
-    "region": "Language suggestion"
-  },
   "home": {
     "hero": {
       "line1": "You choose the comfort.",
@@ -151,30 +145,52 @@
     "soldOut": "Sold out"
   },
   "product": {
-    "forArea": "for {min}–{max} m²",
-    "from": "from",
     "notifyShort": "Notify me when back in stock",
     "color": "Indoor unit colour",
     "variant": "Version",
     "recyclingFee": "Includes recycling fee {amount}",
     "addToCart": "Add to cart",
     "buy": "Buy",
-    "fullSet": "Set: indoor + outdoor unit",
-    "outdoorUnit": "Outdoor unit",
-    "forMultisplit": "For multi-split systems",
-    "spec": { "power": "Capacity", "noise": "Noise", "area": "Area", "refrigerant": "Gas" },
+    "kind": {
+      "set": "Set: indoor + outdoor unit",
+      "setLong": "Complete set: indoor and outdoor unit",
+      "indoor": "Indoor unit only (multi-split)",
+      "indoorNote": "It needs a {brand} multi-split outdoor unit to work. That unit is not included in the price.",
+      "outdoor": "Outdoor unit only (multi-split)",
+      "outdoorNote": "{brand} multi-split indoor units connect to it. They are not included in the price.",
+      "browse": "See {brand} multi-split units"
+    },
+    "spec": {
+      "area": "Room",
+      "areaApprox": "ca. {m2} m²",
+      "power": "Capacity",
+      "cooling": "Cooling",
+      "heating": "Heating",
+      "noise": "Noise",
+      "kw": "{value} kW",
+      "db": "from {value} dB",
+      "fits": "Fits ranges"
+    },
+    "units": {},
+    "roomNote": "Room size is approximate: 100 W per m² at normal ceiling height. Attics and large windows need more capacity.",
     "priceWithInstallation": "Price with installation",
+    "withInstallationFrom": "With installation from {amount} incl. VAT",
+    "install": {
+      "standard": "Standard installation in our service area: up to 3 m of piping, materials included.",
+      "survey": "Installation is not included in the price. We quote it for this unit after a site survey.",
+      "labour": "Installation, up to {m} m of piping",
+      "height": "Work at height from floor {floor}"
+    },
     "orderWithInstallation": "Order with installation",
     "warrantyLine": "{years, plural, =1 {1-year} other {#-year}} warranty when installed by a certified company",
     "returnLine": "Return within 14 days, no reason needed",
     "operatingRange": "Outdoor temperature range",
     "stickyBar": "Quick purchase",
-    "together": "Often bought together",
+    "accessories": "Accessories for this unit",
     "alternatives": "Alternatives with similar capacity",
     "tabs": {
       "description": "Description",
       "parameters": "Parameters",
-      "documents": "Documents",
       "installation": "Installation",
       "faq": "Questions",
       "reviews": "Reviews ({count})"
@@ -182,7 +198,7 @@
     "safety": {
       "title": "Safety information",
       "body": "Install and use the unit according to the {brand} manual. Read the safety instructions before first use; only a certified technician may work on the refrigerant circuit.",
-      "importer": "Seller and distributor in Slovakia: {company}, {address}. The declaration of conformity and safety warnings are in the Documents tab.",
+      "importer": "Seller and distributor in Slovakia: {company}, {address}.",
       "manufacturer": "Manufacturer: {name}, {address}. Contact: {email}.",
       "euResponsible": "EU responsible person (Regulation (EU) 2023/988): {name}, {address}. Contact: {email}.",
       "manufacturerMissing": "Manufacturer details will be added before the product is published."
@@ -200,6 +216,7 @@
       "none": "No documents are attached to this product."
     },
     "fgas": "This unit is pre-charged with {refrigerant}. Under EU regulation only a certified company may install it. At checkout you either book our installation or enter your own technician's certificate number.",
+    "fgasIndoor": "This unit works with {refrigerant} refrigerant. Under EU regulation only a certified company may install it. At checkout you either book our installation or enter your own technician's certificate number.",
     "notify": {
       "title": "Notify me when back in stock",
       "body": "Leave your e-mail and we will write as soon as the model is back in stock. Alternatives with similar capacity are listed below.",

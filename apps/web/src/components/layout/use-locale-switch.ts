@@ -7,21 +7,14 @@ import { getPathname, usePathname } from '@/i18n/navigation';
 import { localeCookie, routing, type Locale } from '@/i18n/routing';
 import { getAlternateLinks, useAlternateLinks } from './alternate-links';
 
-/** Set once the visitor has expressed a preference (switched language or dismissed the offer). */
-export const LOCALE_CHOICE_KEY = 'terra.locale.chosen';
-
-export function markLocaleChosen(): void {
-  try {
-    localStorage.setItem(LOCALE_CHOICE_KEY, '1');
-  } catch {
-    // Storage may be unavailable (private mode); the banner simply shows again next time.
-  }
-}
-
-/** The middleware writes this cookie on document requests only, so a client-side switch sets it here. */
+/** Remembers an explicit choice; the middleware and <DeviceLocaleRedirect> then follow it. */
 function writeLocaleCookie(locale: Locale): void {
   const { name, maxAge, sameSite } = localeCookie;
   document.cookie = `${name}=${locale}; Max-Age=${maxAge}; Path=/; SameSite=${sameSite}`;
+}
+
+export function hasChosenLocale(): boolean {
+  return document.cookie.split('; ').some((c) => c.startsWith(`${localeCookie.name}=`));
 }
 
 /**
@@ -66,14 +59,13 @@ export function useLocaleSwitch() {
 
   /** Link click handler. Returns true when the language is being switched in this tab. */
   const onSwitchClick = (event: React.MouseEvent<HTMLAnchorElement>, target: Locale): boolean => {
-    markLocaleChosen();
+    writeLocaleCookie(target);
     // New tab/window: leave it to the browser.
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return false;
     const href = hrefFor(target);
     if (!href) return false;
     event.preventDefault();
     if (target === locale) return false;
-    writeLocaleCookie(target);
     router.push(href, { scroll: false });
     return true;
   };

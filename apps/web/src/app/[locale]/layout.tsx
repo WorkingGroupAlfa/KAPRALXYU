@@ -9,7 +9,6 @@ import { siteName, siteUrl } from '@/lib/site';
 import { BottomBar } from '@/components/layout/bottom-bar';
 import { Footer } from '@/components/layout/footer';
 import { Header } from '@/components/layout/header';
-import type { LocaleBannerMessages } from '@/components/layout/locale-suggest-banner';
 import { DeferredIslands } from '@/components/layout/deferred-islands';
 import { SkipLink } from '@/components/layout/skip-link';
 import { Topbar } from '@/components/layout/topbar';
@@ -20,9 +19,6 @@ import { PriceModeProvider } from '@/components/catalog/price-mode';
 import { getPolicyVersion } from '@/lib/consent/server';
 import { getCompany } from '@/lib/settings';
 import { organizationJsonLd } from '@/lib/seo/jsonld';
-import skMessages from '../../../messages/sk.json';
-import enMessages from '../../../messages/en.json';
-import ukMessages from '../../../messages/uk.json';
 import '../globals.css';
 
 export function generateStaticParams() {
@@ -53,12 +49,6 @@ export const viewport: Viewport = {
   themeColor: '#ffffff',
 };
 
-const bannerMessages: LocaleBannerMessages = {
-  sk: skMessages.localeBanner,
-  en: enMessages.localeBanner,
-  uk: ukMessages.localeBanner,
-};
-
 export default async function LocaleLayout({
   children,
   params,
@@ -76,12 +66,6 @@ export default async function LocaleLayout({
   const [policyVersion, company] = await Promise.all([getPolicyVersion(), getCompany()]);
   const gtmId = process.env.NEXT_PUBLIC_GTM_ID?.trim() || null;
   const phone = { display: company.phone, href: company.phoneHref };
-
-  const languageNames: Record<Locale, string> = {
-    sk: skMessages.locales.sk,
-    en: enMessages.locales.en,
-    uk: ukMessages.locales.uk,
-  };
 
   return (
     <html lang={LOCALE_TAGS[locale]} className={fontClassNames} suppressHydrationWarning>
@@ -101,7 +85,7 @@ export default async function LocaleLayout({
               <Footer />
               <BottomBar phone={phone} />
               <JsonLd data={organizationJsonLd(company)} />
-              <DeferredIslands bannerMessages={bannerMessages} languageNames={languageNames} />
+              <DeferredIslands />
             </PriceModeProvider>
           </ConsentProvider>
         </NextIntlClientProvider>

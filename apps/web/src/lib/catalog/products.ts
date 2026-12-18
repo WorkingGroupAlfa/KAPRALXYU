@@ -17,6 +17,12 @@ import { mediaUrl } from '@/lib/media';
 
 export type ThermalMode = 'cooling' | 'heating' | 'both';
 
+/**
+ * What is in the box: a complete single-split set, or only one half of a multi-split system.
+ * Derived from the model attributes; null for accessories, services and anything without them.
+ */
+export type UnitKind = 'set' | 'indoor' | 'outdoor';
+
 export interface ImageDto {
   url: string | null; // null → schematic placeholder
   alt: string;
@@ -66,6 +72,11 @@ export interface ProductCardDto {
   hasWifi: boolean | null;
   refrigerantType: string | null;
   requiresCertifiedInstall: boolean;
+  unitKind: UnitKind | null;
+  indoorModel: string | null;
+  outdoorModel: string | null;
+  /** Accessories: the ranges the part fits. */
+  compatibleWith: string | null;
   isFeatured: boolean;
   /** Relevance components. */
   marginCents: number;
@@ -152,7 +163,6 @@ export interface ProductDetailDto extends ProductCardDto {
   updatedAt: string;
 }
 
-
 function toImage(
   media: {
     storageKey: string;
@@ -169,7 +179,7 @@ function toImage(
 ): ImageDto | null {
   if (!media) return null;
   const alt =
-    ({ sk: media.altSk, en: media.altEn, de: media.altDe, uk: media.altUk })[locale] ??
+    { sk: media.altSk, en: media.altEn, de: media.altDe, uk: media.altUk }[locale] ??
     media.altSk ??
     '';
   return {
@@ -211,6 +221,9 @@ export function productHref(slug: string, locale: AppLocale): string {
 
 const cardInclude = {
   translations: true,
+  attributes: {
+    where: { attrKey: { in: ['indoor_model', 'outdoor_model', 'compatible_with'] } },
+  },
   brand: { include: { translations: true } },
   primaryMedia: true,
   variants: {
@@ -267,6 +280,10 @@ function toCard(row: CardRow, locale: AppLocale): ProductCardDto | null {
     row.brand?.translations[0];
   const cooling = row.coolingCapacityKw ? Number(row.coolingCapacityKw) : null;
   const heating = row.heatingCapacityKw ? Number(row.heatingCapacityKw) : null;
+  // Model codes and range names are the same in every language.
+  const attr = (key: string) => row.attributes.find((a) => a.attrKey === key)?.valueSk || null;
+  const indoorModel = attr('indoor_model');
+  const outdoorModel = attr('outdoor_model');
   return {
     id: row.id,
     sku: row.sku,
@@ -298,6 +315,17 @@ function toCard(row: CardRow, locale: AppLocale): ProductCardDto | null {
     hasWifi: row.hasWifi,
     refrigerantType: row.refrigerantType,
     requiresCertifiedInstall: row.requiresCertifiedInstall,
+    unitKind:
+      indoorModel && outdoorModel
+        ? 'set'
+        : indoorModel
+          ? 'indoor'
+          : outdoorModel
+            ? 'outdoor'
+            : null,
+    indoorModel,
+    outdoorModel,
+    compatibleWith: attr('compatible_with'),
     isFeatured: row.isFeatured,
     marginCents: variant.priceCents - (variant.costCents ?? Math.round(variant.priceCents * 0.7)),
   };
