@@ -77,6 +77,12 @@ function pushConsentUpdate(choices: ConsentChoices): void {
 
 const OPTIONAL: OptionalCategory[] = ['FUNCTIONAL', 'ANALYTICS', 'MARKETING'];
 
+/**
+ * Decision already read in this tab. A language switch remounts the layout on the client; starting
+ * from the known decision keeps the banner from flashing up until the cookie is read again.
+ */
+let known: ConsentState | null = null;
+
 export function ConsentProvider({
   policyVersion,
   gtmId,
@@ -87,10 +93,10 @@ export function ConsentProvider({
   children: React.ReactNode;
 }) {
   const t = useTranslations('consent');
-  const [state, setState] = React.useState<ConsentState | null>(null);
+  const [state, setState] = React.useState<ConsentState | null>(known);
   // null = not read yet (SSR/first paint), false = no valid decision (banner focused), true = decided.
   const [decided, setDecided] = React.useState<boolean | null>(null);
-  const [bannerOpen, setBannerOpen] = React.useState(true);
+  const [bannerOpen, setBannerOpen] = React.useState(known === null);
   const [dialogOpen, setDialogOpen] = React.useState(false);
   const [draft, setDraft] = React.useState<ConsentChoices>(REJECT_ALL);
   const bannerRef = React.useRef<HTMLDivElement>(null);
@@ -99,6 +105,7 @@ export function ConsentProvider({
   React.useEffect(() => {
     const stored = readCookie();
     if (isConsentCurrent(stored, policyVersion)) {
+      known = stored;
       setState(stored);
       setBannerOpen(false);
       setDecided(true);
@@ -118,6 +125,7 @@ export function ConsentProvider({
         choices,
       };
       writeCookie(next);
+      known = next;
       setState(next);
       setBannerOpen(false);
       setDialogOpen(false);

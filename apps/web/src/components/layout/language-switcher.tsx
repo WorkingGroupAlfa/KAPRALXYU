@@ -3,26 +3,27 @@
 import * as React from 'react';
 import { Check, ChevronDown, Globe } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
-import { useParams } from 'next/navigation';
-import { Link, usePathname } from '@/i18n/navigation';
 import { routing, type Locale } from '@/i18n/routing';
 import { cn } from '@/lib/cn';
-import { useAlternateLinks } from './alternate-links';
-import { markLocaleChosen } from './locale-suggest-banner';
+import { useLocaleSwitch } from './use-locale-switch';
 
 /**
- * Language menu. Keeps the current page: for static routes next-intl translates the pathname
- * itself; for DB-backed entities (category/product/guide) the page provides translated paths
- * through <AlternateLinksProvider>. Choosing a locale sets the NEXT_LOCALE cookie (middleware).
+ * A locale change replaces the whole [locale] layout, header included. After a switch the new
+ * switcher takes the focus back and loads the other languages right away: somebody who switched
+ * once often switches again.
+ */
+let switched = false;
+
+/**
+ * Language menu. Keeps the current page (see useLocaleSwitch). The other languages are loaded
+ * when the visitor points at, focuses or opens the menu, so the choice itself is instant.
  *
  * Keyboard: Enter/Space/ArrowDown open, arrows move, Esc closes and returns focus, Tab closes.
  */
 export function LanguageSwitcher({ className }: { className?: string }) {
   const t = useTranslations();
   const locale = useLocale();
-  const pathname = usePathname();
-  const params = useParams();
-  const alternates = useAlternateLinks();
+  const { hrefFor, prefetch, onSwitchClick } = useLocaleSwitch();
   const [open, setOpen] = React.useState(false);
   const buttonRef = React.useRef<HTMLButtonElement>(null);
   const menuRef = React.useRef<HTMLDivElement>(null);
@@ -47,14 +48,21 @@ export function LanguageSwitcher({ className }: { className?: string }) {
     }
   }, [open]);
 
+  React.useEffect(() => {
+    if (!switched) return;
+    switched = false;
+    buttonRef.current?.focus({ preventScroll: true });
+    prefetch();
+  }, [prefetch]);
+
   const close = (returnFocus = true) => {
     setOpen(false);
     if (returnFocus) buttonRef.current?.focus();
   };
 
-  const onChoose = () => {
-    markLocaleChosen();
-    close(false);
+  const onChoose = (event: React.MouseEvent<HTMLAnchorElement>, target: Locale) => {
+    switched = onSwitchClick(event, target);
+    close(!switched);
   };
 
   const onMenuKeyDown = (event: React.KeyboardEvent<HTMLDivElement>) => {
@@ -91,7 +99,12 @@ export function LanguageSwitcher({ className }: { className?: string }) {
         aria-expanded={open}
         aria-controls={menuId}
         aria-label={`${t('nav.language')}: ${t(`locales.${locale}`)}`}
-        onClick={() => setOpen((v) => !v)}
+        onPointerEnter={() => prefetch()}
+        onFocus={() => prefetch()}
+        onClick={() => {
+          prefetch();
+          setOpen((v) => !v);
+        }}
         onKeyDown={(event) => {
           if (event.key === 'ArrowDown') {
             event.preventDefault();
@@ -119,7 +132,7 @@ export function LanguageSwitcher({ className }: { className?: string }) {
         >
           {routing.locales.map((target: Locale) => {
             const isCurrent = target === locale;
-            const alternate = alternates?.[target];
+            const href = hrefFor(target);
             const item = (
               <>
                 <span className="w-4">
@@ -133,52 +146,33 @@ export function LanguageSwitcher({ className }: { className?: string }) {
             );
             const itemClass =
               'flex w-full items-center gap-2 rounded px-2 py-2 text-left text-base no-underline hover:bg-surface aria-checked:font-semibold';
-            // Entity pages: an explicit path per locale (may be missing when untranslated).
-            if (alternates) {
-              if (!alternate) {
-                return (
-                  <span
-                    key={target}
-                    role="menuitemradio"
-                    aria-checked={isCurrent}
-                    aria-disabled="true"
-                    className={cn(itemClass, 'text-steel')}
-                  >
-                    {item}
-                  </span>
-                );
-              }
+            // An entity without a translation has no page in that language.
+            if (!href) {
               return (
-                <a
+                <span
                   key={target}
                   role="menuitemradio"
                   aria-checked={isCurrent}
-                  href={alternate}
-                  hrefLang={target}
-                  className={itemClass}
-                  tabIndex={-1}
-                  onClick={onChoose}
+                  aria-disabled="true"
+                  className={cn(itemClass, 'text-steel')}
                 >
                   {item}
-                </a>
+                </span>
               );
             }
             return (
-              <Link
+              <a
                 key={target}
                 role="menuitemradio"
                 aria-checked={isCurrent}
-                // Static routes: next-intl maps the internal pathname + params to the target locale.
-                // @ts-expect-error -- TypeScript validates pathname/params pairs statically; for the *current* route they always match (pattern from next-intl docs).
-                href={{ pathname, params }}
-                locale={target}
+                href={href}
                 hrefLang={target}
                 className={itemClass}
                 tabIndex={-1}
-                onClick={onChoose}
+                onClick={(event) => onChoose(event, target)}
               >
                 {item}
-              </Link>
+              </a>
             );
           })}
         </div>

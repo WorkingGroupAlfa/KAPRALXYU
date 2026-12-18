@@ -1,5 +1,12 @@
 import { defineRouting } from 'next-intl/routing';
 
+export const localeCookie = {
+  name: 'NEXT_LOCALE',
+  // One year, category NECESSARY (stores an explicit user choice).
+  maxAge: 60 * 60 * 24 * 365,
+  sameSite: 'lax',
+} as const;
+
 /**
  * Locale routing. sk is the default and has no prefix; en/uk are prefixed (German was removed).
  * Static routes have translated slugs here; category/product/guide slugs are resolved from
@@ -13,12 +20,7 @@ export const routing = defineRouting({
   defaultLocale: 'sk',
   localePrefix: 'as-needed',
   localeDetection: false,
-  localeCookie: {
-    name: 'NEXT_LOCALE',
-    // One year, category NECESSARY (stores an explicit user choice).
-    maxAge: 60 * 60 * 24 * 365,
-    sameSite: 'lax',
-  },
+  localeCookie,
   pathnames: {
     '/': '/',
     '/katalog': { sk: '/katalog', en: '/catalogue', uk: '/katalog' },

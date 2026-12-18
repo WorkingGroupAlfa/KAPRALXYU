@@ -6,6 +6,9 @@ import { useTranslations } from 'next-intl';
 import { Link } from '@/i18n/navigation';
 import { cn } from '@/lib/cn';
 
+/** Last count seen in this tab, shown at once when a language switch remounts the header. */
+let knownCount = 0;
+
 /**
  * Cart entry with live count. The count is fetched client-side from /api/cart so that the
  * (static, cached) layout never reads cookies; the endpoint returns 0 without a cart cookie.
@@ -18,7 +21,7 @@ export function CartButton({
   layout?: 'inline' | 'stacked';
 }) {
   const t = useTranslations('nav');
-  const [count, setCount] = React.useState(0);
+  const [count, setCount] = React.useState(knownCount);
 
   React.useEffect(() => {
     let cancelled = false;
@@ -27,6 +30,7 @@ export function CartButton({
         const res = await fetch('/api/cart', { cache: 'no-store' });
         if (!res.ok) return;
         const data = (await res.json()) as { count: number };
+        knownCount = data.count;
         if (!cancelled) setCount(data.count);
       } catch {
         // offline: keep last known count

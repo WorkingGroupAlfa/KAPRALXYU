@@ -25,10 +25,6 @@ import enMessages from '../../../messages/en.json';
 import ukMessages from '../../../messages/uk.json';
 import '../globals.css';
 
-// Render public pages at request time so production builds do not depend on
-// PostgreSQL being continuously reachable during Next.js prerendering.
-export const dynamic = 'force-dynamic';
-
 export function generateStaticParams() {
   return routing.locales.map((locale) => ({ locale }));
 }
@@ -75,7 +71,8 @@ export default async function LocaleLayout({
   // Makes the locale available to next-intl without reading it from request headers.
   setRequestLocale(locale);
 
-  // Policy and company data are cached, but resolved at request time on the demo deployment.
+  // No `dynamic` override here: pages stay static/ISR (the database is embedded in the build), which
+  // keeps the prefetch of the other languages complete and fast.
   const [policyVersion, company] = await Promise.all([getPolicyVersion(), getCompany()]);
   const gtmId = process.env.NEXT_PUBLIC_GTM_ID?.trim() || null;
   const phone = { display: company.phone, href: company.phoneHref };

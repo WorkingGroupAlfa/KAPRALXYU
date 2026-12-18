@@ -3,10 +3,8 @@
 import * as React from 'react';
 import { X } from 'lucide-react';
 import { useLocale } from 'next-intl';
-import { useParams } from 'next/navigation';
-import { Link, usePathname } from '@/i18n/navigation';
 import { routing, type Locale } from '@/i18n/routing';
-import { useAlternateLinks } from './alternate-links';
+import { LOCALE_CHOICE_KEY, markLocaleChosen, useLocaleSwitch } from './use-locale-switch';
 
 /** Banner strings for every locale, passed from the server layout so the offer is shown in the *suggested* language. */
 export type LocaleBannerMessages = Record<
@@ -14,22 +12,12 @@ export type LocaleBannerMessages = Record<
   { title: string; switch: string; dismiss: string; region: string }
 >;
 
-/** Set once the visitor has expressed a preference (switched language or dismissed the offer). */
-export const LOCALE_CHOICE_KEY = 'terra.locale.chosen';
-
-export function markLocaleChosen(): void {
-  try {
-    localStorage.setItem(LOCALE_CHOICE_KEY, '1');
-  } catch {
-    // Storage may be unavailable (private mode); the banner simply shows again next time.
-  }
-}
-
 /**
  * Non-blocking language suggestion. We never redirect on Accept-Language (bad for SEO and
  * annoying); instead, when the browser language differs from the page locale and the visitor has
  * not expressed a preference yet, we offer a switch. The preference marker lives in localStorage
- * (strictly necessary, no third party); the NEXT_LOCALE cookie itself is set by the middleware.
+ * (strictly necessary, no third party); the NEXT_LOCALE cookie itself is set by
+ * useLocaleSwitch or, on document requests, by the middleware.
  */
 export function LocaleSuggestBanner({
   messages,
@@ -39,9 +27,7 @@ export function LocaleSuggestBanner({
   languageNames: Record<Locale, string>;
 }) {
   const locale = useLocale();
-  const pathname = usePathname();
-  const params = useParams();
-  const alternates = useAlternateLinks();
+  const { hrefFor, prefetch, onSwitchClick } = useLocaleSwitch();
   const [suggested, setSuggested] = React.useState<Locale | null>(null);
 
   React.useEffect(() => {
@@ -56,8 +42,12 @@ export function LocaleSuggestBanner({
     if (preferred && preferred !== locale) setSuggested(preferred);
   }, [locale]);
 
-  if (!suggested) return null;
-  if (alternates && !alternates[suggested]) return null;
+  React.useEffect(() => {
+    if (suggested) prefetch([suggested]);
+  }, [suggested, prefetch]);
+
+  const href = suggested ? hrefFor(suggested) : null;
+  if (!suggested || !href) return null;
 
   const language = languageNames[suggested];
   const m = messages[suggested];
@@ -80,27 +70,14 @@ export function LocaleSuggestBanner({
     >
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2 px-4 py-2 text-sm">
         <p className="w-full min-w-0 sm:w-auto">{t('title')}</p>
-        {alternates?.[suggested] ? (
-          <a
-            href={alternates[suggested]}
-            hrefLang={suggested}
-            className={linkClass}
-            onClick={markLocaleChosen}
-          >
-            {t('switch')}
-          </a>
-        ) : (
-          <Link
-            // @ts-expect-error -- pathname/params always match for the current route (next-intl pattern).
-            href={{ pathname, params }}
-            locale={suggested}
-            hrefLang={suggested}
-            className={linkClass}
-            onClick={markLocaleChosen}
-          >
-            {t('switch')}
-          </Link>
-        )}
+        <a
+          href={href}
+          hrefLang={suggested}
+          className={linkClass}
+          onClick={(event) => onSwitchClick(event, suggested)}
+        >
+          {t('switch')}
+        </a>
         <button
           type="button"
           onClick={dismiss}

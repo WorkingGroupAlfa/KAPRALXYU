@@ -30,12 +30,17 @@ function readMode(): PriceMode {
   return document.cookie.includes(`${PRICE_MODE_COOKIE}=net`) ? 'net' : 'gross';
 }
 
+/** Mode already read in this tab: no gross → net jump when a language switch remounts the layout. */
+let known: PriceMode = 'gross';
+
 export function PriceModeProvider({ children }: { children: React.ReactNode }) {
-  const [mode, setModeState] = React.useState<PriceMode>('gross');
+  const [mode, setModeState] = React.useState<PriceMode>(known);
   React.useEffect(() => {
-    setModeState(readMode());
+    known = readMode();
+    setModeState(known);
   }, []);
   const setMode = React.useCallback((m: PriceMode) => {
+    known = m;
     setModeState(m);
     const secure = location.protocol === 'https:' ? '; Secure' : '';
     document.cookie = `${PRICE_MODE_COOKIE}=${m}; Max-Age=${365 * 86400}; Path=/; SameSite=Lax${secure}`;
