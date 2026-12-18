@@ -4,12 +4,14 @@ Dev tooling only — not part of the runtime. Requires: pip install fonttools br
 """
 import os, re, subprocess, sys, tempfile, urllib.request
 
+from fontTools.ttLib import TTFont
+
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, 'apps', 'web', 'src', 'fonts')
 # Latin, Latin-1, Latin Extended-A (sk/cs/de/hu/pl), carons/accents, punctuation, €, sub/superscripts, arrows, math.
 LATIN = (
-    'U+0020-007E,U+00A0-00FF,U+0100-017F,U+02C6,U+02C7,U+02D8-02DD,U+2013-2014,U+2018-201A,U+201C-201E,'
-    'U+2020-2022,U+2026,U+2030,U+2039-203A,U+2044,U+2074,U+2080-2089,U+20AC,U+2113,U+2116,U+2122,U+2126,'
+    'U+0020-007E,U+00A0-00FF,U+0100-017F,U+02C6,U+02C7,U+02D8-02DD,U+2009,U+2010-2011,U+2013-2014,U+2018-201A,U+201C-201E,'
+    'U+2020-2022,U+2026,U+202F,U+2030,U+2039-203A,U+2044,U+2074,U+2080-2089,U+20AC,U+2113,U+2116,U+2122,U+2126,'
     'U+2190-2199,U+2212,U+2215,U+2248,U+2260,U+2264-2265,U+FB01-FB02'
 )
 # Ukrainian (plus the rest of the basic block, which names may contain) and ₴.
@@ -27,6 +29,19 @@ FONTS = [
     ('source-sans-3-600-cyrillic', 'Source+Sans+3:wght@600', CYRILLIC),
 ]
 
+# Non-breaking forms drawn with the glyph of their plain form when a font lacks them (Libre Franklin does),
+# otherwise one character in a heading would come from a system font.
+ALIASES = {0x2011: 0x002D, 0x202F: 0x00A0}
+
+def add_aliases(path: str) -> None:
+    font = TTFont(path)
+    for table in font['cmap'].tables:
+        if table.isUnicode():
+            for missing, plain in ALIASES.items():
+                if missing not in table.cmap and plain in table.cmap:
+                    table.cmap[missing] = table.cmap[plain]
+    font.save(path)
+
 def css(url: str) -> str:
     req = urllib.request.Request(url, headers={'User-Agent': 'Mozilla/5.0'})  # bare UA → full TTF
     return urllib.request.urlopen(req).read().decode()
@@ -40,6 +55,8 @@ def main() -> None:
                 sys.exit(f'no TTF for {family}')
             ttf = os.path.join(tmp, f'{name}.ttf')
             open(ttf, 'wb').write(urllib.request.urlopen(urls[0]).read())
+            if unicodes == LATIN:
+                add_aliases(ttf)
             out = os.path.join(OUT, f'{name}.woff2')
             subprocess.run(['pyftsubset', ttf, f'--unicodes={unicodes}', '--flavor=woff2', '--layout-features=*',
                             '--no-hinting', '--desubroutinize', f'--output-file={out}'], check=True)
