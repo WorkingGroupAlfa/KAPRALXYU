@@ -124,5 +124,7 @@ export interface SeedProduct {
       image?: { src: string; mimeType: string; width: number; height: number; sizeBytes: number };
     };
     gallery?: number;
+    /** Further real views of the product, after the main image. */
+    galleryImages?: Array<{ src: string; mimeType: string; width: number; height: number; sizeBytes: number }>;
   };
 }

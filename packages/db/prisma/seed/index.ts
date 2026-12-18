@@ -345,6 +345,25 @@ async function seedProduct(
     });
   }
 
+  for (const [i, view] of (p.media.galleryImages ?? []).entries()) {
+    const mediaId = await upsertMedia(`${view.src}#${skuKey}`, {
+      mimeType: view.mimeType,
+      width: view.width,
+      height: view.height,
+      blurDataUrl: null,
+      altSk: `${p.translations.sk.name} — pohľad ${i + 2}`,
+      altEn: `${p.translations.en.name} — view ${i + 2}`,
+      altDe: `${p.translations.de.name} — Ansicht ${i + 2}`,
+      altUk: `${p.translations.uk.name} — вигляд ${i + 2}`,
+      sizeBytes: view.sizeBytes,
+    });
+    await prisma.productMedia.upsert({
+      where: { productId_mediaId: { productId: product.id, mediaId } },
+      create: { productId: product.id, mediaId, kind: 'GALLERY', sortOrder: i + 1 },
+      update: { kind: 'GALLERY', sortOrder: i + 1 },
+    });
+  }
+
   // Compliance documents (energy label, product fiche, DoC, manual) — placeholder PDFs per locale.
   for (const kind of p.documents ?? []) {
     for (const l of LOCALES) {

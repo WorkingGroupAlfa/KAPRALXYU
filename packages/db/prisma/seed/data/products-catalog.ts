@@ -10,6 +10,7 @@ import {
   UNIT_TYPES,
   VAT_RATE,
 } from './catalog-source.js';
+import { CATALOG_IMAGES } from './catalog-images.js';
 
 /**
  * Daikin & Samsung products from the supplier catalogue «Katalóg produktov 2026» (Comklima).
@@ -92,55 +93,32 @@ const systems = SYSTEMS as unknown as Record<string, Label>;
 const accessoryTypes = ACCESSORY_TYPES as unknown as Record<string, Label>;
 const notes = NOTES as unknown as Record<string, Label>;
 
-/** Pixel size of the photos in apps/web/public/catalog (cut out of the supplier PDF). */
-const IMAGE_SIZES: Record<string, [number, number, number]> = {
-  'daikin-comfora': [217, 110, 3704],
-  'daikin-ctxf': [201, 136, 4340],
-  'daikin-emura-black': [196, 118, 3342],
-  'daikin-emura-silver': [200, 120, 4028],
-  'daikin-emura-white': [197, 120, 3036],
-  'daikin-fcag': [195, 121, 5214],
-  'daikin-fdxm': [198, 81, 3854],
-  'daikin-ffa-multi': [156, 132, 7522],
-  'daikin-ffa': [146, 123, 6498],
-  'daikin-gsieka': [112, 150, 8210],
-  'daikin-mxf-outdoor': [188, 143, 9126],
-  'daikin-mxm-outdoor': [185, 148, 8192],
-  'daikin-perfera-floor': [162, 130, 3614],
-  'daikin-perfera-wall': [202, 86, 2400],
-  'daikin-sensira': [190, 107, 3746],
-  'daikin-stylish-black': [231, 105, 3510],
-  'daikin-stylish-blue-fabric': [151, 76, 3184],
-  'daikin-stylish-dark-leather': [157, 78, 2324],
-  'daikin-stylish-dark-wood': [153, 76, 3148],
-  'daikin-stylish-grey-fabric': [150, 76, 2792],
-  'daikin-stylish-light-wood': [152, 75, 2530],
-  'daikin-stylish-silver': [225, 109, 3580],
-  'daikin-stylish-white': [213, 103, 2798],
-  'daikin-ururu-sarara': [226, 99, 4136],
-  'daikin-vam': [212, 93, 4502],
-  'samsung-ar30': [245, 91, 3278],
-  'samsung-ar35': [269, 81, 2148],
-  'samsung-avant-s2-black': [228, 80, 1656],
-  'samsung-avant-s2-white': [222, 75, 1480],
-  'samsung-comfort-s2-eco': [280, 96, 1804],
-  'samsung-comfort-s2': [225, 77, 1336],
-  'samsung-elite-s2': [224, 76, 1284],
-  'samsung-mini-1way': [202, 119, 4694],
-  'samsung-mini-4way-multi': [136, 136, 6648],
-  'samsung-mini-4way': [115, 115, 4634],
-  'samsung-nasa-outdoor': [206, 136, 9554],
-  'samsung-premiere-black': [215, 74, 886],
-  'samsung-premiere-white': [215, 73, 874],
-};
+type CatalogImage = NonNullable<SeedProduct['media']['main']['image']>;
 
-/** `/products/x.webp` (landing path) → public `/catalog/x.webp` media for the seed. */
-function imageOf(path: string | undefined): SeedProduct['media']['main']['image'] {
-  if (!path) return undefined;
+/** All views of a photo set (main first), from the generated catalog-images.ts. */
+function viewsOf(name: string): CatalogImage[] {
+  return (CATALOG_IMAGES[name] ?? []).map(([width, height, sizeBytes], i) => ({
+    src: `/catalog/products/${name}-${i + 1}.webp`,
+    mimeType: 'image/webp',
+    width,
+    height,
+    sizeBytes,
+  }));
+}
+
+/** Sizes whose casing differs from the rest of their series and that have their own packshots. */
+const SIZE_PHOTOS: Array<[RegExp, string]> = [
+  [/^FTXM(60|71)A/, 'daikin-perfera-wall-60-71'],
+  [/^3MXF/, 'daikin-mxf-outdoor-3'],
+];
+
+/** `/products/x.webp` (landing path) → photo set `x`. */
+function imagesOf(path: string | undefined): CatalogImage[] {
+  if (!path) return [];
   const name = path.replace(/^.*\//, '').replace(/\.webp$/, '');
-  const size = IMAGE_SIZES[name];
-  if (!size) throw new Error(`catalog image ${name} has no size entry`);
-  return { src: `/catalog/${name}.webp`, mimeType: 'image/webp', width: size[0], height: size[1], sizeBytes: size[2] };
+  const views = viewsOf(name);
+  if (!views.length) throw new Error(`catalog photo set ${name} is missing`);
+  return views;
 }
 
 const cents = (eur: number) => Math.round(eur * 100);
@@ -258,7 +236,10 @@ function unitProduct(s: Series, u: Unit, accessorySkus: string[]): SeedProduct {
   const systemLabel = pick(systems[s.system] as Label);
   const isAc = s.system !== 'ventilation';
   const isHeater = s.type === 'heater';
-  const image = imageOf((u.finish && s.finishImages?.[u.finish]) || s.image);
+  const bySize = SIZE_PHOTOS.find(([re]) => re.test(u.model))?.[1];
+  const images = bySize
+    ? viewsOf(bySize)
+    : imagesOf((u.finish && s.finishImages?.[u.finish]) || s.image);
   const hasWifi = (s.features ?? []).some((f) => ['wifiIncluded', 'wifiBuiltIn', 'smartThings'].includes(f));
 
   const translations = {} as SeedProduct['translations'];
@@ -381,8 +362,9 @@ function unitProduct(s: Series, u: Unit, accessorySkus: string[]): SeedProduct {
           de: translations.en.name,
           uk: translations.uk.name,
         },
-        image,
+        image: images[0],
       },
+      galleryImages: images.slice(1),
     },
   };
 }
@@ -450,6 +432,8 @@ function accessoryProducts(): { products: SeedProduct[]; skuByKey: Map<string, s
       media: {
         main: {
           alt: { sk: translations.sk.name, en: translations.en.name, de: translations.en.name, uk: translations.uk.name },
+          // No photo set → the schematic placeholder.
+          image: viewsOf(`acc-${slugify(a.model)}`)[0],
         },
       },
     });
