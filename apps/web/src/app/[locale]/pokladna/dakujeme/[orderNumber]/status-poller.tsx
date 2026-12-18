@@ -54,7 +54,7 @@ export function StatusPoller({ orderNumber, token }: { orderNumber: string; toke
     <p
       role="status"
       aria-live="polite"
-      className="mt-4 rounded border border-border bg-surface p-4 text-sm"
+      className="mt-4 rounded border border-border bg-panel p-4 text-sm"
     >
       {state === 'checking' ? t('polling') : state === 'failed' ? t('failed') : t('timeout')}
     </p>

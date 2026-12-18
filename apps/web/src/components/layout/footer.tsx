@@ -26,7 +26,7 @@ export async function Footer() {
   ] as const;
 
   return (
-    <footer className="mt-auto border-t border-border bg-surface pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0">
+    <footer className="mt-auto border-t border-border bg-panel pb-[calc(3.5rem+env(safe-area-inset-bottom))] md:pb-0">
       <div className="container-content grid gap-10 py-12 md:grid-cols-12 md:gap-6 md:py-14">
         <div className="md:col-span-4">
           <Logo siteName={t('common.siteName')} />

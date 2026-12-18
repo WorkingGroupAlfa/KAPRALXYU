@@ -132,7 +132,7 @@ export function StripePayment({
   };
 
   return (
-    <div className="rounded border border-border p-5">
+    <div className="rounded border border-border bg-paper p-5">
       <div ref={mountRef} className="min-h-[220px]" aria-busy={!ready} />
       {!ready && !error ? <p className="text-sm text-steel">{t('loading')}</p> : null}
       {error ? (

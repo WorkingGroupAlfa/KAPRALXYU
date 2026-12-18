@@ -285,7 +285,7 @@ export function CheckoutForm({
       </nav>
 
       {/* Mobile summary */}
-      <details className="rounded border border-border lg:hidden">
+      <details className="rounded border border-border bg-paper lg:hidden">
         <summary className="flex cursor-pointer list-none items-center justify-between px-4 py-3 font-semibold [&::-webkit-details-marker]:hidden">
           <span>{t('summary.title')}</span>
           <span className="flex items-center gap-2">
@@ -348,7 +348,7 @@ export function CheckoutForm({
             <span className="font-semibold">{t('b2b.toggle')}</span>
           </label>
           {isBusiness ? (
-            <div className="mt-3 grid gap-4 rounded border border-border bg-surface p-4 md:grid-cols-2">
+            <div className="mt-3 grid gap-4 rounded border border-border bg-panel p-4 md:grid-cols-2">
               <Field label={t('b2b.ico')} required error={err('ico')} className="md:col-span-1">
                 <div className="flex gap-2">
                   <Input inputMode="numeric" data placeholder="12345678" {...register('ico')} />
@@ -453,7 +453,7 @@ export function CheckoutForm({
                 <label
                   key={o.key}
                   className={cn(
-                    'flex cursor-pointer items-start gap-3 rounded border p-4',
+                    'flex cursor-pointer items-start gap-3 rounded border bg-paper p-4',
                     shippingMethodKey === o.key
                       ? 'border-ink'
                       : 'border-border hover:border-border-strong',
@@ -509,7 +509,7 @@ export function CheckoutForm({
             <span>{t('billing.same')}</span>
           </label>
           {!billingSame ? (
-            <div className="mt-3 grid gap-4 rounded border border-border p-4 md:grid-cols-6">
+            <div className="mt-3 grid gap-4 rounded border border-border bg-paper p-4 md:grid-cols-6">
               <Field
                 label={t('fields.firstName')}
                 required
@@ -570,7 +570,7 @@ export function CheckoutForm({
               <span className="text-steel">{sectionNumber('installation')}.</span>
               {t('steps.installation')}
             </h2>
-            <div className="mt-4 rounded border border-border bg-surface p-4 text-sm">
+            <div className="mt-4 rounded border border-border bg-panel p-4 text-sm">
               <p>{t('fgas.notice')}</p>
             </div>
             <fieldset className="mt-4">
@@ -578,7 +578,7 @@ export function CheckoutForm({
               <div className="flex flex-col gap-2">
                 <label
                   className={cn(
-                    'flex cursor-pointer items-start gap-3 rounded border p-4',
+                    'flex cursor-pointer items-start gap-3 rounded border bg-paper p-4',
                     installChoice === 'OUR_INSTALLATION'
                       ? 'border-ink'
                       : 'border-border hover:border-border-strong',
@@ -603,7 +603,7 @@ export function CheckoutForm({
                   </span>
                 </label>
                 {ourInstallation ? (
-                  <div className="ml-7 grid gap-4 rounded border border-border p-4 sm:grid-cols-3">
+                  <div className="ml-7 grid gap-4 rounded border border-border bg-paper p-4 sm:grid-cols-3">
                     <Field label={ti('pipeLength')}>
                       <Select
                         options={PIPE_LENGTHS_M.map((m) => ({ value: String(m), label: `${m} m` }))}
@@ -645,7 +645,7 @@ export function CheckoutForm({
 
                 <label
                   className={cn(
-                    'flex cursor-pointer items-start gap-3 rounded border p-4',
+                    'flex cursor-pointer items-start gap-3 rounded border bg-paper p-4',
                     installChoice === 'OWN_CERTIFIED_INSTALLER'
                       ? 'border-ink'
                       : 'border-border hover:border-border-strong',
@@ -680,7 +680,7 @@ export function CheckoutForm({
 
                 <label
                   className={cn(
-                    'flex items-start gap-3 rounded border p-4',
+                    'flex items-start gap-3 rounded border bg-paper p-4',
                     !isBusiness ? 'cursor-not-allowed opacity-60' : 'cursor-pointer',
                     installChoice === 'CERTIFIED_BUSINESS'
                       ? 'border-ink'
@@ -739,7 +739,7 @@ export function CheckoutForm({
                 <label
                   key={p.provider}
                   className={cn(
-                    'flex items-start gap-3 rounded border p-4',
+                    'flex items-start gap-3 rounded border bg-paper p-4',
                     !p.available ? 'cursor-not-allowed opacity-60' : 'cursor-pointer',
                     paymentProvider === p.provider
                       ? 'border-ink'
@@ -826,7 +826,7 @@ export function CheckoutForm({
               </p>
             ) : null}
             {ourInstallation ? (
-              <p className="rounded border border-border bg-surface p-3 text-sm">
+              <p className="rounded border border-border bg-panel p-3 text-sm">
                 {t('terms.serviceStart')}
               </p>
             ) : null}
@@ -868,7 +868,7 @@ export function CheckoutForm({
 
       {/* Desktop summary */}
       <aside className="hidden lg:col-span-5 lg:block" aria-label={t('summary.title')}>
-        <div className="sticky top-24 rounded border border-border p-6">
+        <div className="sticky top-24 rounded border border-border bg-paper p-6">
           <h2 className="text-lg">{t('summary.title')}</h2>
           <div className="mt-4">
             <Summary />

@@ -48,7 +48,7 @@ export function DataRequestForm() {
   return (
     <form
       noValidate
-      className="mt-4 grid max-w-xl gap-4 rounded border border-border p-5"
+      className="mt-4 grid max-w-xl gap-4 rounded border border-border bg-paper p-5"
       onSubmit={form.handleSubmit((values) =>
         startTransition(async () => {
           const r = await submitDataRequest({

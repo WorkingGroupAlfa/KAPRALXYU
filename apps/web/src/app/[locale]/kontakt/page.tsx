@@ -123,7 +123,7 @@ export default async function ContactPage({ params }: Props) {
           ) : null}
         </div>
         <div className="lg:col-span-5 lg:col-start-8">
-          <div className="rounded border border-border p-4 sm:p-6">
+          <div className="rounded border border-border bg-paper p-4 sm:p-6">
             <h2 className="text-xl">{t('callback.title')}</h2>
             <p className="mb-5 mt-1 text-sm text-steel">{t('callback.lead')}</p>
             <CallbackForm />

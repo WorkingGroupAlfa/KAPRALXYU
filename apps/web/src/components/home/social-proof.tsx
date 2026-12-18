@@ -43,7 +43,7 @@ export async function SocialProof() {
         </ul>
         {FINISHED_WORKS.length > LEAD_WORKS ? (
           <details className="group mt-6 md:mt-8">
-            <summary className="mx-auto flex h-12 w-fit cursor-pointer list-none items-center gap-2 rounded border border-border-strong px-5 font-semibold hover:border-ink [&::-webkit-details-marker]:hidden">
+            <summary className="mx-auto flex h-12 w-fit cursor-pointer list-none items-center gap-2 rounded border border-border-strong bg-paper px-5 font-semibold hover:border-ink [&::-webkit-details-marker]:hidden">
               <span className="group-open:hidden">
                 {t('more', { count: FINISHED_WORKS.length - LEAD_WORKS })}
               </span>
@@ -94,7 +94,7 @@ export async function SocialProof() {
             ? reviews.map((r) => (
                 <li
                   key={`${r.author}-${r.date}`}
-                  className="flex flex-col rounded border border-border p-5 md:p-6"
+                  className="flex flex-col rounded border border-border bg-paper p-5 md:p-6"
                 >
                   <Stars value={r.rating} label={t('stars', { value: r.rating })} />
                   <blockquote lang={r.lang} className="mt-4 line-clamp-6">

@@ -102,7 +102,10 @@ export default async function ThankYouPage({ params, searchParams }: Props) {
         )}
 
         {order.paymentProvider === 'bank_transfer' && awaiting && bank ? (
-          <section className="mt-8 rounded border border-border p-5" aria-labelledby="bank-title">
+          <section
+            className="mt-8 rounded border border-border bg-paper p-5"
+            aria-labelledby="bank-title"
+          >
             <h2 id="bank-title" className="text-xl">
               {t('bank.title')}
             </h2>
@@ -145,13 +148,13 @@ export default async function ThankYouPage({ params, searchParams }: Props) {
         ) : null}
 
         {order.paymentProvider === 'cod' ? (
-          <p className="mt-6 w-full max-w-none rounded border border-border bg-surface p-4 text-sm">
+          <p className="mt-6 w-full max-w-none rounded border border-border bg-panel p-4 text-sm">
             {t('cod', { amount: money(order.totalCents) })}
           </p>
         ) : null}
 
         {order.invoiceNumber ? (
-          <p className="mt-6 w-full max-w-none rounded border border-border bg-surface p-4 text-sm">
+          <p className="mt-6 w-full max-w-none rounded border border-border bg-panel p-4 text-sm">
             {t('invoice.issued', { number: order.invoiceNumber })}{' '}
             <a
               href={`/api/orders/${order.orderNumber}/invoice?t=${encodeURIComponent(token ?? '')}`}
@@ -163,7 +166,7 @@ export default async function ThankYouPage({ params, searchParams }: Props) {
         ) : null}
 
         {order.installChoice ? (
-          <p className="mt-6 w-full max-w-none rounded border border-border bg-surface p-4 text-sm">
+          <p className="mt-6 w-full max-w-none rounded border border-border bg-panel p-4 text-sm">
             {order.installChoice === 'OUR_INSTALLATION'
               ? t('install.OUR_INSTALLATION')
               : order.installChoice === 'OWN_CERTIFIED_INSTALLER'

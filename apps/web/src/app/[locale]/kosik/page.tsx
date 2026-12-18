@@ -46,7 +46,7 @@ export default async function CartPage({ params }: Props) {
     return (
       <div className="container-content page-gap">
         <h1>{t('title')}</h1>
-        <div className="mt-6 max-w-[40rem] rounded border border-border p-6">
+        <div className="mt-6 max-w-[40rem] rounded border border-border bg-paper p-6">
           <p className="font-semibold">{t('empty.title')}</p>
           <p className="mt-2 text-steel">{t('empty.body')}</p>
           <ButtonLink href="/katalog" className="mt-5">
@@ -129,7 +129,7 @@ export default async function CartPage({ params }: Props) {
         </div>
 
         <aside className="lg:col-span-4" aria-label={t('summary')}>
-          <div className="rounded border border-border p-4 sm:p-6 lg:sticky lg:top-24">
+          <div className="rounded border border-border bg-paper p-4 sm:p-6 lg:sticky lg:top-24">
             <h2 className="text-lg">{t('summary')}</h2>
             <dl className="mt-4 flex flex-col gap-2 text-sm">
               <div className="flex justify-between">

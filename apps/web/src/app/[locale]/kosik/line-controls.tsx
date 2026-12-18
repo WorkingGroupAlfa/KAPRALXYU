@@ -45,7 +45,7 @@ export function CartLineControls({
   };
 
   const btn =
-    'inline-flex size-10 items-center justify-center rounded border border-border-strong hover:border-ink disabled:opacity-40';
+    'inline-flex size-10 items-center justify-center rounded border border-border-strong bg-paper hover:border-ink disabled:opacity-40';
   return (
     <div className="flex items-center gap-3">
       {!isService ? (

@@ -213,7 +213,7 @@ export default async function ProductPage({ params }: Props) {
             {unitKind === 'set' ? (
               <p className="-mt-3 font-semibold">{t('product.kind.setLong')}</p>
             ) : unitKind ? (
-              <div className="rounded border border-border-strong bg-surface p-4">
+              <div className="rounded border border-border-strong bg-panel p-4">
                 <p className="font-semibold">{t(`product.kind.${unitKind}`)}</p>
                 <p className="mt-1 text-sm">
                   {t(`product.kind.${unitKind}Note`, { brand: product.brandName ?? '' })}
@@ -277,7 +277,7 @@ export default async function ProductPage({ params }: Props) {
 
             {soldOut ? (
               <section
-                className="rounded border border-border bg-surface p-4"
+                className="rounded border border-border bg-panel p-4"
                 aria-labelledby="notify-title"
               >
                 <h2 id="notify-title" className="text-lg">
@@ -325,7 +325,7 @@ export default async function ProductPage({ params }: Props) {
 
         {/* TEMPERATURE AXIS */}
         {product.operatingTempMinC !== null && product.operatingTempMaxC !== null ? (
-          <section className="mt-12 max-w-[46rem] rounded border border-border p-5">
+          <section className="mt-12 max-w-[46rem] rounded border border-border bg-paper p-5">
             <TempAxisRange
               minC={product.operatingTempMinC}
               maxC={product.operatingTempMaxC}

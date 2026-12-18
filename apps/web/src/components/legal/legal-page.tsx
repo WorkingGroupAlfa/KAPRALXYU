@@ -111,7 +111,7 @@ export async function LegalPage({ pageKey, locale }: { pageKey: LegalKey; locale
         </div>
         <div className="lg:sticky lg:top-24 lg:self-start">
           {toc.length > 1 ? (
-            <nav aria-label={t('toc')} className="rounded border border-border p-4">
+            <nav aria-label={t('toc')} className="rounded border border-border bg-paper p-4">
               <h2 className="text-sm font-semibold">{t('toc')}</h2>
               <ol className="mt-2 flex flex-col gap-1.5 text-sm">
                 {toc.map((item) => (
@@ -127,7 +127,7 @@ export async function LegalPage({ pageKey, locale }: { pageKey: LegalKey; locale
               </ol>
             </nav>
           ) : null}
-          <div className="mt-4 rounded border border-border p-4">
+          <div className="mt-4 rounded border border-border bg-paper p-4">
             <h2 className="text-sm font-semibold">{t('otherDocuments')}</h2>
             <ul className="mt-2 flex flex-col gap-1.5 text-sm">
               {otherKeys.map((k) => (
@@ -311,7 +311,7 @@ async function WithdrawalForm({ locale }: { locale: AppLocale }) {
   const [t, company] = await Promise.all([getTranslations('legal.withdrawalForm'), getCompany()]);
   const f = WITHDRAWAL_FORM_TEXT[locale];
   return (
-    <div className="mt-4 rounded border border-border bg-surface p-5">
+    <div className="mt-4 rounded border border-border bg-panel p-5">
       <p className="text-sm font-semibold uppercase tracking-wide">{f.heading}</p>
       <p className="mt-1 text-sm text-steel">{f.hint}</p>
       <p className="mt-3">

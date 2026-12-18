@@ -32,7 +32,7 @@ export async function Banners({
             key={b.id}
             aria-label={b.title}
             data-banner={b.key}
-            className="flex flex-col gap-2 rounded border border-border bg-surface px-4 py-3 text-sm md:flex-row md:items-center md:gap-4"
+            className="flex flex-col gap-2 rounded border border-border bg-panel px-4 py-3 text-sm md:flex-row md:items-center md:gap-4"
           >
             <Megaphone
               className="size-4 shrink-0 text-frost"

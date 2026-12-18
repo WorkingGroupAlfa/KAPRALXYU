@@ -196,7 +196,7 @@ export default async function HomePage({ params }: Props) {
       </section>
 
       {/* SERVICES */}
-      <section className="section-gap border-b border-border bg-surface">
+      <section className="section-gap border-b border-border bg-panel">
         <div className="container-content">
           <h2>{t('services.title')}</h2>
           <p className="mt-3 text-steel">{t('services.lead')}</p>
@@ -265,7 +265,7 @@ export default async function HomePage({ params }: Props) {
                 <li key={g.id}>
                   <a
                     href={g.href}
-                    className="flex h-full flex-col gap-3 rounded border border-border p-5 no-underline transition-colors hover:border-ink"
+                    className="flex h-full flex-col gap-3 rounded border border-border bg-paper p-5 no-underline transition-colors hover:border-ink"
                   >
                     <span className="font-display text-lg font-semibold leading-snug">
                       {g.title}

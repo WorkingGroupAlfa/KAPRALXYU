@@ -30,7 +30,7 @@ export function Pagination({
         <a
           href={hrefFor(page - 1)}
           rel="prev"
-          className={cn(linkClass, 'border-border-strong hover:border-ink')}
+          className={cn(linkClass, 'border-border-strong bg-paper hover:border-ink')}
           aria-label={t('previous')}
         >
           <ChevronLeft className="size-4" aria-hidden="true" strokeWidth={1.5} />
@@ -50,7 +50,7 @@ export function Pagination({
               linkClass,
               item === page
                 ? 'border-ink bg-ink text-paper'
-                : 'border-border-strong hover:border-ink',
+                : 'border-border-strong bg-paper hover:border-ink',
             )}
           >
             {item}
@@ -61,7 +61,7 @@ export function Pagination({
         <a
           href={hrefFor(page + 1)}
           rel="next"
-          className={cn(linkClass, 'border-border-strong hover:border-ink')}
+          className={cn(linkClass, 'border-border-strong bg-paper hover:border-ink')}
           aria-label={t('next')}
         >
           <ChevronRight className="size-4" aria-hidden="true" strokeWidth={1.5} />

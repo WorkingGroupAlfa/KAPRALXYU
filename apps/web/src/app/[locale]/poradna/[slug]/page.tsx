@@ -100,7 +100,7 @@ export default async function GuidePage({ params }: Props) {
           </div>
           {relatedHref && related ? (
             <aside className="mt-10 lg:col-span-4 lg:mt-0">
-              <div className="rounded bg-surface p-5 lg:sticky lg:top-24">
+              <div className="rounded bg-panel p-5 lg:sticky lg:top-24">
                 <p className="eyebrow">{t('relatedCategory')}</p>
                 <a
                   href={relatedHref}
@@ -133,7 +133,7 @@ export default async function GuidePage({ params }: Props) {
                 <li key={g.id}>
                   <a
                     href={g.href}
-                    className="flex h-full items-center justify-between gap-3 rounded border border-border p-4 font-semibold no-underline transition-colors hover:border-ink"
+                    className="flex h-full items-center justify-between gap-3 rounded border border-border bg-paper p-4 font-semibold no-underline transition-colors hover:border-ink"
                   >
                     {g.title}
                     <ArrowRight className="size-4 shrink-0" aria-hidden="true" strokeWidth={1.5} />

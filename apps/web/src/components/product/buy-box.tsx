@@ -128,7 +128,7 @@ export function BuyBox({
               <label
                 key={v.id}
                 className={cn(
-                  'flex min-h-10 cursor-pointer items-center gap-2 rounded border px-3 text-sm',
+                  'flex min-h-10 cursor-pointer items-center gap-2 rounded border bg-paper px-3 text-sm',
                   v.id === variant.id ? 'border-ink' : 'border-border-strong hover:border-ink',
                 )}
               >
@@ -207,7 +207,7 @@ export function BuyBox({
       {canInstall && panelOpen ? (
         <section
           id={panelId}
-          className="rounded border border-border bg-surface p-4"
+          className="rounded border border-border bg-panel p-4"
           aria-label={t('product.priceWithInstallation')}
         >
           <div className="grid gap-4 sm:grid-cols-3">

@@ -38,7 +38,11 @@ export async function ServiceZoneMap({
   const names = new Intl.DisplayNames([await getLocale()], { type: 'region' });
   return (
     <figure className={className}>
-      <div role="img" aria-label={caption} className="relative overflow-hidden rounded bg-surface">
+      <div
+        role="img"
+        aria-label={caption}
+        className="relative overflow-hidden rounded bg-map-abroad"
+      >
         {/* eslint-disable-next-line @next/next/no-img-element -- static SVG, nothing to optimise */}
         <img
           src="/map-service-zone-sk.svg"

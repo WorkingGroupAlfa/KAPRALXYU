@@ -51,7 +51,7 @@ export function MobileMenu({ siteName, items, phone }: MobileMenuProps) {
         </nav>
         <a
           href={phone.href}
-          className="mt-6 flex min-h-12 items-center gap-3 rounded border border-border px-4 py-3 no-underline"
+          className="mt-6 flex min-h-12 items-center gap-3 rounded border border-border bg-paper px-4 py-3 no-underline"
         >
           <Phone className="size-5 text-steel" aria-hidden="true" strokeWidth={1.5} />
           <span className="flex flex-col">

@@ -112,7 +112,7 @@ export default async function InstallationPage({ params }: Props) {
             </Table>
           </TableScroll>
           <p className="mt-3 text-sm text-steel">{t('pricesNote')}</p>
-          <p className="mt-6 max-w-[46rem] rounded border border-border bg-surface p-5 text-sm">
+          <p className="mt-6 max-w-[46rem] rounded border border-border bg-panel p-5 text-sm">
             {t('fgas')}
           </p>
           <div className="mt-12 max-w-[46rem]">
@@ -120,7 +120,10 @@ export default async function InstallationPage({ params }: Props) {
           </div>
         </div>
         <aside className="min-w-0 lg:col-span-5">
-          <div id="obhliadka" className="scroll-mt-32 rounded border border-border p-4 sm:p-6">
+          <div
+            id="obhliadka"
+            className="scroll-mt-32 rounded border border-border bg-paper p-4 sm:p-6"
+          >
             <h2 className="text-xl">{t('form.title')}</h2>
             <p className="mb-5 mt-1 text-sm text-steel">{t('form.lead')}</p>
             <SiteVisitForm />

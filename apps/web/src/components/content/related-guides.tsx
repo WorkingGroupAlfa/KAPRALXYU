@@ -23,7 +23,7 @@ export async function RelatedGuides({
           <li key={g.id}>
             <a
               href={g.href}
-              className="group flex h-full flex-col rounded border border-border p-5 no-underline transition-colors hover:border-ink"
+              className="group flex h-full flex-col rounded border border-border bg-paper p-5 no-underline transition-colors hover:border-ink"
             >
               <span className="font-display text-lg font-semibold leading-snug group-hover:underline">
                 {g.title}

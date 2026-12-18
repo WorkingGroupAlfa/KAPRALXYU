@@ -49,7 +49,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
                 <a
                   key={`${s.kind}-${s.id}`}
                   href={s.href}
-                  className="inline-flex h-10 items-center gap-2 rounded border border-border-strong px-3 text-sm no-underline hover:border-ink"
+                  className="inline-flex h-10 items-center gap-2 rounded border border-border-strong bg-paper px-3 text-sm no-underline hover:border-ink"
                 >
                   <span className="eyebrow">{t(`kind.${s.kind}`)}</span>
                   <span className="font-semibold">{s.title}</span>
@@ -69,7 +69,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
               ))}
             </ul>
           ) : (
-            <div className="mt-6 max-w-[40rem] rounded border border-border p-6">
+            <div className="mt-6 max-w-[40rem] rounded border border-border bg-paper p-6">
               <p className="font-semibold">{t('empty.title')}</p>
               <p className="mt-2 text-steel">{t('empty.body')}</p>
               <a

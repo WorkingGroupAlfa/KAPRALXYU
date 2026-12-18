@@ -82,7 +82,7 @@ export function CategoryStory({
           {chapters.map((c, i) => (
             <li
               key={i}
-              className="flex flex-col rounded bg-surface p-5 md:p-6 md:max-xl:last:odd:col-span-2 xl:last:[&:nth-child(3n+1)]:col-span-3"
+              className="flex flex-col rounded bg-panel p-5 md:p-6 md:max-xl:last:odd:col-span-2 xl:last:[&:nth-child(3n+1)]:col-span-3"
             >
               {c.title ? <h3 className="text-lg leading-snug">{c.title}</h3> : null}
               <div

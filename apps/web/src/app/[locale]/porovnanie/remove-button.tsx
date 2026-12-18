@@ -21,7 +21,7 @@ export function CompareRemoveButton({ productId, label }: { productId: string; l
         else url.searchParams.delete('ids');
         router.replace(`${url.pathname}${url.search}`);
       }}
-      className="inline-flex h-9 items-center gap-1 self-start rounded border border-border-strong px-2 text-sm hover:border-ink"
+      className="inline-flex h-9 items-center gap-1 self-start rounded border border-border-strong bg-paper px-2 text-sm hover:border-ink"
     >
       <X className="size-4" aria-hidden="true" strokeWidth={1.5} />
       {label}

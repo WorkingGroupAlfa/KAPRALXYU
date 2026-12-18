@@ -42,7 +42,7 @@ export default async function CheckoutPage({ params }: Props) {
     return (
       <div className="container-content page-gap">
         <h1>{t('title')}</h1>
-        <div className="mt-6 max-w-[40rem] rounded border border-border p-6">
+        <div className="mt-6 max-w-[40rem] rounded border border-border bg-paper p-6">
           <p className="font-semibold">{t('emptyTitle')}</p>
           <p className="mt-2 text-steel">{t('emptyBody')}</p>
           <ButtonLink href="/katalog" className="mt-5">

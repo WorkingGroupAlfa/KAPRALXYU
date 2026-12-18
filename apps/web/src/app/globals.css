@@ -8,6 +8,9 @@
   --ink: #14181d;
   --paper: #ffffff;
   --surface: #f2f4f6;
+  --page: var(--paper); /* what lies behind everything */
+  --panel: var(--surface); /* a block that stands out from the page */
+  --map-abroad: var(--surface);
   --steel: #5b6672;
   --frost: #1f6feb;
   --ember: #c2410c;
@@ -60,10 +63,31 @@
   --lh-display: 1.05;
 }
 
+/*
+ * Computers only. Desktop monitors show near-white greys as white, so the page itself turns grey and
+ * white is left to cards, inputs and panels. Phones and tablets (touch, or narrower than 1024 px)
+ * keep the white page above; the admin keeps it too.
+ */
+@media (min-width: 64rem) and (hover: hover) and (pointer: fine) {
+  :root:not(:has([data-admin])) {
+    --page: #e4e9ef;
+    --panel: var(--paper);
+    --map-abroad: #ccd5df;
+    --surface: #eef1f5;
+    --steel: #4e5965; /* 5.9:1 on the grey page */
+    --border: color-mix(in srgb, var(--steel) 30%, transparent);
+    --border-strong: color-mix(in srgb, var(--steel) 62%, transparent);
+    --success: #166534;
+    --warning: #854d0e;
+  }
+}
+
 @theme inline {
   --color-ink: var(--ink);
   --color-paper: var(--paper);
   --color-surface: var(--surface);
+  --color-panel: var(--panel);
+  --color-map-abroad: var(--map-abroad);
   --color-steel: var(--steel);
   --color-frost: var(--frost);
   --color-frost-strong: var(--frost-strong);
@@ -124,7 +148,7 @@
   }
 
   body {
-    background: var(--paper);
+    background: var(--page);
     /* No grey flash on tap (we draw our own :active / focus states). */
     -webkit-tap-highlight-color: transparent;
     /* Long unbroken strings (e-mails, URLs) wrap instead of pushing the layout sideways. */
