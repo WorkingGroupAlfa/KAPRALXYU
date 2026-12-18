@@ -47,7 +47,7 @@ export async function Topbar() {
             <Phone className="size-4 text-steel" aria-hidden="true" strokeWidth={1.5} />
             <span className="data">{company.phone}</span>
             <span className="hidden font-normal text-steel lg:inline">
-              — {t('common.phoneHours')}
+              {t('common.phoneHours')}
             </span>
           </a>
         </div>

@@ -183,27 +183,45 @@ export function ConsentProvider({
           aria-labelledby="cmp-title"
           aria-describedby="cmp-desc"
           tabIndex={-1}
-          className="safe-bottom fixed inset-x-0 bottom-0 z-[60] max-h-[85dvh] overflow-y-auto border-t-2 border-ink bg-paper p-4 shadow-[0_-8px_24px_rgba(20,24,29,0.08)] focus:outline-none md:bottom-4 md:left-4 md:right-auto md:max-w-[520px] md:rounded md:border-2"
+          className="safe-bottom fixed inset-x-0 bottom-0 z-[60] max-h-[85dvh] overflow-y-auto border-t border-border-strong bg-paper shadow-[0_-8px_24px_rgba(20,24,29,0.12)] focus:outline-none"
         >
-          <h2 id="cmp-title" className="font-display text-lg font-semibold">
-            {t('title')}
-          </h2>
-          <p id="cmp-desc" className="mt-1 text-sm text-steel">
-            {t('body')}{' '}
-            <Link href="/cookies" className="text-ink">
-              {t('policyLink')}
-            </Link>
-          </p>
-          <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-3">
-            <Button variant="secondary" size="md" onClick={() => decide(ACCEPT_ALL)}>
-              {t('acceptAll')}
-            </Button>
-            <Button variant="secondary" size="md" onClick={() => decide(REJECT_ALL)}>
-              {t('rejectAll')}
-            </Button>
-            <Button variant="secondary" size="md" onClick={open}>
-              {t('settings')}
-            </Button>
+          {/* A strip across the bottom: on a laptop it leaves the hero form and its button uncovered.
+              Accept and reject stay equal in size and style. */}
+          <div className="container-content py-3 lg:flex lg:items-center lg:gap-10 lg:py-4">
+            <div className="min-w-0 flex-1">
+              <h2 id="cmp-title" className="text-base md:text-lg">
+                {t('title')}
+              </h2>
+              <p id="cmp-desc" className="mt-1 max-w-[80ch] text-sm leading-snug text-steel">
+                {t('body')}{' '}
+                <Link href="/cookies" className="text-ink">
+                  {t('policyLink')}
+                </Link>
+              </p>
+            </div>
+            <div className="mt-3 grid shrink-0 grid-cols-2 gap-2 sm:grid-cols-3 lg:mt-0">
+              <Button
+                variant="secondary"
+                className="max-sm:px-2!"
+                onClick={() => decide(ACCEPT_ALL)}
+              >
+                {t('acceptAll')}
+              </Button>
+              <Button
+                variant="secondary"
+                className="max-sm:px-2!"
+                onClick={() => decide(REJECT_ALL)}
+              >
+                {t('rejectAll')}
+              </Button>
+              <Button
+                variant="ghost"
+                className="col-span-2 underline underline-offset-4 sm:col-span-1"
+                onClick={open}
+              >
+                {t('settings')}
+              </Button>
+            </div>
           </div>
         </div>
       ) : null}
@@ -316,7 +334,7 @@ function CategoryRow({
                 >
                   <span className="data break-all">{c.name}</span>
                   <span className="text-steel">
-                    {c.provider} · {c.lifetime}
+                    {c.provider}, {c.lifetime}
                   </span>
                 </li>
               ))}

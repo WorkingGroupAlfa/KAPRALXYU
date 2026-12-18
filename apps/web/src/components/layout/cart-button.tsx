@@ -50,7 +50,7 @@ export function CartButton({
       className={cn(
         'relative text-ink no-underline',
         layout === 'inline'
-          ? 'inline-flex h-10 items-center gap-2 rounded px-3 hover:bg-surface'
+          ? 'inline-flex h-10 items-center gap-3 rounded px-3 hover:bg-surface'
           : 'flex h-14 w-full flex-col items-center justify-center gap-0.5 text-xs font-semibold',
         className,
       )}
@@ -60,7 +60,7 @@ export function CartButton({
         <ShoppingCart className="size-5" aria-hidden="true" strokeWidth={1.5} />
         {count > 0 ? (
           <span
-            className="data absolute -right-2.5 -top-2 flex h-5 min-w-5 items-center justify-center rounded-full bg-ember px-1 text-xs font-medium text-paper"
+            className="data absolute -right-2 -top-2 flex h-[18px] min-w-[18px] items-center justify-center rounded-full bg-ember px-1 text-xs font-semibold leading-none text-paper"
             aria-hidden="true"
           >
             {count}

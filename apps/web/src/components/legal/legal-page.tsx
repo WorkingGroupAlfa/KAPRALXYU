@@ -74,14 +74,10 @@ export async function LegalPage({ pageKey, locale }: { pageKey: LegalKey; locale
   const otherKeys = (Object.keys(LEGAL_ROUTES) as LegalKey[]).filter((k) => k !== pageKey);
 
   return (
-    <article className="container-content py-10 md:py-14">
+    <article className="container-content page-gap">
       <header className="max-w-[72ch]">
-        <p className="eyebrow">
-          {t('eyebrow')}
-        </p>
-        <h1 className="mt-2">
-          {page.title}
-        </h1>
+        <p className="eyebrow">{t('eyebrow')}</p>
+        <h1 className="mt-2">{page.title}</h1>
         {page.excerpt ? (
           <p className="mt-3 text-lg text-steel">
             {applyTokens(page.excerpt, {

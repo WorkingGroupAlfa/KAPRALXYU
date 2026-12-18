@@ -10,7 +10,7 @@ export type ButtonSize = 'sm' | 'md' | 'lg';
 // "Objednať s povinnosťou platby" alone was 329 px). Heights are minimums so a wrapped label grows
 // the button instead of spilling out of it.
 const base =
-  'inline-flex max-w-full items-center justify-center gap-2 rounded font-body font-semibold text-center select-none ' +
+  'inline-flex max-w-full items-center justify-center gap-2 rounded font-body font-semibold text-center no-underline select-none ' +
   'transition-[background-color,border-color,color] duration-150 ' +
   'disabled:cursor-not-allowed disabled:opacity-50 aria-disabled:cursor-not-allowed aria-disabled:opacity-50 ' +
   'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-frost';

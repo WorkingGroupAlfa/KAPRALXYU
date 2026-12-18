@@ -42,9 +42,8 @@
   /* Layout */
   --container-max: 1280px;
   --gutter: 24px;
-  --section-gap: 96px;
-  --section-gap-lg: 128px;
-  --section-gap-mobile: 64px;
+  --section-gap: 80px;
+  --section-gap-mobile: 56px;
   --measure: 68ch;
 
   /* Type scale 1.25 @ 17px: 13 / 15 / 17 / 21 / 27 / 33 / 42 / 52 */
@@ -84,8 +83,7 @@
   /* Cyrillic first: those faces have a unicode-range, see lib/fonts.ts. */
   --font-display:
     var(--font-libre-franklin-cyrillic), var(--font-libre-franklin), system-ui, sans-serif;
-  --font-body:
-    var(--font-source-sans-cyrillic), var(--font-source-sans), system-ui, sans-serif;
+  --font-body: var(--font-source-sans-cyrillic), var(--font-source-sans), system-ui, sans-serif;
   --font-wordmark: var(--font-archivo-wordmark), system-ui, sans-serif;
 
   --text-xs: var(--fs-xs);
@@ -155,22 +153,33 @@
     line-height: var(--lh-tight);
     text-wrap: balance;
   }
+  /* One step smaller on phones, where long Slovak and Ukrainian words would fill a line each. */
   h1 {
-    font-size: var(--fs-3xl);
-    line-height: var(--lh-display);
+    font-size: var(--fs-2xl);
+    line-height: 1.1;
   }
   h2 {
-    font-size: var(--fs-2xl);
-  }
-  h3 {
     font-size: var(--fs-xl);
   }
+  h3,
   h4 {
     font-size: var(--fs-lg);
+  }
+  @media (min-width: 768px) {
+    h1 {
+      font-size: var(--fs-3xl);
+    }
+    h2 {
+      font-size: var(--fs-2xl);
+    }
+    h3 {
+      font-size: var(--fs-xl);
+    }
   }
   @media (min-width: 1024px) {
     h1 {
       font-size: var(--fs-4xl);
+      line-height: var(--lh-display);
     }
   }
 
@@ -181,12 +190,18 @@
 
   p,
   li {
-    max-width: var(--measure);
     text-wrap: pretty;
+  }
+  /* Reading width for running text. Lists with a class are layout (grids, rows) and fill their column. */
+  p,
+  :is(ul, ol):not([class]) > li {
+    max-width: var(--measure);
   }
 
   a {
     color: inherit;
+    /* Tailwind's reset removes it; links that look like controls opt out with `no-underline`. */
+    text-decoration-line: underline;
     text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
     text-underline-offset: 0.15em;
   }
@@ -337,6 +352,14 @@
 
 @utility temp-axis {
   background: var(--temp-axis);
+}
+
+/** Vertical padding of every inner page: tight under the header, generous before the footer. */
+@utility page-gap {
+  padding-block: 24px 64px;
+  @media (min-width: 768px) {
+    padding-block: 40px 96px;
+  }
 }
 
 @utility section-gap {
