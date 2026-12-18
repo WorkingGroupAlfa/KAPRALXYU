@@ -185,7 +185,7 @@ export default async function ProductPage({ params }: Props) {
 
   return (
     <AlternateLinksProvider links={product.pathsByLocale}>
-      <div className="container-content py-6 md:py-10">
+      <div className="container-content page-gap">
         <JsonLd
           data={[
             productJsonLd(product, locale, product.href),
