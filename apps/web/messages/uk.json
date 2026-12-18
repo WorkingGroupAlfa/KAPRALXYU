@@ -158,6 +158,16 @@
     "variant": "Виконання",
     "recyclingFee": "Разом з утилізаційним збором {amount}",
     "addToCart": "Додати в кошик",
+    "buy": "Купити",
+    "fullSet": "Комплект: внутрішній + зовнішній",
+    "outdoorUnit": "Зовнішній блок",
+    "forMultisplit": "Для мульти-спліт систем",
+    "spec": {
+      "power": "Потужність",
+      "noise": "Шум",
+      "area": "Площа",
+      "refrigerant": "Фреон"
+    },
     "priceWithInstallation": "Ціна з монтажем",
     "orderWithInstallation": "Замовити з монтажем",
     "warrantyLine": "Гарантія {years, plural, one {# рік} few {# роки} many {# років} other {# років}} за умови монтажу сертифікованою компанією",
@@ -216,7 +226,7 @@
       "power": "Потужність",
       "efficiency": "Споживання та ефективність",
       "noise": "Шум",
-      "refrigerant": "Холодоагент",
+      "refrigerant": "Фреон",
       "dimensions": "Розміри та вага",
       "features": "Функції"
     },
@@ -437,6 +447,7 @@
     },
     "index": {
       "acByType": "Кондиціонери за типом",
+      "allAc": "Усі кондиціонери",
       "more": "Інший асортимент",
       "browse": "Переглянути",
       "hints": {

@@ -158,6 +158,11 @@
     "variant": "Prevedenie",
     "recyclingFee": "Vrátane recyklačného poplatku {amount}",
     "addToCart": "Pridať do košíka",
+    "buy": "Kúpiť",
+    "fullSet": "Komplet: vnútorná + vonkajšia",
+    "outdoorUnit": "Vonkajšia jednotka",
+    "forMultisplit": "Pre multisplit systémy",
+    "spec": { "power": "Výkon", "noise": "Hlučnosť", "area": "Plocha", "refrigerant": "Chladivo" },
     "priceWithInstallation": "Cena s montážou",
     "orderWithInstallation": "Objednať s montážou",
     "warrantyLine": "Záruka {years, plural, =1 {1 rok} few {# roky} other {# rokov}} pri montáži certifikovanou firmou",
@@ -437,6 +442,7 @@
     },
     "index": {
       "acByType": "Klimatizácie podľa typu",
+      "allAc": "Všetky klimatizácie",
       "more": "Ďalší sortiment",
       "browse": "Zobraziť",
       "hints": {

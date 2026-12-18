@@ -158,6 +158,11 @@
     "variant": "Version",
     "recyclingFee": "Includes recycling fee {amount}",
     "addToCart": "Add to cart",
+    "buy": "Buy",
+    "fullSet": "Set: indoor + outdoor unit",
+    "outdoorUnit": "Outdoor unit",
+    "forMultisplit": "For multi-split systems",
+    "spec": { "power": "Capacity", "noise": "Noise", "area": "Area", "refrigerant": "Gas" },
     "priceWithInstallation": "Price with installation",
     "orderWithInstallation": "Order with installation",
     "warrantyLine": "{years, plural, =1 {1-year} other {#-year}} warranty when installed by a certified company",
@@ -437,6 +442,7 @@
     },
     "index": {
       "acByType": "Air conditioners by type",
+      "allAc": "All air conditioners",
       "more": "More from the catalogue",
       "browse": "Browse",
       "hints": {

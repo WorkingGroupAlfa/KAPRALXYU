@@ -13,8 +13,18 @@ export default getRequestConfig(async ({ requestLocale }) => {
     // Intl formats shared across the app: never format prices/dates by hand.
     formats: {
       number: {
-        currency: { style: 'currency', currency: 'EUR', minimumFractionDigits: 2 },
-        currencyRounded: { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 },
+        currency: {
+          style: 'currency',
+          currency: 'EUR',
+          currencyDisplay: 'narrowSymbol',
+          minimumFractionDigits: 2,
+        },
+        currencyRounded: {
+          style: 'currency',
+          currency: 'EUR',
+          currencyDisplay: 'narrowSymbol',
+          maximumFractionDigits: 0,
+        },
         kw: { maximumFractionDigits: 1 },
       },
       dateTime: {

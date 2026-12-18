@@ -10,6 +10,7 @@ import { categoryHref, getCategoryTree, type CategoryNode } from '@/lib/catalog/
 import { buildAlternates } from '@/lib/seo/alternates';
 import { breadcrumbJsonLd } from '@/lib/seo/jsonld';
 import { Breadcrumbs } from '@/components/catalog/breadcrumbs';
+import { buttonClassName } from '@/components/ui/button';
 import { IndoorUnitSchematic } from '@/components/catalog/media-image';
 import { JsonLd } from '@/components/seo/json-ld';
 
@@ -125,7 +126,11 @@ export default async function CatalogPage({ params }: Props) {
                 alt=""
                 fill
                 className="object-cover transition-transform duration-300 group-hover:scale-105"
-                sizes={size === 'lg' ? '(min-width: 1280px) 240px, (min-width: 640px) 45vw, 90vw' : '(min-width: 1024px) 400px, 90vw'}
+                sizes={
+                  size === 'lg'
+                    ? '(min-width: 1280px) 240px, (min-width: 640px) 45vw, 90vw'
+                    : '(min-width: 1024px) 400px, 90vw'
+                }
               />
             ) : s.image ? (
               <Image
@@ -139,9 +144,6 @@ export default async function CatalogPage({ params }: Props) {
             ) : (
               <IndoorUnitSchematic className="h-auto w-2/5 text-steel" />
             )}
-            <span className="data absolute right-3 top-3 rounded-full bg-paper px-2.5 py-1 text-xs font-semibold text-ink shadow-sm">
-              {t('results', { count: s.count })}
-            </span>
           </div>
           <div className="flex flex-1 flex-col p-5">
             <span
@@ -183,15 +185,13 @@ export default async function CatalogPage({ params }: Props) {
 
       {acRoot && acTypes.length > 0 ? (
         <section className="mt-10" aria-labelledby="catalog-ac">
-          <div className="flex flex-wrap items-baseline justify-between gap-3">
+          <div className="flex flex-wrap items-center justify-between gap-3">
             <h2 id="catalog-ac" className="text-2xl">
               {t('index.acByType')}
             </h2>
             {acHref ? (
-              <a href={acHref} className="inline-flex items-center gap-1 text-sm font-semibold">
-                {acRoot.translations[locale]?.name} ·{' '}
-                {t('results', { count: stats.get(acRoot.id)?.count ?? 0 })}
-                <ArrowRight className="size-4" aria-hidden="true" strokeWidth={2} />
+              <a href={acHref} className={buttonClassName('secondary', 'sm', 'no-underline')}>
+                {t('index.allAc')}
               </a>
             ) : null}
           </div>

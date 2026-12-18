@@ -11,10 +11,13 @@ export function CompareToggle({
   productId,
   className,
   size = 'sm',
+  iconOnly = false,
 }: {
   productId: string;
   className?: string;
   size?: 'sm' | 'md';
+  /** Square icon button; the label stays for screen readers and the tooltip. */
+  iconOnly?: boolean;
 }) {
   const t = useTranslations('compare');
   return (
@@ -28,11 +31,15 @@ export function CompareToggle({
         'inline-flex items-center gap-1.5 rounded border border-border-strong bg-paper px-2 font-semibold text-ink transition-colors hover:border-ink',
         'aria-pressed:border-frost aria-pressed:bg-frost-tint aria-pressed:text-frost-strong',
         size === 'sm' ? 'h-9 text-sm' : 'h-12 px-4 text-base',
+        iconOnly && 'w-9 justify-center px-0',
         className,
       )}
+      title={iconOnly ? t('add') : undefined}
     >
       <GitCompareArrows className="size-4" aria-hidden="true" strokeWidth={1.5} />
-      <span data-compare-label>{t('add')}</span>
+      <span data-compare-label className={iconOnly ? 'sr-only' : undefined}>
+        {t('add')}
+      </span>
     </button>
   );
 }
