@@ -71,7 +71,6 @@ export default async function HomePage({ params }: Props) {
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations('home');
-  const tc = await getTranslations('common');
 
   const [tree, wallMounted, highlights, guides] = await Promise.all([
     getCategoryTree(),
@@ -210,26 +209,6 @@ export default async function HomePage({ params }: Props) {
           <div className="md:col-span-6 md:col-start-7">
             <SlovakiaMap caption={t('installation.mapCaption')} />
           </div>
-        </div>
-      </section>
-
-      {/* TRUST */}
-      <section className="section-gap border-b border-border">
-        <div className="container-content">
-          <ul className="grid gap-8 sm:grid-cols-2">
-            <li className="font-display text-xl font-semibold">{t('trust.fgas')}</li>
-            <li className="font-display text-xl font-semibold">{t('trust.service')}</li>
-          </ul>
-          <p className="mt-6 text-sm text-steel">
-            {tc('callUs')}:{' '}
-            <a
-              href={company.phoneHref}
-              className="data inline-flex min-h-6 items-center font-semibold text-ink"
-            >
-              {company.phone}
-            </a>{' '}
-            · {tc('phoneHours')}
-          </p>
         </div>
       </section>
 
