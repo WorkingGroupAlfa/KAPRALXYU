@@ -35,7 +35,7 @@ export async function Topbar() {
           </li>
           <li className="hidden items-center gap-2 lg:flex">
             <Wrench className="size-4" aria-hidden="true" strokeWidth={1.5} />
-            {t('topbar.installationRegion', { region: company.serviceRegion })}
+            {t('topbar.installationRegion')}
           </li>
         </ul>
         <div className="flex items-center gap-5">

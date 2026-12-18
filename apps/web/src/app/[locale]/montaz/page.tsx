@@ -8,7 +8,7 @@ import { getInstallationTariff } from '@/lib/settings';
 import { Breadcrumbs } from '@/components/catalog/breadcrumbs';
 import { FaqAccordion } from '@/components/catalog/faq-accordion';
 import { SiteVisitForm } from '@/components/forms/lead-forms';
-import { SlovakiaMap } from '@/components/home/slovakia-map';
+import { ServiceZoneMap } from '@/components/home/service-zone-map';
 import { JsonLd } from '@/components/seo/json-ld';
 import { Table, TableScroll, TBody, Td, Th, THead, Tr } from '@/components/ui/table';
 
@@ -120,7 +120,7 @@ export default async function InstallationPage({ params }: Props) {
             <p className="mb-5 mt-1 text-sm text-steel">{t('form.lead')}</p>
             <SiteVisitForm />
           </div>
-          <SlovakiaMap caption={th('mapCaption')} className="mt-8" />
+          <ServiceZoneMap caption={th('mapCaption')} className="mt-8" />
         </aside>
       </div>
     </div>

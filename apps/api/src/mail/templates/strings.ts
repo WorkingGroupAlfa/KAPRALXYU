@@ -88,7 +88,7 @@ export const MAIL: Record<MailLocale, MailStrings> = {
     },
     install: {
       OUR_INSTALLATION:
-        'Montáž: vykoná náš certifikovaný tím. Termín dohodneme telefonicky do 2 pracovných dní.',
+        'Montáž: vykoná náš tím. Termín dohodneme telefonicky do 2 pracovných dní.',
       OWN_CERTIFIED_INSTALLER: (cert) =>
         `Montáž: vlastný certifikovaný technik (číslo certifikátu ${cert}). Zariadenie predplnené chladivom smie uviesť do prevádzky len držiteľ certifikátu na F-plyny.`,
       CERTIFIED_BUSINESS: 'Montáž: kupujúci potvrdil, že je certifikovaná firma na F-plyny.',
@@ -158,7 +158,7 @@ export const MAIL: Record<MailLocale, MailStrings> = {
     },
     install: {
       OUR_INSTALLATION:
-        'Installation: by our certified team. We agree the date by phone within 2 working days.',
+        'Installation: by our team. We agree the date by phone within 2 working days.',
       OWN_CERTIFIED_INSTALLER: (cert) =>
         `Installation: your own certified technician (certificate no. ${cert}). Pre-charged equipment may only be commissioned by an F-gas certificate holder.`,
       CERTIFIED_BUSINESS: 'Installation: the buyer confirmed being an F-gas certified company.',
@@ -297,7 +297,7 @@ export const MAIL: Record<MailLocale, MailStrings> = {
     },
     install: {
       OUR_INSTALLATION:
-        'Монтаж: виконає наша сертифікована бригада. Термін узгодимо телефоном протягом 2 робочих днів.',
+        'Монтаж: виконає наша бригада. Термін узгодимо телефоном протягом 2 робочих днів.',
       OWN_CERTIFIED_INSTALLER: (cert) =>
         `Монтаж: власний сертифікований технік (номер сертифіката ${cert}). Пристрій, заправлений холодоагентом, може ввести в експлуатацію лише власник сертифіката на F-гази.`,
       CERTIFIED_BUSINESS: 'Монтаж: покупець підтвердив, що є сертифікованою компанією на F-гази.',

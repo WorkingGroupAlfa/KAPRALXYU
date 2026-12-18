@@ -42,7 +42,7 @@ export const categories: SeedCategory[] = [
         h1: 'Klimatizácie s montážou',
         metaTitle: 'Klimatizácie s montážou — nástenné, multi-split, mobilné',
         metaDescription:
-          'Nástenné a multi-split klimatizácie Daikin a Samsung skladom. Výber podľa m², cena vrátane montáže, certifikovaná montáž na F-plyny po celom Slovensku.',
+          'Nástenné a multi-split klimatizácie Daikin a Samsung skladom. Výber podľa m², cena vrátane montáže, montáž v Bratislave a okolí do 100 km.',
         introHtml:
           '<p>Klimatizácia je dnes štandardnou súčasťou bytu aj rodinného domu: v lete chladí, v prechodnom období lacno kúri a celoročne filtruje vzduch. Rozhodujúce nie je, ktorá značka má krajší dizajn, ale či výkon zariadenia zodpovedá vašej miestnosti. Poddimenzovaná jednotka beží na plný výkon a hlučí, predimenzovaná sa cyklicky vypína a zle odvlhčuje.</p><p>Preto pri každom modeli uvádzame odporúčanú plochu, chladiaci aj vykurovací výkon, hlučnosť vnútornej jednotky a triedu energetickej účinnosti. Ak si nie ste istí, použite kalkulačku výkonu — potrebuje len plochu, typ miestnosti a úroveň zateplenia. Všetky ceny sú s DPH a pri každom zariadení viete vopred spočítať aj cenu montáže vrátane materiálu.</p>',
         seoFooterHtml:
@@ -54,7 +54,7 @@ export const categories: SeedCategory[] = [
         h1: 'Air conditioning with installation',
         metaTitle: 'Air conditioning with installation — wall-mounted, multi-split, portable',
         metaDescription:
-          'Daikin and Samsung wall-mounted and multi-split air conditioners in stock. Sizing by m², price including installation, F-gas certified installation across Slovakia.',
+          'Daikin and Samsung wall-mounted and multi-split air conditioners in stock. Sizing by m², price including installation, installed in Bratislava and up to 100 km around.',
         // REVIEW: native check
         introHtml:
           '<p>Air conditioning has become standard in flats and family homes alike: it cools in summer, heats cheaply in spring and autumn and filters the air all year round. What matters is not which brand looks best but whether the capacity matches your room. An undersized unit runs flat out and gets loud; an oversized one short-cycles and dehumidifies poorly.</p><p>That is why every model lists the recommended floor area, cooling and heating capacity, indoor noise level and energy class. If in doubt, use the sizing calculator — it only needs the floor area, room type and insulation level. All prices include VAT, and for every unit you can work out the installation price, materials included, before you order.</p>',
@@ -67,7 +67,7 @@ export const categories: SeedCategory[] = [
         h1: 'Klimaanlagen mit Montage',
         metaTitle: 'Klimaanlagen mit Montage — Wandgeräte, Multi-Split, mobil',
         metaDescription:
-          'Wand- und Multi-Split-Klimaanlagen von Daikin und Samsung auf Lager. Auslegung nach m², Preis inklusive Montage, F-Gas-zertifizierte Montage in der ganzen Slowakei.',
+          'Wand- und Multi-Split-Klimaanlagen von Daikin und Samsung auf Lager. Auslegung nach m², Preis inklusive Montage, Montage in Bratislava und bis 100 km Umkreis.',
         // REVIEW: native check
         introHtml:
           '<p>Eine Klimaanlage gehört heute in Wohnung und Einfamilienhaus zum Standard: Sie kühlt im Sommer, heizt in der Übergangszeit günstig und filtert das ganze Jahr die Luft. Entscheidend ist nicht, welche Marke schöner aussieht, sondern ob die Leistung zu Ihrem Raum passt. Ein zu kleines Gerät läuft auf Volllast und wird laut, ein zu großes taktet und entfeuchtet schlecht.</p><p>Deshalb nennen wir bei jedem Modell die empfohlene Fläche, Kühl- und Heizleistung, den Schallpegel des Innengeräts und die Energieklasse. Im Zweifel nutzen Sie den Leistungsrechner — er braucht nur Fläche, Raumtyp und Dämmstandard. Alle Preise verstehen sich inklusive MwSt., und für jedes Gerät können Sie die Montage inklusive Material vor der Bestellung berechnen.</p>',
@@ -81,7 +81,7 @@ export const categories: SeedCategory[] = [
         h1: 'Кондиціонери з монтажем',
         metaTitle: 'Кондиціонери з монтажем — настінні, мульти-спліт, мобільні',
         metaDescription:
-          'Настінні та мульти-спліт кондиціонери Daikin і Samsung у наявності. Підбір за м², ціна разом із монтажем, сертифікований монтаж на F-гази по всій Словаччині.',
+          'Настінні та мульти-спліт кондиціонери Daikin і Samsung у наявності. Підбір за м², ціна разом із монтажем, монтаж у Братиславі та околицях до 100 км.',
         introHtml:
           '<p>Кондиціонер сьогодні — стандартна частина квартири й приватного будинку: влітку охолоджує, у міжсезоння дешево обігріває і цілий рік фільтрує повітря. Вирішальним є не те, у якого бренду гарніший дизайн, а чи відповідає потужність пристрою вашій кімнаті. Недостатньо потужний блок працює на максимумі й шумить, надто потужний — циклічно вимикається і погано осушує повітря.</p><p>Тому для кожної моделі ми вказуємо рекомендовану площу, потужність охолодження та обігріву, рівень шуму внутрішнього блоку і клас енергоефективності. Якщо сумніваєтеся, скористайтеся калькулятором потужності — йому потрібні лише площа, тип приміщення та рівень утеплення. Усі ціни наведено з ПДВ, і для кожного пристрою ви можете заздалегідь порахувати вартість монтажу разом із матеріалом.</p>',
         seoFooterHtml:
@@ -153,10 +153,10 @@ export const categories: SeedCategory[] = [
           uk: 'Яка гарантія та як щодо сервісу?',
         },
         answer: {
-          sk: 'Zákonná záruka pre spotrebiteľov je 24 mesiacov; Daikin poskytuje pri montáži certifikovanou firmou predĺženú záruku až 5 rokov, Samsung 3 roky. Servisný výjazd v našej servisnej zóne zabezpečíme do 48 hodín.',
-          en: 'The statutory consumer warranty is 24 months; Daikin extends it to up to 5 years and Samsung to 3 years when a certified company installs the unit. In our service area we arrange a service visit within 48 hours.',
-          de: 'Die gesetzliche Gewährleistung für Verbraucher beträgt 24 Monate; Daikin und Samsung verlängern sie bei Montage durch einen zertifizierten Betrieb auf bis zu 5 Jahre. In unserem Servicegebiet organisieren wir einen Serviceeinsatz innerhalb von 48 Stunden.',
-          uk: 'Законна гарантія для споживачів — 24 місяці; за монтажу сертифікованою компанією Daikin надає продовжену гарантію до 5 років, Samsung — 3 роки. Виїзд сервісу в нашій сервісній зоні забезпечуємо протягом 48 годин.',
+          sk: 'Zákonná záruka pre spotrebiteľov je 24 mesiacov; Daikin poskytuje pri montáži certifikovanou firmou predĺženú záruku až 5 rokov, Samsung 3 roky.',
+          en: 'The statutory consumer warranty is 24 months; Daikin extends it to up to 5 years and Samsung to 3 years when a certified company installs the unit.',
+          de: 'Die gesetzliche Gewährleistung für Verbraucher beträgt 24 Monate; Daikin und Samsung verlängern sie bei Montage durch einen zertifizierten Betrieb auf bis zu 5 Jahre.',
+          uk: 'Законна гарантія для споживачів — 24 місяці; за монтажу сертифікованою компанією Daikin надає продовжену гарантію до 5 років, Samsung — 3 роки.',
         },
       },
     ],
@@ -285,7 +285,7 @@ export const categories: SeedCategory[] = [
         h1: 'Tepelné čerpadlá vzduch–voda a vzduch–vzduch',
         metaTitle: 'Tepelné čerpadlá vzduch–voda s montážou',
         metaDescription:
-          'Tepelné čerpadlá Daikin Altherma pre rodinné domy 100–250 m². Návrh výkonu, montáž certifikovanou firmou, podklady k dotácii.',
+          'Tepelné čerpadlá Daikin Altherma pre rodinné domy 100–250 m². Návrh výkonu, montáž, podklady k dotácii.',
       },
       en: {
         name: 'Heat pumps',
@@ -293,7 +293,7 @@ export const categories: SeedCategory[] = [
         h1: 'Air-to-water and air-to-air heat pumps',
         metaTitle: 'Air-to-water heat pumps with installation',
         metaDescription:
-          'Daikin Altherma heat pumps for family homes of 100–250 m². Capacity design, certified installation, subsidy paperwork.',
+          'Daikin Altherma heat pumps for family homes of 100–250 m². Capacity design, installation, subsidy paperwork.',
       },
       de: {
         name: 'Wärmepumpen',
@@ -301,7 +301,7 @@ export const categories: SeedCategory[] = [
         h1: 'Luft-Wasser- und Luft-Luft-Wärmepumpen',
         metaTitle: 'Luft-Wasser-Wärmepumpen mit Montage',
         metaDescription:
-          'Wärmepumpen Daikin Altherma für Einfamilienhäuser mit 100–250 m². Leistungsauslegung, zertifizierte Montage, Förderunterlagen.',
+          'Wärmepumpen Daikin Altherma für Einfamilienhäuser mit 100–250 m². Leistungsauslegung, Montage, Förderunterlagen.',
       },
       // REVIEW: native check
       uk: {
@@ -310,7 +310,7 @@ export const categories: SeedCategory[] = [
         h1: 'Теплові насоси повітря–вода та повітря–повітря',
         metaTitle: 'Теплові насоси повітря–вода з монтажем',
         metaDescription:
-          'Теплові насоси Daikin Altherma для приватних будинків 100–250 м². Розрахунок потужності, монтаж сертифікованою компанією.',
+          'Теплові насоси Daikin Altherma для приватних будинків 100–250 м². Розрахунок потужності та монтаж.',
       },
     },
   },
@@ -443,34 +443,34 @@ export const categories: SeedCategory[] = [
         name: 'Služby',
         slug: 'sluzby',
         h1: 'Montáž, servis a čistenie',
-        metaTitle: 'Montáž a servis klimatizácií — certifikovaná firma',
+        metaTitle: 'Montáž a servis klimatizácií — cena vopred',
         metaDescription:
-          'Montáž klimatizácií a tepelných čerpadiel certifikovanými technikmi, pravidelný servis, čistenie a výjazd na zameranie.',
+          'Montáž klimatizácií a tepelných čerpadiel, pravidelný servis, čistenie a výjazd na zameranie.',
       },
       en: {
         name: 'Services',
         slug: 'services',
         h1: 'Installation, service and cleaning',
-        metaTitle: 'Air-conditioning installation and service — certified company',
+        metaTitle: 'Air-conditioning installation and service — price up front',
         metaDescription:
-          'Installation of air conditioners and heat pumps by certified technicians, regular service, cleaning and site surveys.',
+          'Installation of air conditioners and heat pumps, regular service, cleaning and site surveys.',
       },
       de: {
         name: 'Dienstleistungen',
         slug: 'leistungen',
         h1: 'Montage, Service und Reinigung',
-        metaTitle: 'Montage und Service von Klimaanlagen — zertifizierter Betrieb',
+        metaTitle: 'Montage und Service von Klimaanlagen — Preis im Voraus',
         metaDescription:
-          'Montage von Klimaanlagen und Wärmepumpen durch zertifizierte Techniker, regelmäßiger Service, Reinigung und Aufmaß vor Ort.',
+          'Montage von Klimaanlagen und Wärmepumpen, regelmäßiger Service, Reinigung und Aufmaß vor Ort.',
       },
       // REVIEW: native check
       uk: {
         name: 'Послуги',
         slug: 'posluhy',
         h1: 'Монтаж, сервіс і чищення',
-        metaTitle: 'Монтаж і сервіс кондиціонерів — сертифікована компанія',
+        metaTitle: 'Монтаж і сервіс кондиціонерів — ціна наперед',
         metaDescription:
-          'Монтаж кондиціонерів і теплових насосів сертифікованими техніками, регулярний сервіс, чищення та виїзд на заміри.',
+          'Монтаж кондиціонерів і теплових насосів, регулярний сервіс, чищення та виїзд на заміри.',
       },
     },
   },

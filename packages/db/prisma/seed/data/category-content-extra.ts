@@ -17,7 +17,7 @@ export interface CategoryExtra {
 export const categoryContentExtraSk: Record<string, { intro: string; seo: string }> = {
   klimatizacie: {
     intro:
-      '<p>Nakupujete s istotou: 14 dní na vrátenie, zákonná zodpovednosť za vady 24 mesiacov a servisná zóna, v ktorej sme do 48 hodín.</p>',
+      '<p>Nakupujete s istotou: 14 dní na vrátenie, zákonná zodpovednosť za vady 24 mesiacov.</p>',
     seo: '<h2>Časté chyby pri kúpe</h2><p>Najčastejšie vidíme tri: výber podľa najnižšej ceny bez ohľadu na hlučnosť vonkajšej jednotky, predimenzovaný výkon „aby to určite stačilo“ a lacnú montáž bez vákuovania okruhu, ktorá zariadenie po pár rokoch zničí. Preto pri každom produkte uvádzame kompletné parametre a montáž ponúkame len s tlakovou skúškou a protokolom.</p>',
   },
   'nastenne-klimatizacie': {

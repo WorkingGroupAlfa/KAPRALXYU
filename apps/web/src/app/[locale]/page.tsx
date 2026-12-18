@@ -27,7 +27,7 @@ import { ProductCard } from '@/components/catalog/product-card';
 import { TempAxisTrack } from '@/components/catalog/temp-axis';
 import { HeroForm } from '@/components/home/hero-form';
 import { HeroVideo } from '@/components/home/hero-video';
-import { SlovakiaMap } from '@/components/home/slovakia-map';
+import { ServiceZoneMap } from '@/components/home/service-zone-map';
 import { JsonLd } from '@/components/seo/json-ld';
 import { Banners } from '@/components/marketing/banners';
 
@@ -168,7 +168,7 @@ export default async function HomePage({ params }: Props) {
                 <h2>{t('inStock.title')}</h2>
                 <p className="mt-2 text-steel">{t('inStock.subtitle')}</p>
               </div>
-              <a href={`${catalogHref}?stock=1`} className="font-semibold">
+              <a href={catalogHref} className="font-semibold">
                 {t('inStock.all')}
               </a>
             </div>
@@ -207,7 +207,7 @@ export default async function HomePage({ params }: Props) {
             </ButtonLink>
           </div>
           <div className="md:col-span-6 md:col-start-7">
-            <SlovakiaMap caption={t('installation.mapCaption')} />
+            <ServiceZoneMap caption={t('installation.mapCaption')} />
           </div>
         </div>
       </section>

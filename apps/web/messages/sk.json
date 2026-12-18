@@ -26,7 +26,7 @@
     "regionLabel": "Doručenie, montáž a kontakt",
     "freeShippingAbove": "Doprava zdarma nad {amount}",
     "freeShippingNone": "Doprava podľa hmotnosti",
-    "installationRegion": "Montáž: {region}"
+    "installationRegion": "Montáž: Bratislava a okolie do 100 km"
   },
   "nav": {
     "catalog": "Katalóg",
@@ -82,13 +82,13 @@
       "browse": "Prezrieť ponuku"
     },
     "inStock": {
-      "title": "Skladom, doručíme do 48 hodín",
-      "subtitle": "Reálny stav skladu, aktualizovaný každú hodinu.",
-      "all": "Všetko skladom"
+      "title": "Obľúbené klimatizácie",
+      "subtitle": "Daikin a Samsung, cenu montáže poznáte vopred.",
+      "all": "Celý katalóg"
     },
     "installation": {
-      "title": "Montáž vykonáva certifikovaná firma",
-      "body": "Chladiaci okruh smie otvárať len technik s certifikátom na F-plyny. Naše tímy majú certifikát a montáž vám vypočítame vopred — vrátane materiálu.",
+      "title": "Prídeme, poradíme, namontujeme",
+      "body": "Cenu vrátane materiálu poznáte ešte pred začiatkom prác. Pracujeme v Bratislave a okolí do 100 km.",
       "steps": {
         "1": "Obhliadka alebo konzultácia po telefóne",
         "2": "Presná cenová ponuka vrátane materiálu",
@@ -96,7 +96,7 @@
         "4": "Odovzdanie, zaškolenie a záručný list"
       },
       "cta": "Objednať obhliadku",
-      "mapCaption": "Servisná zóna: montáž a servis do 48 hodín"
+      "mapCaption": "Montáž a servis: Bratislava a okolie do 100 km"
     },
     "guides": {
       "title": "Skôr než si vyberiete",
@@ -185,7 +185,7 @@
     "warranty": {
       "title": "Záruka a servis",
       "legal": "Zákonná záruka pre spotrebiteľov je 24 mesiacov od prevzatia tovaru.",
-      "commercial": "Výrobca {brand} poskytuje pri montáži certifikovanou firmou a registrácii zariadenia predĺženú záruku {years, plural, =1 {1 rok} few {# roky} other {# rokov}}. Servis v našej servisnej zóne zabezpečíme do 48 hodín."
+      "commercial": "Výrobca {brand} poskytuje pri montáži certifikovanou firmou a registrácii zariadenia predĺženú záruku {years, plural, =1 {1 rok} few {# roky} other {# rokov}}."
     },
     "documents": {
       "DECLARATION_CONFORMITY": "Vyhlásenie o zhode (EÚ)",
@@ -395,7 +395,7 @@
   },
   "catalog": {
     "title": "Katalóg",
-    "metaDescription": "Klimatizácie, tepelné čerpadlá, vykurovanie a ohrievače vody s montážou po celom Slovensku.",
+    "metaDescription": "Klimatizácie, tepelné čerpadlá, vykurovanie a ohrievače vody s montážou v Bratislave a okolí do 100 km.",
     "intro": "Vyberte, čo potrebujete — jedným klikom ste pri modeloch.",
     "aboutCategory": "O kategórii",
     "subcategories": "Podkategórie",
@@ -447,7 +447,7 @@
         "multisplit-klimatizacie": "Viac miestností na jednu vonkajšiu jednotku",
         "mobilne-klimatizacie": "Bez montáže vonkajšej jednotky",
         "prislusenstvo": "Panely, ovládače a Wi-Fi moduly",
-        "sluzby": "Montáž certifikovanými technikmi"
+        "sluzby": "Montáž vrátane materiálu"
       }
     }
   },
@@ -481,10 +481,10 @@
     "products": "Odporúčané produkty"
   },
   "installationPage": {
-    "metaTitle": "Montáž klimatizácií a tepelných čerpadiel — certifikovaná firma",
-    "metaDescription": "Montáž split klimatizácií a tepelných čerpadiel certifikovanými technikmi na F-plyny. Cena vopred vrátane materiálu, termín do 10 dní, servis do 48 hodín.",
-    "title": "Montáž vykonáva certifikovaná firma",
-    "lead": "Chladiaci okruh smie otvárať len technik s certifikátom na F-plyny. Naše tímy majú certifikát a montáž vám vypočítame vopred — vrátane materiálu.",
+    "metaTitle": "Montáž klimatizácií a tepelných čerpadiel — cena vopred",
+    "metaDescription": "Montáž split klimatizácií a tepelných čerpadiel. Cena vopred vrátane materiálu, termín do 10 dní.",
+    "title": "Prídeme, poradíme, namontujeme",
+    "lead": "Cenu vrátane materiálu poznáte ešte pred začiatkom prác. Pracujeme v Bratislave a okolí do 100 km.",
     "fgas": "Podľa nariadenia (EÚ) 2024/573 smie zariadenie predplnené fluórovaným chladivom uviesť do prevádzky len certifikovaná osoba. Preto pri každej objednávke split klimatizácie alebo tepelného čerpadla vyberáte: montáž od nás, číslo certifikátu vlastného technika alebo potvrdenie, že ste certifikovaná firma.",
     "howTitle": "Ako montáž prebieha",
     "stepDetails": {
@@ -654,7 +654,7 @@
       "notice": "V košíku je zariadenie predplnené chladivom. Podľa nariadenia (EÚ) 2024/573 ho smie uviesť do prevádzky len certifikovaná osoba — vyberte prosím jednu z možností. Bez výberu objednávku nedokončíme.",
       "legend": "Kto vykoná montáž",
       "ours": "Montáž od nás",
-      "oursBody": "Certifikovaný tím, termín do 10 pracovných dní, cena vrátane materiálu podľa kalkulačky.",
+      "oursBody": "Náš tím, termín do 10 pracovných dní, cena vrátane materiálu podľa kalkulačky.",
       "oursSchedule": "Termín montáže dohodneme telefonicky do 2 pracovných dní od objednávky.",
       "own": "Mám vlastného certifikovaného technika",
       "ownBody": "Zadajte číslo certifikátu na F-plyny vášho technika alebo firmy.",
@@ -761,7 +761,7 @@
     },
     "cod": "Zaplatíte {amount} kuriérovi pri prevzatí (hotovosť alebo karta).",
     "install": {
-      "OUR_INSTALLATION": "Montáž vykoná náš certifikovaný tím. Do 2 pracovných dní vám zavoláme kvôli termínu.",
+      "OUR_INSTALLATION": "Montáž vykoná náš tím. Do 2 pracovných dní vám zavoláme kvôli termínu.",
       "OWN_CERTIFIED_INSTALLER": "Montáž: vlastný certifikovaný technik, číslo certifikátu {cert}.",
       "CERTIFIED_BUSINESS": "Montáž: potvrdili ste, že ste certifikovaná firma na F-plyny."
     },

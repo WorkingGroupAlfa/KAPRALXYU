@@ -26,7 +26,7 @@
     "regionLabel": "Delivery, installation and contact",
     "freeShippingAbove": "Free shipping over {amount}",
     "freeShippingNone": "Shipping by weight",
-    "installationRegion": "Installation: {region}"
+    "installationRegion": "Installation: Bratislava and up to 100 km around"
   },
   "nav": {
     "catalog": "Catalogue",
@@ -82,13 +82,13 @@
       "browse": "Browse"
     },
     "inStock": {
-      "title": "In stock, delivered within 48 hours",
-      "subtitle": "Live stock levels, updated every hour.",
-      "all": "Everything in stock"
+      "title": "Popular air conditioners",
+      "subtitle": "Daikin and Samsung, with the installation price known up front.",
+      "all": "Full catalogue"
     },
     "installation": {
-      "title": "Installation by a certified company",
-      "body": "Only a technician with an F-gas certificate may open the refrigerant circuit. Our teams are certified and we quote the installation up front — materials included.",
+      "title": "We visit, advise and install",
+      "body": "You know the price, materials included, before work starts. We cover Bratislava and up to 100 km around it.",
       "steps": {
         "1": "Site visit or phone consultation",
         "2": "Exact quote including materials",
@@ -96,7 +96,7 @@
         "4": "Handover, training and warranty certificate"
       },
       "cta": "Book a site visit",
-      "mapCaption": "Service area: installation and service within 48 hours"
+      "mapCaption": "Installation and service: Bratislava and up to 100 km around"
     },
     "guides": {
       "title": "Before you choose",
@@ -185,7 +185,7 @@
     "warranty": {
       "title": "Warranty and service",
       "legal": "The statutory consumer warranty is 24 months from receipt of the goods.",
-      "commercial": "{brand} extends the warranty to {years, plural, =1 {1 year} other {# years}} when a certified company installs and registers the unit. In our service area we arrange a service visit within 48 hours."
+      "commercial": "{brand} extends the warranty to {years, plural, =1 {1 year} other {# years}} when a certified company installs and registers the unit."
     },
     "documents": {
       "DECLARATION_CONFORMITY": "EU declaration of conformity",
@@ -395,7 +395,7 @@
   },
   "catalog": {
     "title": "Catalogue",
-    "metaDescription": "Air conditioners, heat pumps, heating and water heaters with installation across Slovakia.",
+    "metaDescription": "Air conditioners, heat pumps, heating and water heaters with installation in Bratislava and up to 100 km around.",
     "intro": "Pick what you need — one click takes you to the models.",
     "aboutCategory": "About this category",
     "subcategories": "Subcategories",
@@ -447,7 +447,7 @@
         "multisplit-klimatizacie": "Several rooms on one outdoor unit",
         "mobilne-klimatizacie": "No outdoor unit installation",
         "prislusenstvo": "Panels, controllers and Wi-Fi modules",
-        "sluzby": "Installation by certified technicians"
+        "sluzby": "Installation including materials"
       }
     }
   },
@@ -481,10 +481,10 @@
     "products": "Recommended products"
   },
   "installationPage": {
-    "metaTitle": "Air-conditioner and heat-pump installation — certified company",
-    "metaDescription": "Installation of split air conditioners and heat pumps by F-gas certified technicians. Price up front including materials, date within 10 days, service within 48 hours.",
-    "title": "Installation by a certified company",
-    "lead": "Only a technician with an F-gas certificate may open the refrigerant circuit. Our teams are certified and we quote the installation up front — materials included.",
+    "metaTitle": "Air-conditioner and heat-pump installation — price up front",
+    "metaDescription": "Installation of split air conditioners and heat pumps. Price up front including materials, date within 10 days.",
+    "title": "We visit, advise and install",
+    "lead": "You know the price, materials included, before work starts. We cover Bratislava and up to 100 km around it.",
     "fgas": "Under Regulation (EU) 2024/573 equipment pre-charged with fluorinated refrigerant may only be commissioned by a certified person. That is why every order of a split air conditioner or heat pump asks you to choose: our installation, your own technician's certificate number, or confirmation that you are a certified company.",
     "howTitle": "How the installation works",
     "stepDetails": {
@@ -654,7 +654,7 @@
       "notice": "Your cart contains equipment pre-charged with refrigerant. Under Regulation (EU) 2024/573 only a certified person may commission it — please choose one option. Without it the order cannot be completed.",
       "legend": "Who installs the unit",
       "ours": "Installation by us",
-      "oursBody": "Certified team, date within 10 working days, price including materials per the calculator.",
+      "oursBody": "Our team, date within 10 working days, price including materials per the calculator.",
       "oursSchedule": "We agree the installation date by phone within 2 working days of the order.",
       "own": "I have my own certified technician",
       "ownBody": "Enter the F-gas certificate number of your technician or company.",
@@ -761,7 +761,7 @@
     },
     "cod": "You pay {amount} to the courier on delivery (cash or card).",
     "install": {
-      "OUR_INSTALLATION": "Our certified team installs the unit. We call within 2 working days to agree the date.",
+      "OUR_INSTALLATION": "Our team installs the unit. We call within 2 working days to agree the date.",
       "OWN_CERTIFIED_INSTALLER": "Installation: your own certified technician, certificate no. {cert}.",
       "CERTIFIED_BUSINESS": "Installation: you confirmed being an F-gas certified company."
     },

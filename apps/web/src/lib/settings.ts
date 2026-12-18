@@ -70,7 +70,6 @@ export async function getCompany(): Promise<CompanyInfo> {
     phone,
     phoneHref: `tel:${phone.replace(/[^+\d]/g, '')}`,
     email: str('email', companyDefaults.email),
-    serviceRegion: str('serviceRegion', companyDefaults.serviceRegion),
     supervisor: str('supervisor', companyDefaults.supervisor),
   };
 }

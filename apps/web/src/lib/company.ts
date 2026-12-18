@@ -22,7 +22,6 @@ export const company = {
   openingHours: { days: 'Mo-Fr', opens: '08:00', closes: '17:00' },
   odrUrl: 'https://ec.europa.eu/consumers/odr',
   foundedOn: '2026-07-17', // date of registration
-  serviceRegion: 'Bratislavský kraj', // REVIEW: company data
 } as const;
 
 export const hasPlaceholderCompanyData = company.phone.includes('X');
