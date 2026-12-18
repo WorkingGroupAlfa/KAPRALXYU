@@ -285,10 +285,7 @@ export function UiKitDemo() {
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <section aria-labelledby={`ui-${title}`}>
-      <h2
-        id={`ui-${title}`}
-        className="eyebrow mb-5 border-b border-border pb-2"
-      >
+      <h2 id={`ui-${title}`} className="eyebrow mb-5 border-b border-border pb-2">
         {title}
       </h2>
       {children}
