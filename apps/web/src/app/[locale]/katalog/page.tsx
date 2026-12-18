@@ -6,7 +6,12 @@ import { getPathname } from '@/i18n/navigation';
 import type { Locale } from '@/i18n/routing';
 import { prisma } from '@/lib/db';
 import { mediaUrl } from '@/lib/media';
-import { categoryHref, getCategoryTree, type CategoryNode } from '@/lib/catalog/tree';
+import {
+  categoryHref,
+  collectCategoryIds,
+  getCategoryTree,
+  type CategoryNode,
+} from '@/lib/catalog/tree';
 import { buildAlternates } from '@/lib/seo/alternates';
 import { breadcrumbJsonLd } from '@/lib/seo/jsonld';
 import { Breadcrumbs } from '@/components/catalog/breadcrumbs';
@@ -29,51 +34,45 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   };
 }
 
-/** Studio renders of each category (public/catalog/categories), one shared camera angle. */
-const CATEGORY_ART: Record<string, string> = {
-  'nastenne-klimatizacie': 'wall-mounted',
-  'parapetne-klimatizacie': 'floor-console',
-  'kazetove-klimatizacie': 'cassette',
-  'kanalove-klimatizacie': 'ducted',
-  'multisplit-klimatizacie': 'multi-split',
-  prislusenstvo: 'accessories',
-  sluzby: 'installation',
-};
+/** Services have no product photo: a picture of our own installation stands for them. */
+const SERVICES_PHOTO = '/works/daikin-family-house.webp';
 
 interface CategoryStats {
   count: number;
-  image: { src: string; width: number; height: number } | null;
+  /** Main photo of the product in the middle of the category's price range. */
+  photo: string | null;
 }
 
-/** Active product count per category (rolled up to parents) and one photo to represent it. */
+/** Active product count and a representative photo per category, rolled up to parents. */
 async function loadStats(tree: CategoryNode[]): Promise<Map<string, CategoryStats>> {
   const products = await prisma.product.findMany({
     where: { status: 'ACTIVE' },
     select: {
+      sku: true,
       categoryId: true,
-      primaryMedia: { select: { storageKey: true, sizeBytes: true, width: true, height: true } },
+      fulfillmentKind: true,
+      primaryMedia: { select: { storageKey: true, sizeBytes: true } },
+      variants: { where: { isDefault: true }, select: { priceCents: true }, take: 1 },
     },
-    orderBy: [{ isFeatured: 'desc' }, { createdAt: 'asc' }],
   });
-  const own = new Map<string, CategoryStats>();
-  for (const p of products) {
-    const s = own.get(p.categoryId) ?? { count: 0, image: null };
-    s.count += 1;
-    const m = p.primaryMedia;
-    if (!s.image && m && m.sizeBytes > 0)
-      s.image = { src: mediaUrl(m.storageKey), width: m.width ?? 400, height: m.height ?? 300 };
-    own.set(p.categoryId, s);
-  }
   const stats = new Map<string, CategoryStats>();
-  const visit = (node: CategoryNode): CategoryStats => {
-    const total: CategoryStats = { ...(own.get(node.id) ?? { count: 0, image: null }) };
-    for (const child of node.children) {
-      const c = visit(child);
-      total.count += c.count;
-      total.image ??= c.image;
-    }
-    stats.set(node.id, total);
-    return total;
+  const visit = (node: CategoryNode) => {
+    node.children.forEach(visit);
+    const ids = new Set(collectCategoryIds(node));
+    const inside = products.filter((p) => ids.has(p.categoryId));
+    // Multi-split mixes outdoor units (pallet) with indoor ones that look like the other categories.
+    const pallets = inside.filter((p) => p.fulfillmentKind === 'PALLET');
+    const priced = (pallets.length > 0 ? pallets : inside)
+      .flatMap((p) => {
+        const price = p.variants[0]?.priceCents;
+        const media = p.primaryMedia;
+        return price && media && media.sizeBytes > 0
+          ? [{ price, sku: p.sku, key: media.storageKey }]
+          : [];
+      })
+      .sort((a, b) => a.price - b.price || a.sku.localeCompare(b.sku));
+    const middle = priced[Math.floor((priced.length - 1) / 2)];
+    stats.set(node.id, { count: inside.length, photo: middle ? mediaUrl(middle.key) : null });
   };
   tree.forEach(visit);
   return stats;
@@ -105,11 +104,12 @@ export default async function CatalogPage({ params }: Props) {
   const others = tree.filter((r) => r !== acRoot && filled(r));
 
   const tile = (node: CategoryNode, size: 'lg' | 'sm') => {
-    const art = CATEGORY_ART[node.key];
     const tr = node.translations[locale];
     const href = categoryHref(node, locale);
     const s = stats.get(node.id);
     if (!tr || !href || !s) return null;
+    const services = node.key === 'sluzby';
+    const photo = services ? SERVICES_PHOTO : s.photo;
     const note = hint(node.key) ?? tr.metaDescription;
     return (
       <li key={node.id}>
@@ -118,28 +118,19 @@ export default async function CatalogPage({ params }: Props) {
           className={`group flex h-full overflow-hidden rounded border border-border bg-paper no-underline transition hover:border-ink hover:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.25)] focus-visible:border-ink ${size === 'lg' ? 'sm:flex-col' : ''}`}
         >
           <div
-            className={`relative flex items-center justify-center overflow-hidden bg-[#F2F3F5] min-h-36 w-2/5 shrink-0 ${size === 'lg' ? 'sm:aspect-[4/3] sm:w-full' : 'sm:min-h-48'}`}
+            className={`relative flex items-center justify-center overflow-hidden min-h-36 w-2/5 shrink-0 ${size === 'lg' ? 'sm:aspect-[4/3] sm:w-full' : 'sm:min-h-48'}`}
           >
-            {art ? (
+            {photo ? (
               <Image
-                src={`/catalog/categories/${art}.webp`}
+                src={photo}
                 alt=""
                 fill
-                className="object-contain transition-transform duration-300 group-hover:scale-105 sm:object-cover"
+                className={`transition-transform duration-300 group-hover:scale-105 ${services ? 'object-cover' : 'object-contain'}`}
                 sizes={
                   size === 'lg'
                     ? '(min-width: 1280px) 240px, (min-width: 640px) 45vw, 40vw'
                     : '(min-width: 1024px) 260px, 40vw'
                 }
-              />
-            ) : s.image ? (
-              <Image
-                src={s.image.src}
-                alt=""
-                width={s.image.width}
-                height={s.image.height}
-                className="max-h-[70%] w-auto max-w-[75%] object-contain transition-transform duration-300 group-hover:scale-105"
-                sizes="240px"
               />
             ) : (
               <IndoorUnitSchematic className="h-auto w-2/5 text-steel" />
