@@ -1,7 +1,7 @@
 /**
  * Category copy shown below the product listing. The intro becomes a two-column lead (title on the
  * left, large first paragraph + remaining paragraphs on the right); the long SEO text is split at
- * its <h2> headings into numbered cards on a full-width grid, so it reads as sections instead of
+ * its <h2> headings into cards on a full-width grid, so it reads as sections instead of
  * one long column. All text stays server-rendered for crawlers.
  */
 
@@ -58,19 +58,13 @@ export function CategoryStory({
     <section aria-label={eyebrow} className={className}>
       <div className="grid gap-8 border-t border-border pt-12 lg:grid-cols-12 lg:gap-12">
         <div className="lg:col-span-4">
-          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-frost-strong">
-            {eyebrow}
-          </p>
-          <h2 className="mt-3 text-2xl md:text-3xl">{title}</h2>
-          <div
-            aria-hidden="true"
-            className="mt-5 h-1 w-20 rounded-full bg-linear-to-r from-frost to-ember"
-          />
+          <p className="eyebrow">{eyebrow}</p>
+          <h2 className="mt-1">{title}</h2>
         </div>
         <div className="lg:col-span-8">
           {lead.first ? (
             <div
-              className="text-lg leading-relaxed text-ink md:text-xl [&_p]:m-0"
+              className="text-lg leading-relaxed text-ink [&_p]:m-0"
               dangerouslySetInnerHTML={{ __html: lead.first }}
             />
           ) : null}
@@ -84,23 +78,20 @@ export function CategoryStory({
       </div>
 
       {chapters.length > 0 ? (
-        <ol className="mt-12 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+        <ul className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
           {chapters.map((c, i) => (
             <li
               key={i}
-              className="flex flex-col rounded border border-border bg-surface p-6 transition-colors hover:border-frost"
+              className="flex flex-col rounded bg-surface p-5 md:p-6 md:max-xl:last:odd:col-span-2 xl:last:[&:nth-child(3n+1)]:col-span-3"
             >
-              <span className="data text-sm font-semibold text-frost-strong">
-                {String(i + 1).padStart(2, '0')}
-              </span>
-              {c.title ? <h3 className="mt-2 text-lg leading-snug">{c.title}</h3> : null}
+              {c.title ? <h3 className="text-lg leading-snug">{c.title}</h3> : null}
               <div
                 className={`mt-3 text-sm leading-relaxed text-steel ${prose}`}
                 dangerouslySetInnerHTML={{ __html: c.html }}
               />
             </li>
           ))}
-        </ol>
+        </ul>
       ) : null}
     </section>
   );

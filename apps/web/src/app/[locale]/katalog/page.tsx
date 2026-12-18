@@ -115,21 +115,21 @@ export default async function CatalogPage({ params }: Props) {
       <li key={node.id}>
         <a
           href={href}
-          className="group flex h-full flex-col overflow-hidden rounded border border-border bg-paper no-underline transition hover:-translate-y-0.5 hover:border-ink hover:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.25)] focus-visible:border-ink"
+          className={`group flex h-full overflow-hidden rounded border border-border bg-paper no-underline transition hover:border-ink hover:shadow-[0_8px_24px_-12px_rgba(0,0,0,0.25)] focus-visible:border-ink ${size === 'lg' ? 'sm:flex-col' : ''}`}
         >
           <div
-            className={`relative flex items-center justify-center overflow-hidden bg-[#F2F3F5] ${size === 'lg' ? 'aspect-[4/3]' : 'aspect-[16/9]'}`}
+            className={`relative flex items-center justify-center overflow-hidden bg-[#F2F3F5] min-h-36 w-2/5 shrink-0 ${size === 'lg' ? 'sm:aspect-[4/3] sm:w-full' : 'sm:min-h-48'}`}
           >
             {art ? (
               <Image
                 src={`/catalog/categories/${art}.webp`}
                 alt=""
                 fill
-                className="object-cover transition-transform duration-300 group-hover:scale-105"
+                className="object-contain transition-transform duration-300 group-hover:scale-105 sm:object-cover"
                 sizes={
                   size === 'lg'
-                    ? '(min-width: 1280px) 240px, (min-width: 640px) 45vw, 90vw'
-                    : '(min-width: 1024px) 400px, 90vw'
+                    ? '(min-width: 1280px) 240px, (min-width: 640px) 45vw, 40vw'
+                    : '(min-width: 1024px) 260px, 40vw'
                 }
               />
             ) : s.image ? (
@@ -145,13 +145,11 @@ export default async function CatalogPage({ params }: Props) {
               <IndoorUnitSchematic className="h-auto w-2/5 text-steel" />
             )}
           </div>
-          <div className="flex flex-1 flex-col p-5">
-            <span
-              className={`font-display font-semibold text-ink ${size === 'lg' ? 'text-xl' : 'text-lg'}`}
-            >
+          <div className="flex min-w-0 flex-1 flex-col p-4 sm:p-5">
+            <span className="font-display text-lg font-semibold leading-snug text-ink">
               {tr.name}
             </span>
-            {note ? <span className="mt-1.5 line-clamp-2 text-sm text-steel">{note}</span> : null}
+            {note ? <span className="mt-1.5 text-sm text-steel">{note}</span> : null}
             <span className="mt-auto inline-flex items-center gap-1.5 pt-4 text-sm font-semibold text-frost-strong">
               {t('index.browse')}
               <ArrowRight
@@ -167,7 +165,7 @@ export default async function CatalogPage({ params }: Props) {
   };
 
   return (
-    <div className="container-content py-8 md:py-12">
+    <div className="container-content page-gap">
       <JsonLd
         data={breadcrumbJsonLd([
           { name: tc('home'), href: home },
@@ -186,27 +184,23 @@ export default async function CatalogPage({ params }: Props) {
       {acRoot && acTypes.length > 0 ? (
         <section className="mt-10" aria-labelledby="catalog-ac">
           <div className="flex flex-wrap items-center justify-between gap-3">
-            <h2 id="catalog-ac" className="text-2xl">
-              {t('index.acByType')}
-            </h2>
+            <h2 id="catalog-ac">{t('index.acByType')}</h2>
             {acHref ? (
               <a href={acHref} className={buttonClassName('secondary', 'sm', 'no-underline')}>
                 {t('index.allAc')}
               </a>
             ) : null}
           </div>
-          <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
+          <ul className="mt-5 grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3 xl:grid-cols-5">
             {acTypes.map((n) => tile(n, 'lg'))}
           </ul>
         </section>
       ) : null}
 
       {others.length > 0 ? (
-        <section className="mt-14" aria-labelledby="catalog-more">
-          <h2 id="catalog-more" className="text-2xl">
-            {t('index.more')}
-          </h2>
-          <ul className="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <section className="mt-12 md:mt-16" aria-labelledby="catalog-more">
+          <h2 id="catalog-more">{t('index.more')}</h2>
+          <ul className="mt-5 grid gap-3 sm:gap-4 md:grid-cols-2">
             {others.map((n) => tile(n, 'sm'))}
           </ul>
         </section>

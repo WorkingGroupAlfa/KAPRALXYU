@@ -139,7 +139,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
 
   return (
     <AlternateLinksProvider links={alternateLinks}>
-      <div className="container-content py-8 md:py-12">
+      <div className="container-content page-gap">
         <JsonLd data={[breadcrumbJsonLd(crumbs), faqJsonLd(faq)]} />
         <Breadcrumbs items={crumbs} />
         <Banners placement="category_top" locale={locale} className="mt-4" />
@@ -170,7 +170,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
           </nav>
         ) : null}
 
-        <div className="mt-8 grid gap-8 lg:grid-cols-12">
+        <div className="mt-6 grid gap-4 md:mt-8 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-3">
             <Filters filters={filters} facets={listing.facets} total={listing.total} />
           </div>
@@ -181,11 +181,11 @@ export default async function CategoryPage({ params, searchParams }: Props) {
               </p>
               <SortSelect filters={filters} />
             </div>
-            <p className="mt-2 text-sm text-steel lg:hidden" aria-live="polite">
+            <p className="text-sm text-steel lg:hidden" aria-live="polite">
               {t('results', { count: listing.total })}
             </p>
             {listing.items.length > 0 ? (
-              <ul className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+              <ul className="mt-4 grid gap-4 sm:grid-cols-2 lg:mt-6 xl:grid-cols-3">
                 {listing.items.map((p, i) => (
                   <li key={p.id}>
                     <ProductCard
@@ -215,12 +215,12 @@ export default async function CategoryPage({ params, searchParams }: Props) {
           title={h1}
           introHtml={intro}
           seoHtml={tr.seoFooterHtml}
-          className="mt-20"
+          className="mt-16"
         />
 
         {faq.length > 0 ? (
-          <div className="mt-16 max-w-[46rem]">
-            <FaqAccordion items={faq} title={t('faq')} />
+          <div className="mt-16">
+            <FaqAccordion items={faq} title={t('faq')} split />
           </div>
         ) : null}
 

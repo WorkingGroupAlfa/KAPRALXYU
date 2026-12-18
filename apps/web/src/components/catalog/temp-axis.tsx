@@ -76,8 +76,8 @@ export function TempAxisRange({
         ))}
       </div>
       <div className="mt-6 flex justify-between">
-        <span className="eyebrow">{labels.cooling}</span>
-        <span className="eyebrow">{labels.heating}</span>
+        <span className="eyebrow first-letter:uppercase">{labels.cooling}</span>
+        <span className="eyebrow first-letter:uppercase">{labels.heating}</span>
       </div>
     </figure>
   );
@@ -96,8 +96,8 @@ export function TempAxisTrack({
   return (
     <div className={cn('relative', className)} role="group" aria-label={labels.axis}>
       <div className="mb-3 flex justify-between">
-        <span className="eyebrow">{labels.cooling}</span>
-        <span className="eyebrow">{labels.heating}</span>
+        <span className="eyebrow first-letter:uppercase">{labels.cooling}</span>
+        <span className="eyebrow first-letter:uppercase">{labels.heating}</span>
       </div>
       <div className="temp-axis h-[3px] w-full rounded" aria-hidden="true" />
       {children}

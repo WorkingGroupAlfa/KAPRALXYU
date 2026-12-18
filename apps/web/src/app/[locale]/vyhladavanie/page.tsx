@@ -33,7 +33,7 @@ export default async function SearchPage({ params, searchParams }: Props) {
   const results = query.length >= 2 ? await search(query, locale) : null;
 
   return (
-    <div className="container-content py-8 md:py-12">
+    <div className="container-content page-gap">
       <h1>{query ? t('titleFor', { query }) : t('title')}</h1>
       <div className="mt-6 max-w-xl">
         <SearchBox />

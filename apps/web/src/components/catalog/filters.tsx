@@ -32,6 +32,11 @@ const KW_STEPS = [
 
 const NOISE_STEPS = [20, 22, 25, 30] as const;
 
+/** Filter groups: a hairline between them, options close together so a group reads as one block. */
+const groupClass = 'flex flex-col border-t border-border py-4 first:border-t-0 first:pt-0';
+/** Floated, so the legend sits inside the padding instead of on the fieldset border. */
+const legendClass = 'float-left mb-1 w-full font-semibold';
+
 export function Filters(props: FiltersProps) {
   const t = useTranslations('catalog.filters');
   const [open, setOpen] = React.useState(false);
@@ -43,10 +48,11 @@ export function Filters(props: FiltersProps) {
         <FilterForm {...props} />
       </aside>
       {/* Mobile: button + sheet */}
-      <div className="flex min-w-0 flex-wrap items-center gap-2 lg:hidden">
+      <div className="flex min-w-0 items-center gap-3 lg:hidden">
         <Button
           variant="secondary"
           size="md"
+          className="shrink-0"
           onClick={() => setOpen(true)}
           aria-haspopup="dialog"
           aria-expanded={open}
@@ -114,14 +120,14 @@ export function SortSelect({
   const id = React.useId();
   return (
     <div className={cn('flex min-w-0 items-center gap-2', className)}>
-      <label htmlFor={id} className="shrink-0 text-sm text-steel">
+      <label htmlFor={id} className="sr-only shrink-0 text-sm text-steel sm:not-sr-only">
         {t('label')}
       </label>
       <select
         id={id}
         value={filters.sort}
         onChange={(e) => apply({ ...filters, sort: e.target.value as ListingFilters['sort'] })}
-        className="h-10 min-w-0 max-w-full rounded border border-border-strong bg-paper px-2 text-base"
+        className="h-12 min-w-0 max-w-full rounded border border-border-strong bg-paper px-2 text-base lg:h-10"
       >
         {SORT_OPTIONS.map((o) => (
           <option key={o} value={o}>
@@ -146,12 +152,12 @@ function FilterForm({ filters, facets }: FiltersProps) {
   };
 
   return (
-    <form className="flex flex-col gap-6" onSubmit={(e) => e.preventDefault()}>
+    <form className="flex flex-col" onSubmit={(e) => e.preventDefault()}>
       {activeCount > 0 ? (
         <button
           type="button"
           onClick={() => apply({ sort: filters.sort })}
-          className="inline-flex items-center gap-1 self-start text-sm font-semibold hover:underline"
+          className="mb-4 inline-flex min-h-10 items-center gap-1 self-start text-sm font-semibold hover:underline"
         >
           <X className="size-4" aria-hidden="true" strokeWidth={1.5} />
           {t('reset')} ({activeCount})
@@ -159,8 +165,8 @@ function FilterForm({ filters, facets }: FiltersProps) {
       ) : null}
 
       {facets.kwRange ? (
-        <fieldset className="flex flex-col gap-2">
-          <legend className="mb-2 text-sm font-semibold">{t('capacity')}</legend>
+        <fieldset className={groupClass}>
+          <legend className={legendClass}>{t('capacity')}</legend>
           {KW_STEPS.filter(
             (s) => facets.kwRange && s.max >= facets.kwRange.min && s.min <= facets.kwRange.max,
           ).map((s) => {
@@ -168,7 +174,7 @@ function FilterForm({ filters, facets }: FiltersProps) {
             return (
               <label
                 key={s.label}
-                className="flex min-h-10 cursor-pointer items-center gap-2 text-base"
+                className="flex min-h-11 cursor-pointer items-center gap-3 text-base lg:min-h-9"
               >
                 <input
                   type="radio"
@@ -185,9 +191,9 @@ function FilterForm({ filters, facets }: FiltersProps) {
         </fieldset>
       ) : null}
 
-      <fieldset className="flex flex-col gap-2">
-        <legend className="mb-2 text-sm font-semibold">{t('availability')}</legend>
-        <label className="flex min-h-10 cursor-pointer items-center gap-2 text-base">
+      <fieldset className={groupClass}>
+        <legend className={legendClass}>{t('availability')}</legend>
+        <label className="flex min-h-11 cursor-pointer items-center gap-3 text-base lg:min-h-9">
           <input
             type="checkbox"
             checked={Boolean(filters.stock)}
@@ -199,9 +205,9 @@ function FilterForm({ filters, facets }: FiltersProps) {
       </fieldset>
 
       {facets.priceRange ? (
-        <fieldset className="flex flex-col gap-2">
-          <legend className="mb-2 text-sm font-semibold">{t('price')}</legend>
-          <div className="flex items-center gap-2">
+        <fieldset className={groupClass}>
+          <legend className={legendClass}>{t('price')}</legend>
+          <div className="flex items-end gap-2">
             <PriceInput
               label={t('from')}
               placeholder={String(facets.priceRange.min)}
@@ -217,7 +223,9 @@ function FilterForm({ filters, facets }: FiltersProps) {
                 })
               }
             />
-            <span aria-hidden="true">–</span>
+            <span aria-hidden="true" className="pb-2">
+              –
+            </span>
             <PriceInput
               label={t('to')}
               placeholder={String(facets.priceRange.max)}
@@ -238,12 +246,12 @@ function FilterForm({ filters, facets }: FiltersProps) {
       ) : null}
 
       {facets.brands.length > 1 ? (
-        <fieldset className="flex flex-col gap-2">
-          <legend className="mb-2 text-sm font-semibold">{t('brand')}</legend>
+        <fieldset className={groupClass}>
+          <legend className={legendClass}>{t('brand')}</legend>
           {facets.brands.map((b) => (
             <label
               key={b.slug}
-              className="flex min-h-10 cursor-pointer items-center gap-2 text-base"
+              className="flex min-h-11 cursor-pointer items-center gap-3 text-base lg:min-h-9"
             >
               <input
                 type="checkbox"
@@ -258,12 +266,12 @@ function FilterForm({ filters, facets }: FiltersProps) {
       ) : null}
 
       {facets.classes.length > 1 ? (
-        <fieldset className="flex flex-col gap-2">
-          <legend className="mb-2 text-sm font-semibold">{t('energyClass')}</legend>
+        <fieldset className={groupClass}>
+          <legend className={legendClass}>{t('energyClass')}</legend>
           {facets.classes.map((c) => (
             <label
               key={c.value}
-              className="flex min-h-10 cursor-pointer items-center gap-2 text-base"
+              className="flex min-h-11 cursor-pointer items-center gap-3 text-base lg:min-h-9"
             >
               <input
                 type="checkbox"
@@ -285,10 +293,13 @@ function FilterForm({ filters, facets }: FiltersProps) {
         </fieldset>
       ) : null}
 
-      <fieldset className="flex flex-col gap-2">
-        <legend className="mb-2 text-sm font-semibold">{t('noise')}</legend>
+      <fieldset className={groupClass}>
+        <legend className={legendClass}>{t('noise')}</legend>
         {NOISE_STEPS.map((n) => (
-          <label key={n} className="flex min-h-10 cursor-pointer items-center gap-2 text-base">
+          <label
+            key={n}
+            className="flex min-h-11 cursor-pointer items-center gap-3 text-base lg:min-h-9"
+          >
             <input
               type="radio"
               name="noise"
@@ -302,9 +313,9 @@ function FilterForm({ filters, facets }: FiltersProps) {
         ))}
       </fieldset>
 
-      <fieldset className="flex flex-col gap-2">
-        <legend className="mb-2 text-sm font-semibold">{t('features')}</legend>
-        <label className="flex min-h-10 cursor-pointer items-center gap-2 text-base">
+      <fieldset className={groupClass}>
+        <legend className={legendClass}>{t('features')}</legend>
+        <label className="flex min-h-11 cursor-pointer items-center gap-3 text-base lg:min-h-9">
           <input
             type="checkbox"
             checked={Boolean(filters.inverter)}
@@ -313,7 +324,7 @@ function FilterForm({ filters, facets }: FiltersProps) {
           />
           {t('inverter')}
         </label>
-        <label className="flex min-h-10 cursor-pointer items-center gap-2 text-base">
+        <label className="flex min-h-11 cursor-pointer items-center gap-3 text-base lg:min-h-9">
           <input
             type="checkbox"
             checked={Boolean(filters.wifi)}
@@ -326,7 +337,7 @@ function FilterForm({ filters, facets }: FiltersProps) {
           ? facets.refrigerants.map((r) => (
               <label
                 key={r.value}
-                className="flex min-h-10 cursor-pointer items-center gap-2 text-base"
+                className="flex min-h-11 cursor-pointer items-center gap-3 text-base lg:min-h-9"
               >
                 <input
                   type="radio"
