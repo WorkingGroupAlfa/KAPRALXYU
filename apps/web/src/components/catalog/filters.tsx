@@ -6,6 +6,7 @@ import { useLocale, useTranslations } from 'next-intl';
 import { usePathname, useRouter } from 'next/navigation';
 import type { EnergyClass } from '@karpan/db';
 import { cn } from '@/lib/cn';
+import { fieldFocusClassName } from '@/components/ui/field';
 import { energyClassLabel } from '@/lib/catalog/energy-class';
 import { serializeFilters, SORT_OPTIONS, type ListingFilters } from '@/lib/catalog/filters';
 import type { ListingResult } from '@/lib/catalog/products';
@@ -392,7 +393,10 @@ function PriceInput({
         onChange={(e) => setLocal(e.target.value)}
         onBlur={commit}
         onKeyDown={(e) => e.key === 'Enter' && commit()}
-        className="h-10 w-full rounded border border-border-strong bg-paper px-2 text-base text-ink data"
+        className={cn(
+          'data h-10 w-full rounded border border-border-strong bg-paper px-2 text-base text-ink',
+          fieldFocusClassName,
+        )}
       />
     </label>
   );

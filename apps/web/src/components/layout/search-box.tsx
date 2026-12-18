@@ -5,6 +5,7 @@ import { Search } from 'lucide-react';
 import { useLocale, useTranslations } from 'next-intl';
 import { useRouter } from '@/i18n/navigation';
 import { cn } from '@/lib/cn';
+import { fieldFocusClassName } from '@/components/ui/field';
 import type { SearchSuggestion } from '@/lib/catalog/search';
 
 /**
@@ -109,6 +110,7 @@ export function SearchBox({ className, compact }: { className?: string; compact?
           enterKeyHint="search"
           className={cn(
             'w-full rounded border border-border-strong bg-paper pl-10 pr-3 text-base placeholder:text-steel/80 hover:border-ink',
+            fieldFocusClassName,
             compact ? 'h-10' : 'h-12',
           )}
         />

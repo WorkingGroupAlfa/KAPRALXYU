@@ -14,8 +14,8 @@ import { Select } from '@/components/ui/select';
 import { Textarea } from '@/components/ui/textarea';
 
 /**
- * Callback request (phone + time window) and site-visit request. Validation on blur, errors next
- * to the field explaining how to fix them, honeypot + fill-time as bot protection.
+ * Callback request (phone + time window) and site-visit request. Validated on leaving a field, then
+ * as you type; errors next to the field explain how to fix them, honeypot + fill-time as bot protection.
  */
 
 const callbackSchema = z.object({
@@ -34,7 +34,7 @@ export function CallbackForm({ compact, onDone }: { compact?: boolean; onDone?: 
   const honeypot = React.useRef<HTMLInputElement>(null);
   const form = useForm<CallbackValues>({
     resolver: zodResolver(callbackSchema),
-    mode: 'onBlur',
+    mode: 'onTouched',
     defaultValues: { timeWindow: 'anytime' },
   });
   const e = form.formState.errors;
@@ -139,7 +139,7 @@ export function SiteVisitForm() {
   const honeypot = React.useRef<HTMLInputElement>(null);
   const form = useForm<VisitValues>({
     resolver: zodResolver(visitSchema),
-    mode: 'onBlur',
+    mode: 'onTouched',
     defaultValues: { buildingType: 'flat', roomAreaM2: '', email: '' },
   });
   const e = form.formState.errors;

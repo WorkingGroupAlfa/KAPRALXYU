@@ -459,7 +459,7 @@ html[data-input='pointer'] :focus-visible {
   outline-color: transparent;
 }
 @supports selector(:open) {
-  html[data-input='pointer'] select:focus-visible:not(:open) {
+  html[data-input='pointer'] select:focus-visible:not(:open, [aria-invalid='true']) {
     border-color: var(--border-strong);
     box-shadow: none;
   }

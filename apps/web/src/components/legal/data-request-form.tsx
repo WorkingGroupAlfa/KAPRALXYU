@@ -29,7 +29,7 @@ export function DataRequestForm() {
   const honeypot = React.useRef<HTMLInputElement>(null);
   const form = useForm<Values>({
     resolver: zodResolver(schema),
-    mode: 'onBlur',
+    mode: 'onTouched',
     defaultValues: { kind: 'ACCESS' },
   });
   const e = form.formState.errors;

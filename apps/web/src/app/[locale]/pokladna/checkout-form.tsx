@@ -78,7 +78,7 @@ export function CheckoutForm({
   const defaultPayment = paymentOptions.find((p) => p.available)?.provider ?? 'bank_transfer';
   const form = useForm<Values>({
     resolver: zodResolver(checkoutInputSchema),
-    mode: 'onBlur',
+    mode: 'onTouched',
     defaultValues: {
       email: '',
       phone: '',
