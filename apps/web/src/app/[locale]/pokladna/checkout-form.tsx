@@ -174,7 +174,8 @@ export function CheckoutForm({
     Boolean(
       v.installChoice && (v.installChoice !== 'OWN_CERTIFIED_INSTALLER' || v.installerCertNumber),
     );
-  const paymentDone = Boolean(v.paymentProvider);
+  // A preselected method the order does not qualify for is not a completed step.
+  const paymentDone = paymentOptions.some((p) => p.provider === v.paymentProvider && p.available);
   type StepKey = 'contact' | 'delivery' | 'installation' | 'payment' | 'summary';
   const steps: Array<{ key: StepKey; done: boolean }> = [
     { key: 'contact', done: contactDone },
@@ -254,7 +255,7 @@ export function CheckoutForm({
   const sectionNumber = (key: string) => steps.findIndex((s) => s.key === key) + 1;
 
   return (
-    <form noValidate onSubmit={onSubmit} className="mt-8 grid gap-10 lg:grid-cols-12">
+    <form noValidate onSubmit={onSubmit} className="mt-6 grid gap-8 lg:grid-cols-12 lg:gap-10">
       {/* Progress */}
       <nav aria-label={t('progress')} className="lg:col-span-12">
         <ol className="flex flex-wrap gap-x-6 gap-y-2 border-b border-border pb-4 text-sm">
@@ -301,9 +302,7 @@ export function CheckoutForm({
         {/* 1 CONTACT */}
         <section id="step-contact" aria-labelledby="h-contact" className="scroll-mt-24">
           <h2 id="h-contact" className="flex items-baseline gap-3">
-            <span className="data text-lg text-steel">
-              {String(sectionNumber('contact')).padStart(2, '0')}
-            </span>
+            <span className="text-steel">{sectionNumber('contact')}.</span>
             {t('steps.contact')}
           </h2>
           <div className="mt-5 grid gap-4 md:grid-cols-2">
@@ -386,9 +385,7 @@ export function CheckoutForm({
         {/* 2 DELIVERY */}
         <section id="step-delivery" aria-labelledby="h-delivery" className="scroll-mt-24">
           <h2 id="h-delivery" className="flex items-baseline gap-3">
-            <span className="data text-lg text-steel">
-              {String(sectionNumber('delivery')).padStart(2, '0')}
-            </span>
+            <span className="text-steel">{sectionNumber('delivery')}.</span>
             {t('steps.delivery')}
           </h2>
           <div className="mt-5 grid gap-4 md:grid-cols-6">
@@ -412,7 +409,7 @@ export function CheckoutForm({
               label={t('fields.city')}
               required
               error={err('shipping.city', 'city')}
-              className="md:col-span-3"
+              className="md:col-span-2"
             >
               <Input autoComplete="address-level2" {...register('shipping.city')} />
             </Field>
@@ -420,7 +417,7 @@ export function CheckoutForm({
               label={t('fields.postalCode')}
               required
               error={err('shipping.postalCode', 'postalCode')}
-              className="md:col-span-1"
+              className="md:col-span-2"
             >
               <Input
                 autoComplete="postal-code"
@@ -570,9 +567,7 @@ export function CheckoutForm({
         {cart.requiresInstallChoice ? (
           <section id="step-installation" aria-labelledby="h-installation" className="scroll-mt-24">
             <h2 id="h-installation" className="flex items-baseline gap-3">
-              <span className="data text-lg text-steel">
-                {String(sectionNumber('installation')).padStart(2, '0')}
-              </span>
+              <span className="text-steel">{sectionNumber('installation')}.</span>
               {t('steps.installation')}
             </h2>
             <div className="mt-4 rounded border border-border bg-surface p-4 text-sm">
@@ -734,9 +729,7 @@ export function CheckoutForm({
         {/* 4 PAYMENT */}
         <section id="step-payment" aria-labelledby="h-payment" className="scroll-mt-24">
           <h2 id="h-payment" className="flex items-baseline gap-3">
-            <span className="data text-lg text-steel">
-              {String(sectionNumber('payment')).padStart(2, '0')}
-            </span>
+            <span className="text-steel">{sectionNumber('payment')}.</span>
             {t('steps.payment')}
           </h2>
           <fieldset className="mt-5">
@@ -789,9 +782,7 @@ export function CheckoutForm({
         {/* 5 SUMMARY */}
         <section id="step-summary" aria-labelledby="h-summary" className="scroll-mt-24">
           <h2 id="h-summary" className="flex items-baseline gap-3">
-            <span className="data text-lg text-steel">
-              {String(sectionNumber('summary')).padStart(2, '0')}
-            </span>
+            <span className="text-steel">{sectionNumber('summary')}.</span>
             {t('steps.summary')}
           </h2>
           <Field label={t('fields.note')} optionalLabel={t('optional')} className="mt-5">
@@ -877,7 +868,7 @@ export function CheckoutForm({
 
       {/* Desktop summary */}
       <aside className="hidden lg:col-span-5 lg:block" aria-label={t('summary.title')}>
-        <div className="sticky top-24 rounded border border-border p-5">
+        <div className="sticky top-24 rounded border border-border p-6">
           <h2 className="text-lg">{t('summary.title')}</h2>
           <div className="mt-4">
             <Summary />
@@ -895,7 +886,7 @@ export function CheckoutForm({
             <li key={l.id} className="flex justify-between gap-3 py-2">
               <span>
                 <span className="font-semibold">{l.name}</span>
-                {l.variantLabel ? <span className="text-steel"> · {l.variantLabel}</span> : null}
+                {l.variantLabel ? <span className="block text-steel">{l.variantLabel}</span> : null}
                 <span className="data block text-xs text-steel">
                   {l.quantity} × {money(l.unitPriceCents)}
                 </span>
@@ -913,7 +904,7 @@ export function CheckoutForm({
             </li>
           ) : null}
         </ul>
-        <dl className="flex flex-col gap-1 border-t border-border pt-3">
+        <dl className="flex flex-col gap-1.5 border-t border-border pt-3">
           {cart.recyclingFeesCents ? (
             <div className="flex justify-between">
               <dt className="text-steel">{t('summary.recyclingFeeOfWhich')}</dt>
@@ -964,7 +955,7 @@ export function CheckoutForm({
           </span>
         </div>
         <p className="-mt-2 text-right text-xs text-steel">{tc('withVat')}</p>
-        <ul className="mt-2 flex flex-col gap-1.5 border-t border-border pt-3 text-xs text-steel">
+        <ul className="mt-2 flex flex-col gap-1.5 border-t border-border pt-3 text-sm text-steel">
           <li className="flex items-center gap-2">
             <Undo2 className="size-3.5" aria-hidden="true" strokeWidth={1.5} />
             {t('trust.returns')}
@@ -977,7 +968,7 @@ export function CheckoutForm({
             <Phone className="size-3.5" aria-hidden="true" strokeWidth={1.5} />
             <a
               href={phone.href}
-              className="data inline-flex min-h-6 items-center font-semibold text-ink"
+              className="data inline-flex min-h-6 items-center font-semibold text-ink no-underline hover:underline"
             >
               {phone.display}
             </a>

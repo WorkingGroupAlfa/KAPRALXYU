@@ -40,7 +40,7 @@ export default async function CheckoutPage({ params }: Props) {
 
   if (!data) {
     return (
-      <div className="container-content py-12">
+      <div className="container-content page-gap">
         <h1>{t('title')}</h1>
         <div className="mt-6 max-w-[40rem] rounded border border-border p-6">
           <p className="font-semibold">{t('emptyTitle')}</p>
@@ -54,7 +54,7 @@ export default async function CheckoutPage({ params }: Props) {
   }
 
   return (
-    <div className="container-content py-8 md:py-12">
+    <div className="container-content page-gap">
       <h1>{t('title')}</h1>
       <p className="mt-2 max-w-[40rem] text-steel">{t('lead')}</p>
       <Banners placement="checkout" locale={locale} className="mt-6" />
