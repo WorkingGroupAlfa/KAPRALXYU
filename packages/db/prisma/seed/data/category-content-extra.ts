@@ -32,7 +32,7 @@ export const categoryContentExtraSk: Record<string, { intro: string; seo: string
   },
   'tepelne-cerpadla': {
     intro:
-      '<p>Skladom máme najžiadanejšie výkony 6 – 10 kW; ostatné dodáme do dvoch týždňov. Termín montáže dohodneme po obhliadke, spravidla do troch týždňov.</p>',
+      '<p>Zariadenia dodávame na objednávku. Termín montáže dohodneme po obhliadke, spravidla do troch týždňov.</p>',
     seo: '<h2>Životnosť a čo ovplyvňuje</h2><p>Kompresor je srdcom systému a jeho životnosť skracuje časté cyklovanie — dôsledok predimenzovania alebo chýbajúcej akumulačnej nádoby. Správne navrhnutý systém beží dlho a plynulo v nízkych otáčkach, má vyšší SCOP a vydrží 20 rokov. Ročný servis s kontrolou tesnosti a nastavenia je preto investíciou, nie nákladom.</p>',
   },
   vykurovanie: {
@@ -42,7 +42,7 @@ export const categoryContentExtraSk: Record<string, { intro: string; seo: string
   },
   'ohrievace-vody': {
     intro:
-      '<p>Skladom sú aj malé beztlakové ohrievače 5 – 15 l pod umývadlo do kuchyne či garáže.</p>',
+      '<p>V ponuke sú aj malé beztlakové ohrievače 5 – 15 l pod umývadlo do kuchyne či garáže.</p>',
     seo: '<h2>Ohrev vody a fotovoltika</h2><p>Zásobníkový ohrievač alebo tepelné čerpadlo na ohrev vody je najjednoduchší spôsob, ako využiť prebytky z fotovoltiky: regulátor prebytkov alebo funkcia smart-grid presmeruje energiu do nádrže cez deň a večer máte teplú vodu „zadarmo“. Pri kúpe preto sledujte, či má zariadenie vstup pre externý signál.</p>',
   },
   prislusenstvo: {
@@ -61,19 +61,19 @@ const categoryContentExtraBase: Record<string, Record<'sk' | 'en' | 'de', Catego
   klimatizacie: {
     sk: {
       introExtra:
-        '<p>Skladom držíme najžiadanejšie výkony 2,5 a 3,5 kW; ostatné modely dodávame do 5 – 10 dní. Kúpiť môžete samotné zariadenie s certifikátom vlastného montážnika alebo kompletný balík s našou montážou, ktorej cenu vidíte hneď na karte produktu. Poradíme aj telefonicky — po-pi 8:00 – 17:00.</p>',
+        '<p>Klimatizácie dodávame na objednávku, termín dodania vidíte pri každom modeli. Kúpiť môžete samotné zariadenie s certifikátom vlastného montážnika alebo kompletný balík s našou montážou, ktorej cenu vidíte hneď na karte produktu. Poradíme aj telefonicky — po-pi 8:00 – 17:00.</p>',
       seoExtra:
         '<h2>Čo je v cene a čo si priplatíte</h2><p>Cena zariadenia zahŕňa vnútornú aj vonkajšiu jednotku, diaľkový ovládač a dokumentáciu; recyklačný poplatok uvádzame osobitne. Základná montáž obsahuje konzolu, 3 m potrubia, odvod kondenzátu a uvedenie do prevádzky; príplatkové sú ďalšie metre potrubia (bežne 1 – 2 pri jednotke na opačnej strane steny), práca vo výške a čerpadlo kondenzátu, ak sa nedá viesť odvod samospádom. Všetko si vopred nakonfigurujete a objednáte s pevnou cenou.</p><h2>Prevádzka počas roka</h2><p>Chladenie nastavte na 24 – 26 °C — každý stupeň nižšie zvyšuje spotrebu o 5 – 7 % a väčší rozdiel oproti vonkajšej teplote zaťažuje organizmus. V režime kúrenia využívajte klimatizáciu do −5 až −10 °C ako hlavný zdroj a pod touto hranicou ako doplnok. Filtre čistite každé dva týždne v sezóne, servis objednajte raz ročne pred letom; obe veci sú podmienkou predĺženej záruky výrobcu a udržia spotrebu na hodnotách zo štítku.</p>',
     },
     en: {
       introExtra:
-        "<p>We keep the most popular 2.5 and 3.5 kW sizes in stock; other models arrive in 5 – 10 days. You can buy the unit alone with your own installer's certificate, or a complete package with our installation, priced right on the product page. We also advise by phone — Mon – Fri 8:00 – 17:00.</p>",
+        "<p>Air conditioners are supplied to order; the delivery time is shown for each model. You can buy the unit alone with your own installer's certificate, or a complete package with our installation, priced right on the product page. We also advise by phone — Mon – Fri 8:00 – 17:00.</p>",
       seoExtra:
         "<h2>What is included and what costs extra</h2><p>The unit price covers indoor and outdoor unit, remote control and documentation; the recycling fee is shown separately. Basic installation includes bracket, 3 m of piping, condensate drain and commissioning; extra metres of piping (usually 1 – 2 when the unit is on the other side of the wall), work at height and a condensate pump where gravity drainage is impossible are surcharges. You configure everything upfront and order at a fixed price.</p><h2>Operation through the year</h2><p>Set cooling to 24 – 26 °C — each degree lower raises consumption by 5 – 7 % and a bigger difference to the outside temperature strains the body. In heating mode use the unit as the main source down to −5 to −10 °C and as a supplement below. Clean the filters every two weeks in season and book service once a year before summer; both are conditions of the manufacturer's extended guarantee and keep consumption at label values.</p>",
     },
     de: {
       introExtra:
-        '<p>Die gefragtesten Leistungen 2,5 und 3,5 kW haben wir auf Lager; andere Modelle liefern wir in 5 – 10 Tagen. Sie können das Gerät allein mit dem Zertifikat Ihres Installateurs kaufen oder das Komplettpaket mit unserer Montage, deren Preis direkt auf der Produktseite steht. Wir beraten auch telefonisch — Mo – Fr 8:00 – 17:00 Uhr.</p>',
+        '<p>Klimaanlagen liefern wir auf Bestellung; die Lieferzeit steht bei jedem Modell. Sie können das Gerät allein mit dem Zertifikat Ihres Installateurs kaufen oder das Komplettpaket mit unserer Montage, deren Preis direkt auf der Produktseite steht. Wir beraten auch telefonisch — Mo – Fr 8:00 – 17:00 Uhr.</p>',
       seoExtra:
         '<h2>Was im Preis ist und was extra kostet</h2><p>Der Gerätepreis umfasst Innen- und Außengerät, Fernbedienung und Dokumentation; der Recyclingbeitrag wird separat ausgewiesen. Die Basismontage enthält Konsole, 3 m Leitung, Kondensatablauf und Inbetriebnahme; Aufpreis kosten weitere Leitungsmeter (meist 1 – 2 bei Gerät auf der anderen Wandseite), Arbeiten in der Höhe und die Kondensatpumpe, wenn kein Ablauf mit Gefälle möglich ist. Alles konfigurieren Sie vorab und bestellen zum Festpreis.</p><h2>Betrieb übers Jahr</h2><p>Stellen Sie die Kühlung auf 24 – 26 °C — jedes Grad weniger erhöht den Verbrauch um 5 – 7 %, und ein größerer Unterschied zur Außentemperatur belastet den Körper. Im Heizbetrieb nutzen Sie das Gerät bis −5 bis −10 °C als Hauptquelle und darunter als Ergänzung. Filter alle zwei Wochen in der Saison reinigen, den Service einmal jährlich vor dem Sommer buchen; beides ist Bedingung der verlängerten Herstellergarantie und hält den Verbrauch auf Etikettwerten.</p>',
     },
@@ -161,19 +161,19 @@ const categoryContentExtraBase: Record<string, Record<'sk' | 'en' | 'de', Catego
   'ohrievace-vody': {
     sk: {
       introExtra:
-        '<p>Zásobníkové ohrievače do 120 l a prietokové ohrievače máme skladom; tepelné čerpadlá na ohrev vody dodávame do týždňa. Pri každom modeli nájdete rozmery a spôsob montáže (zvislá, vodorovná, pod umývadlo), aby ste vedeli, či sa zmestí na miesto starého bojlera.</p>',
+        '<p>Termín dodania vidíte pri každom modeli. Pri každom modeli nájdete rozmery a spôsob montáže (zvislá, vodorovná, pod umývadlo), aby ste vedeli, či sa zmestí na miesto starého bojlera.</p>',
       seoExtra:
         '<h2>Montáž a bezpečnosť</h2><p>Zásobníkový ohrievač musí mať poistný ventil a pri objeme nad 80 l odporúčame expanznú nádobu; pripája sa cez uzáver a odvod z poistného ventilu do odpadu. Elektrické pripojenie ohrievača nad 2 kW patrí na samostatný okruh. Výmenu starého bojlera vrátane likvidácie zabezpečíme za pevnú cenu; pri tepelnom čerpadle na ohrev vody navyše vyriešime prívod a odvod vzduchu.</p>',
     },
     en: {
       introExtra:
-        '<p>Storage heaters up to 120 l and instantaneous heaters are in stock; hot-water heat pumps arrive within a week. Every model lists dimensions and mounting type (vertical, horizontal, under-sink) so you know whether it fits where the old boiler was.</p>',
+        '<p>The delivery time is shown for each model. Every model lists dimensions and mounting type (vertical, horizontal, under-sink) so you know whether it fits where the old boiler was.</p>',
       seoExtra:
         '<h2>Installation and safety</h2><p>A storage heater must have a safety valve and above 80 l we recommend an expansion vessel; it connects through a shut-off and the safety valve drains to waste. A heater above 2 kW belongs on its own circuit. We replace old boilers including disposal at a fixed price; for a hot-water heat pump we also arrange the air supply and exhaust.</p>',
     },
     de: {
       introExtra:
-        '<p>Speicher bis 120 l und Durchlauferhitzer sind auf Lager; Warmwasser-Wärmepumpen liefern wir innerhalb einer Woche. Bei jedem Modell stehen Maße und Montageart (senkrecht, waagerecht, Untertisch), damit Sie wissen, ob es an den Platz des alten Boilers passt.</p>',
+        '<p>Die Lieferzeit steht bei jedem Modell. Bei jedem Modell stehen Maße und Montageart (senkrecht, waagerecht, Untertisch), damit Sie wissen, ob es an den Platz des alten Boilers passt.</p>',
       seoExtra:
         '<h2>Montage und Sicherheit</h2><p>Ein Speicher braucht ein Sicherheitsventil, ab 80 l empfehlen wir ein Ausdehnungsgefäß; angeschlossen wird über eine Absperrung, das Sicherheitsventil entwässert in den Abfluss. Ein Erhitzer über 2 kW gehört auf einen eigenen Stromkreis. Den Austausch alter Boiler inklusive Entsorgung übernehmen wir zum Festpreis; bei der Warmwasser-Wärmepumpe lösen wir zusätzlich Zu- und Abluft.</p>',
     },
@@ -181,19 +181,19 @@ const categoryContentExtraBase: Record<string, Record<'sk' | 'en' | 'de', Catego
   prislusenstvo: {
     sk: {
       introExtra:
-        '<p>Bežné položky — konzoly, potrubné sady 3 – 15 m, žľaby, filtre a čerpadlá kondenzátu — držíme skladom a posielame kuriérom do dvoch pracovných dní. Náhradné diely k zariadeniam Daikin a Samsung objednávame priamo od výrobcu; napíšte nám typové označenie jednotky a pripravíme ponuku.</p>',
+        '<p>Príslušenstvo dodávame na objednávku, termín dodania vidíte pri každej položke. Náhradné diely k zariadeniam Daikin a Samsung objednávame priamo od výrobcu; napíšte nám typové označenie jednotky a pripravíme ponuku.</p>',
       seoExtra:
         '<h2>Ako vybrať konzolu a potrubie</h2><p>Nosnosť konzoly voľte s rezervou aspoň 50 % nad hmotnosťou jednotky (pri tepelnom čerpadle radšej podstavec na zem s gumovými podložkami). Priemer medených rúrok predpisuje výrobca pre každý výkon (najčastejšie 1/4" + 3/8" do 3,5 kW, 1/4" + 1/2" nad 5 kW) — pri každej potrubnej sade uvádzame, ku ktorým modelom sa hodí. Izolácia s hrúbkou 9 mm je štandard, do exteriéru na slnku odporúčame UV-odolný obal alebo hliníkový žľab.</p><h2>Náhradné diely a dostupnosť</h2><p>Diaľkové ovládače, filtre, ventilátory a riadiace dosky k modelom predávaných značiek dodávame spravidla do 5 – 10 pracovných dní; pri zariadeniach kúpených u nás v záruke ich vybavujeme v rámci reklamácie bezplatne. Staršie rady overíme podľa výrobného čísla.</p>',
     },
     en: {
       introExtra:
-        '<p>Common items — brackets, 3 – 15 m pipe kits, trunking, filters and condensate pumps — are in stock and ship by courier within two business days. Spare parts for Daikin and Samsung units are ordered directly from the manufacturer; send us the unit model code and we prepare a quote.</p>',
+        '<p>Accessories are supplied to order; the delivery time is shown for each item. Spare parts for Daikin and Samsung units are ordered directly from the manufacturer; send us the unit model code and we prepare a quote.</p>',
       seoExtra:
         '<h2>Choosing a bracket and piping</h2><p>Choose the bracket load rating with at least 50 % reserve over the unit weight (for a heat pump prefer a ground stand with rubber pads). The copper pipe diameters are prescribed by the manufacturer per capacity (typically 1/4" + 3/8" up to 3.5 kW, 1/4" + 1/2" above 5 kW) — every pipe kit lists the models it fits. 9 mm insulation is standard; outdoors in the sun we recommend a UV-resistant jacket or aluminium trunking.</p><h2>Spare parts and availability</h2><p>Remotes, filters, fans and control boards for the brands we sell usually arrive within 5 – 10 business days; for units bought from us under warranty we handle them free within the claim. Older ranges are checked by serial number.</p>',
     },
     de: {
       introExtra:
-        '<p>Gängige Artikel — Konsolen, Leitungssets 3 – 15 m, Kanäle, Filter und Kondensatpumpen — haben wir auf Lager und versenden per Kurier innerhalb von zwei Werktagen. Ersatzteile für Geräte von Daikin und Samsung bestellen wir direkt beim Hersteller; schicken Sie uns die Typenbezeichnung, wir erstellen ein Angebot.</p>',
+        '<p>Zubehör liefern wir auf Bestellung; die Lieferzeit steht bei jedem Artikel. Ersatzteile für Geräte von Daikin und Samsung bestellen wir direkt beim Hersteller; schicken Sie uns die Typenbezeichnung, wir erstellen ein Angebot.</p>',
       seoExtra:
         '<h2>Konsole und Leitung wählen</h2><p>Die Tragfähigkeit der Konsole mit mindestens 50 % Reserve über dem Gerätegewicht wählen (bei Wärmepumpen besser Bodenständer mit Gummipuffern). Die Durchmesser der Kupferrohre schreibt der Hersteller je Leistung vor (meist 1/4" + 3/8" bis 3,5 kW, 1/4" + 1/2" über 5 kW) — bei jedem Leitungsset stehen die passenden Modelle. 9 mm Isolierung ist Standard; im Freien in der Sonne empfehlen wir UV-beständige Ummantelung oder Aluminiumkanal.</p><h2>Ersatzteile und Verfügbarkeit</h2><p>Fernbedienungen, Filter, Lüfter und Steuerplatinen der von uns geführten Marken kommen meist in 5 – 10 Werktagen; bei uns gekaufte Geräte in der Garantie erledigen wir kostenlos im Rahmen der Reklamation. Ältere Baureihen prüfen wir anhand der Seriennummer.</p>',
     },

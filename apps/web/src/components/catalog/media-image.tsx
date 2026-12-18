@@ -5,7 +5,7 @@ import type { ImageDto } from '@/lib/catalog/products';
 /**
  * Product image with a schematic fallback. When the asset has not been uploaded yet
  * (seed placeholder), we draw a line illustration of an indoor unit in --steel, 1.5px,
- * with the [FOTO] caption — never a random stock photo.
+ * never a random stock photo.
  */
 export function MediaImage({
   image,
@@ -19,7 +19,7 @@ export function MediaImage({
   sizes: string;
   priority?: boolean;
   className?: string;
-  /** Text under the schematic placeholder, e.g. "[FOTO: Daikin FTXF35E]". */
+  /** Accessible name of the schematic placeholder when the image has no alt text. */
   caption?: string;
   aspect?: '4/3' | '1/1';
 }) {
@@ -53,7 +53,6 @@ export function MediaImage({
       aria-label={image?.alt ?? caption ?? ''}
     >
       <IndoorUnitSchematic className="h-auto w-3/5 max-h-[60%] text-steel" />
-      {caption ? <span className="data text-center text-xs text-steel">{caption}</span> : null}
     </div>
   );
 }

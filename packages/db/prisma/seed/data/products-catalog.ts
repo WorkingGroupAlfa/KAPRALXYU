@@ -95,15 +95,24 @@ const notes = NOTES as unknown as Record<string, Label>;
 
 type CatalogImage = NonNullable<SeedProduct['media']['main']['image']>;
 
-/** All views of a photo set (main first), from the generated catalog-images.ts. */
+/** Position of the front view in a photo set; sets of three or more are shot angle, front, angle. */
+const FRONT_VIEW: Record<string, number> = { 'daikin-emura-silver': 2 };
+
+/**
+ * All views of a photo set from the generated catalog-images.ts, main photo first. The front view
+ * leads so that cards in a listing line up; sets of one or two files have none and keep their order.
+ */
 function viewsOf(name: string): CatalogImage[] {
-  return (CATALOG_IMAGES[name] ?? []).map(([width, height, sizeBytes], i) => ({
+  const views = (CATALOG_IMAGES[name] ?? []).map(([width, height, sizeBytes], i) => ({
     src: `/catalog/products/${name}-${i + 1}.webp`,
     mimeType: 'image/webp',
     width,
     height,
     sizeBytes,
   }));
+  if (views.length < 3) return views;
+  const front = FRONT_VIEW[name] ?? 1;
+  return [...views.slice(front, front + 1), ...views.filter((_, i) => i !== front)];
 }
 
 /** Sizes whose casing differs from the rest of their series and that have their own packshots. */

@@ -2,40 +2,31 @@ import { getLocale } from 'next-intl/server';
 import { cn } from '@/lib/cn';
 
 /**
- * Service zone: 100 km around Bratislava. The base map (borders, Danube, roads, zone rings) is the
- * static /map-service-zone.svg (3 units = 1 km); labels are HTML so they stay readable on phones.
- * Every town listed lies inside the 100 km ring.
+ * Service zone: the part of Slovakia within 100 km of Bratislava; nothing is served abroad, so the
+ * map shows no other country. The shape is the static /map-service-zone-sk.svg (3 units = 1 km);
+ * labels are HTML so they stay readable on phones. Every town listed lies inside the zone.
  */
-const W = 780;
-const H = 690;
+const VIEW = { x: 290, y: 50, w: 540, h: 470 };
 
-type Town = { name: string; x: number; y: number; left?: boolean; below?: boolean; minor?: boolean };
+/** `label` is the label's centre, for towns where it does not fit to the right of the dot. */
+type Town = { name: string; x: number; y: number; label?: [number, number]; minor?: boolean };
 const TOWNS: Town[] = [
+  { name: 'Skalica', x: 411, y: 116, label: [411, 131], minor: true },
+  { name: 'Senica', x: 443, y: 171 },
+  { name: 'Piešťany', x: 547, y: 200 },
+  { name: 'Malacky', x: 366, y: 252, minor: true },
   { name: 'Trnava', x: 492, y: 272 },
   { name: 'Nitra', x: 603, y: 295 },
-  { name: 'Senec', x: 450, y: 324, minor: true },
-  { name: 'Pezinok', x: 420, y: 301, minor: true },
-  { name: 'Malacky', x: 366, y: 252, minor: true },
   { name: 'Galanta', x: 523, y: 335, minor: true },
-  { name: 'Dunajská Streda', x: 499, y: 400, below: true, minor: true },
-  { name: 'Piešťany', x: 547, y: 200 },
-  { name: 'Senica', x: 443, y: 171 },
-  { name: 'Skalica', x: 411, y: 116, minor: true },
-  { name: 'Nové Zámky', x: 620, y: 402, below: true },
-  { name: 'Komárno', x: 612, y: 476, left: true },
-];
-const COUNTRIES = [
-  { code: 'AT', x: 80, y: 590 },
-  { code: 'CZ', x: 110, y: 70 },
-  { code: 'HU', x: 400, y: 610 },
-  { code: 'SK', x: 690, y: 130 },
-];
-const RINGS = [
-  { km: 50, y: 198 },
-  { km: 100, y: 48 },
+  { name: 'Dunajská Streda', x: 499, y: 400, minor: true },
+  { name: 'Nové Zámky', x: 620, y: 402, label: [620, 418], minor: true },
+  { name: 'Komárno', x: 612, y: 476, label: [604, 460] },
 ];
 
-const at = (x: number, y: number) => ({ left: `${(x / W) * 100}%`, top: `${(y / H) * 100}%` });
+const at = (x: number, y: number) => ({
+  left: `${((x - VIEW.x) / VIEW.w) * 100}%`,
+  top: `${((y - VIEW.y) / VIEW.h) * 100}%`,
+});
 
 export async function ServiceZoneMap({
   caption,
@@ -47,79 +38,54 @@ export async function ServiceZoneMap({
   const names = new Intl.DisplayNames([await getLocale()], { type: 'region' });
   return (
     <figure className={className}>
-      <div
-        role="img"
-        aria-label={caption}
-        className="relative overflow-hidden rounded-lg border border-border"
-      >
+      <div role="img" aria-label={caption} className="relative overflow-hidden rounded bg-surface">
         {/* eslint-disable-next-line @next/next/no-img-element -- static SVG, nothing to optimise */}
         <img
-          src="/map-service-zone.svg"
+          src="/map-service-zone-sk.svg"
           alt=""
-          width={W}
-          height={H}
+          width={VIEW.w}
+          height={VIEW.h}
           loading="lazy"
           decoding="async"
           className="block h-auto w-full"
         />
-        <div aria-hidden="true" className="pointer-events-none">
-          {COUNTRIES.map((c) => (
-            <span
-              key={c.code}
-              className="absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap text-[0.625rem] font-semibold uppercase tracking-[0.18em] text-steel/80 sm:text-xs"
-              style={at(c.x, c.y)}
-            >
-              {names.of(c.code)}
-            </span>
-          ))}
-          {RINGS.map((r) => (
-            <span
-              key={r.km}
-              className={cn(
-                'data absolute -translate-x-1/2 -translate-y-1/2 whitespace-nowrap rounded-full px-2 py-1 text-xs font-semibold leading-none',
-                r.km === 100 ? 'bg-ember text-paper' : 'bg-paper text-frost-strong',
-              )}
-              style={at(385, r.y)}
-            >
-              {r.km} km
-            </span>
-          ))}
+        <div aria-hidden="true" className="pointer-events-none leading-none">
+          <span
+            className="absolute -translate-x-1/2 -translate-y-1/2 text-sm text-steel"
+            style={at(745, 190)}
+          >
+            {names.of('SK')}
+          </span>
           {TOWNS.map((c) => (
-            <span key={c.name} className={cn(c.minor && 'hidden sm:block')}>
+            <span key={c.name} className={cn('text-paper', c.minor && 'hidden sm:block')}>
               <span
-                className="absolute size-2 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-ink bg-paper"
+                className="absolute size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-paper"
                 style={at(c.x, c.y)}
               />
               <span
                 className={cn(
-                  'absolute whitespace-nowrap text-xs leading-none text-ink [text-shadow:0_0_3px_#fff,0_0_3px_#fff,0_0_3px_#fff]',
-                  !c.minor && 'font-semibold',
-                  c.below ? '-translate-x-1/2' : '-translate-y-1/2',
-                  c.left && '-translate-x-full',
+                  'absolute -translate-y-1/2 whitespace-nowrap text-xs sm:text-sm',
+                  c.label && '-translate-x-1/2',
                 )}
-                style={c.below ? at(c.x, c.y + 11) : at(c.x + (c.left ? -11 : 11), c.y)}
+                style={c.label ? at(...c.label) : at(c.x + 8, c.y)}
               >
                 {c.name}
               </span>
             </span>
           ))}
           <span
-            className="absolute size-10 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ember/25 motion-safe:animate-pulse"
+            className="absolute size-3.5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-paper bg-ember"
             style={at(385, 348)}
           />
           <span
-            className="absolute size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-paper bg-ember shadow-md"
-            style={at(385, 348)}
-          />
-          <span
-            className="absolute -translate-x-1/2 whitespace-nowrap rounded bg-ink px-2 py-1 font-display text-sm font-semibold leading-none text-paper shadow-md"
-            style={at(385, 374)}
+            className="absolute -translate-y-1/2 whitespace-nowrap text-base font-semibold text-paper sm:text-lg"
+            style={at(398, 348)}
           >
             Bratislava
           </span>
         </div>
       </div>
-      <figcaption className="mt-3 text-sm text-steel">{caption}</figcaption>
+      <figcaption className="mt-4 text-sm text-steel">{caption}</figcaption>
     </figure>
   );
 }

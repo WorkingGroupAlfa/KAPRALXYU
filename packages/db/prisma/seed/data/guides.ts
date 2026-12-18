@@ -201,7 +201,7 @@ export const landingFacets: Array<{
         title: 'Nástenné klimatizácie Daikin — Sensira+ a Perfera s montážou',
         h1: 'Nástenné klimatizácie Daikin',
         metaDescription:
-          'Daikin Sensira+ a Perfera 2,5–5 kW skladom. Tichý chod od 19 dB, wifi v základe, kúrenie do −20 °C, montáž a 5-ročná záruka.',
+          'Daikin Sensira+ a Perfera 2,5–5 kW. Tichý chod od 19 dB, wifi v základe, kúrenie do −20 °C, montáž a 5-ročná záruka.',
         introHtml:
           '<p>Daikin vyrába klimatizácie od roku 1924 a rady Sensira+ a Perfera patria na Slovensku k najpredávanejším. Spoločné majú chladivo R32, wifi modul v základe a hlučnosť od 19 dB; Perfera pridáva triedu A+++ aj v kúrení, čistenie vzduchu Flash Streamer a prevádzku do −20 °C. Poskytujeme na montáž a registráciu predĺženú záruku 5 rokov.</p>',
       },
@@ -210,7 +210,7 @@ export const landingFacets: Array<{
         title: 'Daikin wall-mounted air conditioners — Sensira+ and Perfera with installation',
         h1: 'Daikin wall-mounted air conditioners',
         metaDescription:
-          'Daikin Sensira+ and Perfera 2.5–5 kW in stock. Quiet from 19 dB, wifi included, heating to −20 °C, installation and a 5-year warranty.',
+          'Daikin Sensira+ and Perfera 2.5–5 kW. Quiet from 19 dB, wifi included, heating to −20 °C, installation and a 5-year warranty.',
         introHtml:
           '<p>Daikin has built air conditioners since 1924 and the Sensira+ and Perfera ranges are among the best sellers in Slovakia. They share R32 refrigerant, built-in wifi and sound levels from 19 dB; Perfera adds class A+++ in heating too, Flash Streamer air purification and operation down to −20 °C. We provide a 5-year warranty with installation and registration.</p>',
       },
@@ -219,7 +219,7 @@ export const landingFacets: Array<{
         title: 'Daikin Wand-Klimageräte — Sensira+ und Perfera mit Montage',
         h1: 'Daikin Wand-Klimageräte',
         metaDescription:
-          'Daikin Sensira+ und Perfera 2,5–5 kW auf Lager. Leise ab 19 dB, WLAN inklusive, Heizen bis −20 °C, Montage und 5 Jahre Garantie.',
+          'Daikin Sensira+ und Perfera 2,5–5 kW. Leise ab 19 dB, WLAN inklusive, Heizen bis −20 °C, Montage und 5 Jahre Garantie.',
         introHtml:
           '<p>Daikin baut seit 1924 Klimaanlagen, und die Reihen Sensira+ und Perfera gehören in der Slowakei zu den meistverkauften. Gemeinsam haben sie das Kältemittel R32, integriertes WLAN und Schallpegel ab 19 dB; Perfera ergänzt Klasse A+++ auch beim Heizen, die Luftreinigung Flash Streamer und Betrieb bis −20 °C. Wir gewähren bei Montage und Registrierung 5 Jahre Garantie.</p>',
       },

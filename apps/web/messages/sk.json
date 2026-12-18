@@ -26,7 +26,7 @@
     "regionLabel": "Doručenie, montáž a kontakt",
     "freeShippingAbove": "Doprava zdarma nad {amount}",
     "freeShippingNone": "Doprava podľa hmotnosti",
-    "installationRegion": "Montáž: Bratislava a okolie do 100 km"
+    "installationRegion": "Montáž: Slovensko, do 100 km od Bratislavy"
   },
   "nav": {
     "catalog": "Katalóg",
@@ -82,7 +82,7 @@
     },
     "installation": {
       "title": "Prídeme, poradíme, namontujeme",
-      "body": "Cenu vrátane materiálu poznáte ešte pred začiatkom prác. Pracujeme v Bratislave a okolí do 100 km.",
+      "body": "Cenu vrátane materiálu poznáte ešte pred začiatkom prác. Pracujeme na Slovensku: v Bratislave a do 100 km od nej.",
       "steps": {
         "1": "Obhliadka alebo konzultácia po telefóne",
         "2": "Presná cenová ponuka vrátane materiálu",
@@ -90,7 +90,7 @@
         "4": "Odovzdanie, zaškolenie a záručný list"
       },
       "cta": "Objednať obhliadku",
-      "mapCaption": "Montáž a servis: Bratislava a okolie do 100 km"
+      "mapCaption": "Montáž a servis len na území Slovenska, do 100 km od Bratislavy"
     },
     "guides": {
       "title": "Skôr než si vyberiete",
@@ -417,7 +417,7 @@
   },
   "catalog": {
     "title": "Katalóg",
-    "metaDescription": "Klimatizácie, tepelné čerpadlá, vykurovanie a ohrievače vody s montážou v Bratislave a okolí do 100 km.",
+    "metaDescription": "Klimatizácie, tepelné čerpadlá, vykurovanie a ohrievače vody s montážou na Slovensku: v Bratislave a do 100 km od nej.",
     "intro": "Vyberte, čo potrebujete — jedným klikom ste pri modeloch.",
     "aboutCategory": "O kategórii",
     "subcategories": "Podkategórie",
@@ -507,7 +507,7 @@
     "metaTitle": "Montáž klimatizácií a tepelných čerpadiel — cena vopred",
     "metaDescription": "Montáž split klimatizácií a tepelných čerpadiel. Cena vopred vrátane materiálu, termín do 10 dní.",
     "title": "Prídeme, poradíme, namontujeme",
-    "lead": "Cenu vrátane materiálu poznáte ešte pred začiatkom prác. Pracujeme v Bratislave a okolí do 100 km.",
+    "lead": "Cenu vrátane materiálu poznáte ešte pred začiatkom prác. Pracujeme na Slovensku: v Bratislave a do 100 km od nej.",
     "fgas": "Podľa nariadenia (EÚ) 2024/573 smie zariadenie predplnené fluórovaným chladivom uviesť do prevádzky len certifikovaná osoba. Preto pri každej objednávke split klimatizácie alebo tepelného čerpadla vyberáte: montáž od nás, číslo certifikátu vlastného technika alebo potvrdenie, že ste certifikovaná firma.",
     "howTitle": "Ako montáž prebieha",
     "stepDetails": {

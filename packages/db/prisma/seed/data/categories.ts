@@ -42,7 +42,7 @@ export const categories: SeedCategory[] = [
         h1: 'Klimatizácie s montážou',
         metaTitle: 'Klimatizácie s montážou — nástenné, multi-split, mobilné',
         metaDescription:
-          'Nástenné a multi-split klimatizácie Daikin a Samsung skladom. Výber podľa m², cena vrátane montáže, montáž v Bratislave a okolí do 100 km.',
+          'Nástenné a multi-split klimatizácie Daikin a Samsung. Výber podľa m², cena vrátane montáže, montáž na Slovensku do 100 km od Bratislavy.',
         introHtml:
           '<p>Klimatizácia je dnes štandardnou súčasťou bytu aj rodinného domu: v lete chladí, v prechodnom období lacno kúri a celoročne filtruje vzduch. Rozhodujúce nie je, ktorá značka má krajší dizajn, ale či výkon zariadenia zodpovedá vašej miestnosti. Poddimenzovaná jednotka beží na plný výkon a hlučí, predimenzovaná sa cyklicky vypína a zle odvlhčuje.</p><p>Preto pri každom modeli uvádzame odporúčanú plochu, chladiaci aj vykurovací výkon, hlučnosť vnútornej jednotky a triedu energetickej účinnosti. Ak si nie ste istí, použite kalkulačku výkonu — potrebuje len plochu, typ miestnosti a úroveň zateplenia. Všetky ceny sú s DPH a pri každom zariadení viete vopred spočítať aj cenu montáže vrátane materiálu.</p>',
         seoFooterHtml:
@@ -54,7 +54,7 @@ export const categories: SeedCategory[] = [
         h1: 'Air conditioning with installation',
         metaTitle: 'Air conditioning with installation — wall-mounted, multi-split, portable',
         metaDescription:
-          'Daikin and Samsung wall-mounted and multi-split air conditioners in stock. Sizing by m², price including installation, installed in Bratislava and up to 100 km around.',
+          'Daikin and Samsung wall-mounted and multi-split air conditioners. Sizing by m², price including installation, installed in Slovakia within 100 km of Bratislava.',
         // REVIEW: native check
         introHtml:
           '<p>Air conditioning has become standard in flats and family homes alike: it cools in summer, heats cheaply in spring and autumn and filters the air all year round. What matters is not which brand looks best but whether the capacity matches your room. An undersized unit runs flat out and gets loud; an oversized one short-cycles and dehumidifies poorly.</p><p>That is why every model lists the recommended floor area, cooling and heating capacity, indoor noise level and energy class. If in doubt, use the sizing calculator — it only needs the floor area, room type and insulation level. All prices include VAT, and for every unit you can work out the installation price, materials included, before you order.</p>',
@@ -67,7 +67,7 @@ export const categories: SeedCategory[] = [
         h1: 'Klimaanlagen mit Montage',
         metaTitle: 'Klimaanlagen mit Montage — Wandgeräte, Multi-Split, mobil',
         metaDescription:
-          'Wand- und Multi-Split-Klimaanlagen von Daikin und Samsung auf Lager. Auslegung nach m², Preis inklusive Montage, Montage in Bratislava und bis 100 km Umkreis.',
+          'Wand- und Multi-Split-Klimaanlagen von Daikin und Samsung. Auslegung nach m², Preis inklusive Montage, Montage in der Slowakei bis 100 km um Bratislava.',
         // REVIEW: native check
         introHtml:
           '<p>Eine Klimaanlage gehört heute in Wohnung und Einfamilienhaus zum Standard: Sie kühlt im Sommer, heizt in der Übergangszeit günstig und filtert das ganze Jahr die Luft. Entscheidend ist nicht, welche Marke schöner aussieht, sondern ob die Leistung zu Ihrem Raum passt. Ein zu kleines Gerät läuft auf Volllast und wird laut, ein zu großes taktet und entfeuchtet schlecht.</p><p>Deshalb nennen wir bei jedem Modell die empfohlene Fläche, Kühl- und Heizleistung, den Schallpegel des Innengeräts und die Energieklasse. Im Zweifel nutzen Sie den Leistungsrechner — er braucht nur Fläche, Raumtyp und Dämmstandard. Alle Preise verstehen sich inklusive MwSt., und für jedes Gerät können Sie die Montage inklusive Material vor der Bestellung berechnen.</p>',
@@ -81,7 +81,7 @@ export const categories: SeedCategory[] = [
         h1: 'Кондиціонери з монтажем',
         metaTitle: 'Кондиціонери з монтажем — настінні, мульти-спліт, мобільні',
         metaDescription:
-          'Настінні та мульти-спліт кондиціонери Daikin і Samsung у наявності. Підбір за м², ціна разом із монтажем, монтаж у Братиславі та околицях до 100 км.',
+          'Настінні та мульти-спліт кондиціонери Daikin і Samsung. Підбір за м², ціна разом із монтажем, монтаж у Словаччині до 100 км від Братислави.',
         introHtml:
           '<p>Кондиціонер сьогодні — стандартна частина квартири й приватного будинку: влітку охолоджує, у міжсезоння дешево обігріває і цілий рік фільтрує повітря. Вирішальним є не те, у якого бренду гарніший дизайн, а чи відповідає потужність пристрою вашій кімнаті. Недостатньо потужний блок працює на максимумі й шумить, надто потужний — циклічно вимикається і погано осушує повітря.</p><p>Тому для кожної моделі ми вказуємо рекомендовану площу, потужність охолодження та обігріву, рівень шуму внутрішнього блоку і клас енергоефективності. Якщо сумніваєтеся, скористайтеся калькулятором потужності — йому потрібні лише площа, тип приміщення та рівень утеплення. Усі ціни наведено з ПДВ, і для кожного пристрою ви можете заздалегідь порахувати вартість монтажу разом із матеріалом.</p>',
         seoFooterHtml:
