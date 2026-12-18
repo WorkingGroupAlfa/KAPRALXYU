@@ -55,33 +55,26 @@
     "region": "Language suggestion"
   },
   "home": {
-    "heroTitle": "Air conditioning sized for your room",
-    "heroSubtitle": "Enter the floor area and we calculate the capacity you need. No guesswork, no oversized unit.",
-    "calculator": {
-      "area": "Room area (m²)",
-      "roomType": "Room type",
-      "insulation": "Insulation",
-      "submit": "Calculate capacity",
-      "empty": "Fill in the three fields on the left. The calculation takes a second.",
-      "resultLabel": "recommended capacity",
-      "resultFor": "Recommended capacity for {area} m² · {roomType} · {insulation}",
-      "showAll": "Show all {count} models",
-      "roomTypes": {
-        "living": "Living room",
-        "bedroom": "Bedroom",
-        "office": "Office",
-        "attic": "Attic",
-        "server": "Server room"
-      },
-      "insulationLevels": {
-        "new": "New build",
-        "insulated": "Insulated house",
-        "uninsulated": "Uninsulated house"
-      },
-      "areaError": "Enter a floor area between 5 and 200 m². We size larger spaces individually by phone.",
-      "error": "The calculation failed. Please try again or give us a call.",
-      "noMatch": "We have no suitable model in stock for this capacity. Call us and we will propose a solution."
+    "hero": {
+      "pain": "Too hot one day, too cold the next?",
+      "solution": "We install air conditioning professionally in Bratislava.",
+      "form": {
+        "label": "Installation enquiry",
+        "name": "Name",
+        "namePlaceholder": "Jane Smith",
+        "phone": "Phone",
+        "service": "What do you need",
+        "submit": "Send enquiry",
+        "notReady": "Online enquiries are not live yet, so nothing was sent. Please call us:",
+        "services": {
+          "install": "Air conditioner installation",
+          "supplyInstall": "Air conditioner with installation",
+          "service": "Service and cleaning",
+          "advice": "Help with choosing"
+        }
+      }
     },
+    "heroSubtitle": "Leave us your number. We help you choose, you know the installation price in advance, and a certified technician does the work.",
     "axis": {
       "cooling": "cooling",
       "heating": "heating",
@@ -912,8 +905,5 @@
     "reference": "Error code",
     "retry": "Try again",
     "home": "Back to home"
-  },
-  "demo": {
-    "notice": "Demo version — orders are not processed; data resets when the server restarts."
   }
 }

@@ -433,3 +433,24 @@ dialog[open].ui-sheet-bottom {
 .cmp-decided [data-cmp-banner] {
   display: none;
 }
+
+/* ---------------------------------------------------------------------------
+ * Home hero: fills what is left of the screen around the header (and, on phones, above the fixed
+ * bottom bar). Heights mirror topbar.tsx, header.tsx and bottom-bar.tsx.
+ * ------------------------------------------------------------------------- */
+.hero-screen {
+  /* header 4rem + search row 3.25rem + bottom bar 3.5rem + borders */
+  min-height: calc(100svh - 10.75rem - 2px - env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 48rem) {
+  .hero-screen {
+    /* topbar 2.5rem + header 72px + search row 3.25rem + borders */
+    min-height: calc(100svh - 5.75rem - 74px);
+  }
+}
+@media (min-width: 64rem) {
+  .hero-screen {
+    /* topbar 2.5rem + header 72px + borders */
+    min-height: calc(100svh - 2.5rem - 74px);
+  }
+}

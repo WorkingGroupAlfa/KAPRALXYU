@@ -13,5 +13,5 @@ export default async function Image({ params }: { params: Promise<{ locale: stri
   const { locale: requested } = await params;
   const locale: Locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale;
   const t = await getTranslations({ locale, namespace: 'home' });
-  return ogCard({ locale, title: t('heroTitle'), subtitle: t('heroSubtitle') });
+  return ogCard({ locale, title: t('hero.solution'), subtitle: t('heroSubtitle') });
 }

@@ -25,7 +25,8 @@ import { siteName } from '@/lib/site';
 import { ButtonLink } from '@/components/ui/button';
 import { ProductCard } from '@/components/catalog/product-card';
 import { TempAxisTrack } from '@/components/catalog/temp-axis';
-import { SizingCalculator } from '@/components/home/sizing-calculator';
+import { HeroForm } from '@/components/home/hero-form';
+import { HeroVideo } from '@/components/home/hero-video';
 import { SlovakiaMap } from '@/components/home/slovakia-map';
 import { JsonLd } from '@/components/seo/json-ld';
 import { Banners } from '@/components/marketing/banners';
@@ -92,19 +93,25 @@ export default async function HomePage({ params }: Props) {
     <>
       <JsonLd data={websiteJsonLd(locale, getPathname({ href: '/vyhladavanie', locale }))} />
 
-      {/* HERO — the calculator is the hero, not a banner. */}
-      <section className="border-b border-border bg-surface">
-        <div className="container-content py-12 md:py-20">
-          <Banners placement="home_top" locale={locale} className="mb-8" />
-          <div className="max-w-[40rem]">
-            <h1>{t('heroTitle')}</h1>
-            <p className="mt-4 text-lg text-steel">{t('heroSubtitle')}</p>
-          </div>
-          <div className="mt-8">
-            <SizingCalculator catalogHref={catalogHref} />
+      {/* HERO — pain → solution headline and the enquiry form, filling the screen under the header. */}
+      <section className="hero-screen relative isolate flex items-center overflow-hidden bg-ink text-white">
+        <HeroVideo />
+        <div className="absolute inset-0 bg-ink/70" aria-hidden="true" />
+        <div className="container-content relative py-6 md:py-12">
+          <h1 className="max-w-[56rem] text-2xl text-white md:text-4xl">
+            <span className="block text-[#ff8a70]">{t('hero.pain')}</span>
+            <span className="mt-1 block text-[#5fd98c] md:mt-2">{t('hero.solution')}</span>
+          </h1>
+          <p className="mt-3 max-w-[44rem] text-base text-white/90 md:mt-5 md:text-lg">
+            {t('heroSubtitle')}
+          </p>
+          <div className="mt-5 md:mt-10">
+            <HeroForm phone={{ display: company.phone, href: company.phoneHref }} />
           </div>
         </div>
       </section>
+
+      <Banners placement="home_top" locale={locale} className="container-content pt-8" />
 
       {/* CATEGORY AXIS — position on the cooling↔heating axis carries meaning. */}
       <section className="section-gap border-b border-border">

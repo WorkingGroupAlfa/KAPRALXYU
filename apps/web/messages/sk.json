@@ -55,33 +55,26 @@
     "region": "Ponuka jazyka"
   },
   "home": {
-    "heroTitle": "Klimatizácia, ktorá sedí na vašu miestnosť",
-    "heroSubtitle": "Zadajte plochu a my vypočítame potrebný výkon. Bez hádania, bez zbytočne predimenzovaného zariadenia.",
-    "calculator": {
-      "area": "Plocha miestnosti (m²)",
-      "roomType": "Typ miestnosti",
-      "insulation": "Zateplenie",
-      "submit": "Vypočítať výkon",
-      "empty": "Vyplňte tri polia vľavo. Výpočet trvá sekundu.",
-      "resultLabel": "odporúčaný výkon",
-      "resultFor": "Odporúčaný výkon pre {area} m² · {roomType} · {insulation}",
-      "showAll": "Zobraziť všetkých {count} modelov",
-      "roomTypes": {
-        "living": "Obývačka",
-        "bedroom": "Spálňa",
-        "office": "Kancelária",
-        "attic": "Podkrovie",
-        "server": "Serverovňa"
-      },
-      "insulationLevels": {
-        "new": "Novostavba",
-        "insulated": "Zateplený dom",
-        "uninsulated": "Nezateplený dom"
-      },
-      "areaError": "Zadajte plochu od 5 do 200 m². Väčšie priestory riešime individuálne po telefóne.",
-      "error": "Výpočet sa nepodaril. Skúste to prosím znova alebo nám zavolajte.",
-      "noMatch": "Pre tento výkon nemáme skladom vhodný model. Zavolajte nám, navrhneme riešenie."
+    "hero": {
+      "pain": "Doma raz horúco, raz zima?",
+      "solution": "Klimatizáciu vám profesionálne namontujeme v Bratislave.",
+      "form": {
+        "label": "Dopyt na montáž",
+        "name": "Meno",
+        "namePlaceholder": "Ján Novák",
+        "phone": "Telefón",
+        "service": "Čo potrebujete",
+        "submit": "Odoslať dopyt",
+        "notReady": "Online dopyty zatiaľ nespracúvame, formulár sa neodoslal. Zavolajte nám:",
+        "services": {
+          "install": "Montáž klimatizácie",
+          "supplyInstall": "Klimatizácia aj s montážou",
+          "service": "Servis a čistenie",
+          "advice": "Poradiť s výberom"
+        }
+      }
     },
+    "heroSubtitle": "Nechajte nám kontakt. Poradíme s výberom, cenu montáže poznáte vopred a o zapojenie sa postará certifikovaný technik.",
     "axis": {
       "cooling": "chladenie",
       "heating": "vykurovanie",
@@ -912,8 +905,5 @@
     "reference": "Kód chyby",
     "retry": "Skúsiť znova",
     "home": "Na hlavnú stránku"
-  },
-  "demo": {
-    "notice": "Demo verzia — objednávky sa nespracúvajú, údaje sa po reštarte servera obnovia."
   }
 }
