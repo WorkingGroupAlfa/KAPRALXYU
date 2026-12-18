@@ -76,10 +76,34 @@
       "title": "Product catalogue",
       "browse": "View products"
     },
-    "inStock": {
-      "title": "Popular air conditioners",
-      "subtitle": "Daikin and Samsung, with the installation price known up front.",
+    "products": {
+      "title": "Recommended models",
+      "saleTitle": "Special offers",
       "all": "Full catalogue"
+    },
+    "services": {
+      "title": "Our services",
+      "lead": "From choosing the unit to regular maintenance.",
+      "survey": {
+        "title": "Advice and site visit",
+        "text": "We work out the capacity you need and the right place for the units, by phone or at your home.",
+        "link": "Book a site visit"
+      },
+      "install": {
+        "title": "Air conditioner installation",
+        "text": "We mount the indoor and outdoor unit, run the piping, start the system and show you the controls.",
+        "link": "Installation prices"
+      },
+      "multi": {
+        "title": "Systems for several rooms",
+        "text": "We design and install multi-split, cassette and ducted systems for houses, offices and shops.",
+        "link": "Get a quote"
+      },
+      "care": {
+        "title": "Service and cleaning",
+        "text": "We clean the units and check them for leaks and correct operation. We also come out to faults.",
+        "link": "Arrange a service"
+      }
     },
     "installation": {
       "title": "We visit, advise and install",
@@ -92,6 +116,16 @@
       },
       "cta": "Book a site visit",
       "mapCaption": "Installation and service in Slovakia only, within 100 km of Bratislava"
+    },
+    "proof": {
+      "title": "Reviews and our work",
+      "lead": "What customers say about us on Google, and what a finished installation looks like.",
+      "google": "Google reviews",
+      "count": "{count, plural, =1 {# Google review} other {# Google reviews}}",
+      "stars": "Rated {value} out of 5",
+      "reviewPlace": "Place for a Google review",
+      "worksTitle": "Examples of our work",
+      "workPlace": "Place for an installation photo"
     },
     "guides": {
       "title": "Before you choose",

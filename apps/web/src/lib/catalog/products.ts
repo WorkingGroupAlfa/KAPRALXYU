@@ -492,25 +492,38 @@ export async function listCategoryProducts(
 // Featured / home
 // ---------------------------------------------------------------------------
 
-export const getInStockHighlights = (locale: AppLocale, take = 4) =>
+const isDiscounted = (c: ProductCardDto) =>
+  c.compareAtPriceCents !== null && c.compareAtPriceCents > c.priceCents;
+
+/**
+ * Products of the home page: discounted ones first (a variant with a higher compare-at price), the
+ * remaining places go to featured products.
+ */
+export const getHomeProducts = (locale: AppLocale, take = 4) =>
   unstable_cache(
     async () => {
       const rows = await prisma.product.findMany({
         where: {
           status: 'ACTIVE',
           type: 'PHYSICAL',
-          variants: { some: { inventory: { quantityOnHand: { gt: 0 } } } },
+          OR: [
+            { isFeatured: true },
+            { variants: { some: { compareAtPriceCents: { not: null } } } },
+          ],
         },
         include: cardInclude,
         orderBy: [{ isFeatured: 'desc' }, { updatedAt: 'desc' }],
-        take: take * 2,
       });
-      return rows
+      const cards = rows
         .map((r) => toCard(r, locale))
-        .filter((c): c is ProductCardDto => c !== null && c.stock.status === 'in_stock')
-        .slice(0, take);
+        .filter((c): c is ProductCardDto => c !== null && c.stock.status !== 'sold_out');
+      const products = [
+        ...cards.filter(isDiscounted),
+        ...cards.filter((c) => !isDiscounted(c)),
+      ].slice(0, take);
+      return { products, onSale: products.some(isDiscounted) };
     },
-    ['in-stock-highlights', locale, String(take)],
+    ['home-products', locale, String(take)],
     { revalidate: REVALIDATE_SECONDS, tags: [cacheTags.products] },
   )();
 

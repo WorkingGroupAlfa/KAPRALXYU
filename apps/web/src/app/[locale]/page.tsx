@@ -1,9 +1,12 @@
 import type { Metadata } from 'next';
 import {
   ArrowRight,
+  Building2,
   Droplets,
   Flame,
   HardHat,
+  Ruler,
+  ShieldCheck,
   Snowflake,
   Thermometer,
   Wind,
@@ -16,7 +19,7 @@ import { notFound } from 'next/navigation';
 import { getPathname } from '@/i18n/navigation';
 import { routing, type Locale } from '@/i18n/routing';
 import { getCompany } from '@/lib/settings';
-import { getInStockHighlights } from '@/lib/catalog/products';
+import { getHomeProducts } from '@/lib/catalog/products';
 import { categoryHref, flattenTree, getCategoryByKey, getCategoryTree } from '@/lib/catalog/tree';
 import { listGuides } from '@/lib/content/pages';
 import { buildAlternates } from '@/lib/seo/alternates';
@@ -28,6 +31,7 @@ import { TempAxisTrack } from '@/components/catalog/temp-axis';
 import { HeroForm } from '@/components/home/hero-form';
 import { HeroVideo } from '@/components/home/hero-video';
 import { ServiceZoneMap } from '@/components/home/service-zone-map';
+import { SocialProof } from '@/components/home/social-proof';
 import { JsonLd } from '@/components/seo/json-ld';
 import { Banners } from '@/components/marketing/banners';
 
@@ -72,10 +76,10 @@ export default async function HomePage({ params }: Props) {
   setRequestLocale(locale);
   const t = await getTranslations('home');
 
-  const [tree, wallMounted, highlights, guides] = await Promise.all([
+  const [tree, wallMounted, home, guides] = await Promise.all([
     getCategoryTree(),
     getCategoryByKey('nastenne-klimatizacie'),
-    getInStockHighlights(locale, 4),
+    getHomeProducts(locale, 4),
     listGuides(locale, 3),
   ]);
   const axisCategories = flattenTree(tree)
@@ -85,6 +89,13 @@ export default async function HomePage({ params }: Props) {
   const catalogHref =
     (wallMounted && categoryHref(wallMounted, locale)) ?? getPathname({ href: '/katalog', locale });
   const steps = ['1', '2', '3', '4'] as const;
+  const installHref = getPathname({ href: '/montaz', locale });
+  const services = [
+    { key: 'survey', icon: Ruler, href: `${installHref}#obhliadka` },
+    { key: 'install', icon: Wrench, href: installHref },
+    { key: 'multi', icon: Building2, href: `${installHref}#obhliadka` },
+    { key: 'care', icon: ShieldCheck, href: getPathname({ href: '/kontakt', locale }) },
+  ] as const;
 
   return (
     <>
@@ -160,32 +171,53 @@ export default async function HomePage({ params }: Props) {
               })}
             </ol>
           </TempAxisTrack>
+
+          {home.products.length > 0 ? (
+            <div className="mt-10 md:mt-14">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
+                <h3 className="text-xl md:text-2xl">
+                  {t(home.onSale ? 'products.saleTitle' : 'products.title')}
+                </h3>
+                <a href={catalogHref} className="inline-flex min-h-10 items-center font-semibold">
+                  {t('products.all')}
+                </a>
+              </div>
+              {/* Phones: a swipeable row, the next card peeks in; from sm up a grid. */}
+              <ul className="-mx-[16px] mt-4 flex snap-x snap-mandatory scroll-px-[16px] gap-3 overflow-x-auto px-[16px] [scrollbar-width:none] sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 md:mt-6 lg:grid-cols-4">
+                {home.products.map((p) => (
+                  <li key={p.id} className="w-[82%] shrink-0 snap-start sm:w-auto">
+                    <ProductCard product={p} className="h-full" />
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : null}
         </div>
       </section>
 
-      {/* IN STOCK */}
-      {highlights.length > 0 ? (
-        <section className="section-gap border-b border-border">
-          <div className="container-content">
-            <div className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-              <div>
-                <h2>{t('inStock.title')}</h2>
-                <p className="mt-2 text-steel">{t('inStock.subtitle')}</p>
-              </div>
-              <a href={catalogHref} className="inline-flex min-h-10 items-center font-semibold">
-                {t('inStock.all')}
-              </a>
-            </div>
-            <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {highlights.map((p, i) => (
-                <li key={p.id}>
-                  <ProductCard product={p} priority={i < 2} className="h-full" />
-                </li>
-              ))}
-            </ul>
-          </div>
-        </section>
-      ) : null}
+      {/* SERVICES */}
+      <section className="section-gap border-b border-border bg-surface">
+        <div className="container-content">
+          <h2>{t('services.title')}</h2>
+          <p className="mt-3 text-steel">{t('services.lead')}</p>
+          <ul className="mt-6 grid gap-x-6 sm:grid-cols-2 md:mt-10 lg:grid-cols-4">
+            {services.map(({ key, icon: Icon, href }) => (
+              <li key={key} className="flex flex-col border-t border-border-strong py-6 lg:pb-0">
+                <Icon className="size-7 text-ember" aria-hidden="true" strokeWidth={1.5} />
+                <h3 className="mt-4 text-lg">{t(`services.${key}.title`)}</h3>
+                <p className="mt-2 text-steel">{t(`services.${key}.text`)}</p>
+                <a
+                  href={href}
+                  className="mt-auto inline-flex min-h-10 items-center gap-1 self-start pt-4 font-semibold no-underline hover:underline"
+                >
+                  {t(`services.${key}.link`)}
+                  <ArrowRight className="size-4" aria-hidden="true" strokeWidth={1.5} />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
 
       {/* INSTALLATION */}
       <section className="section-gap border-b border-border">
@@ -212,6 +244,8 @@ export default async function HomePage({ params }: Props) {
           </div>
         </div>
       </section>
+
+      <SocialProof />
 
       {/* GUIDES */}
       {guides.length > 0 ? (

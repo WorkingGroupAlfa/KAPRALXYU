@@ -76,10 +76,34 @@
       "title": "Katalóg produktov",
       "browse": "Zobraziť produkty"
     },
-    "inStock": {
-      "title": "Obľúbené klimatizácie",
-      "subtitle": "Daikin a Samsung, cenu montáže poznáte vopred.",
+    "products": {
+      "title": "Odporúčané modely",
+      "saleTitle": "Akciová ponuka",
       "all": "Celý katalóg"
+    },
+    "services": {
+      "title": "Naše služby",
+      "lead": "Od výberu zariadenia až po pravidelnú údržbu.",
+      "survey": {
+        "title": "Poradenstvo a obhliadka",
+        "text": "Vypočítame potrebný výkon a nájdeme vhodné miesto pre jednotky. Po telefóne alebo priamo u vás.",
+        "link": "Objednať obhliadku"
+      },
+      "install": {
+        "title": "Montáž klimatizácie",
+        "text": "Osadíme vnútornú aj vonkajšiu jednotku, natiahneme potrubie, zariadenie spustíme a ukážeme ovládanie.",
+        "link": "Cenník montáže"
+      },
+      "multi": {
+        "title": "Systémy pre viac miestností",
+        "text": "Navrhneme a namontujeme multisplit, kazetové aj kanálové klimatizácie do domov, kancelárií a prevádzok.",
+        "link": "Získať cenovú ponuku"
+      },
+      "care": {
+        "title": "Servis a čistenie",
+        "text": "Vyčistíme jednotky, skontrolujeme tesnosť a chod zariadenia. Prídeme aj pri poruche.",
+        "link": "Dohodnúť servis"
+      }
     },
     "installation": {
       "title": "Prídeme, poradíme, namontujeme",
@@ -92,6 +116,16 @@
       },
       "cta": "Objednať obhliadku",
       "mapCaption": "Montáž a servis len na území Slovenska, do 100 km od Bratislavy"
+    },
+    "proof": {
+      "title": "Hodnotenia a naše realizácie",
+      "lead": "Čo o nás píšu zákazníci na Google a ako vyzerá hotová montáž.",
+      "google": "Hodnotenia z Google",
+      "count": "{count, plural, =1 {# hodnotenie na Google} few {# hodnotenia na Google} other {# hodnotení na Google}}",
+      "stars": "Hodnotenie {value} z 5",
+      "reviewPlace": "Miesto pre hodnotenie z Google",
+      "worksTitle": "Príklady našich prác",
+      "workPlace": "Miesto pre fotografiu montáže"
     },
     "guides": {
       "title": "Skôr než si vyberiete",
