@@ -14,7 +14,14 @@ const handleI18nRouting = createMiddleware(routing);
  * other Slovak addresses are handled by <DeviceLocaleRedirect>, which knows the translated slugs.
  */
 export default function middleware(request: NextRequest) {
-  if (request.nextUrl.pathname === '/' && !CRAWLER.test(request.headers.get('user-agent') ?? '')) {
+  // Only real page openings. The router's background fetches of "/" (prefetch for the language
+  // switcher) must get the Slovak page, or a cached redirect would override the visitor's choice.
+  const opensPage = (request.headers.get('sec-fetch-dest') ?? 'document') === 'document';
+  if (
+    opensPage &&
+    request.nextUrl.pathname === '/' &&
+    !CRAWLER.test(request.headers.get('user-agent') ?? '')
+  ) {
     const chosen = request.cookies.get(localeCookie.name)?.value;
     const locale: Locale | null = (routing.locales as readonly string[]).includes(chosen ?? '')
       ? (chosen as Locale)
@@ -24,7 +31,7 @@ export default function middleware(request: NextRequest) {
       url.pathname = `/${locale}`;
       const response = NextResponse.redirect(url, 307);
       response.headers.set('Cache-Control', 'private, no-store');
-      response.headers.set('Vary', 'Accept-Language, Cookie');
+      response.headers.set('Vary', 'Accept-Language, Cookie, Sec-Fetch-Dest');
       return response;
     }
   }
