@@ -51,7 +51,8 @@ Production uses a free Neon database in Frankfurt, connected through the Vercel 
 local builds without `DATABASE_URL` pack a throwaway in-memory copy instead.
 
 `pnpm build:demo` (`scripts/build-web.mjs`) applies new migrations, then syncs the catalogue from
-`packages/db/prisma/seed` if those files changed. The sync keeps product ids and stock counts and
+`packages/db/prisma/seed` if those files changed, and prerenders the pages from a copy of that
+catalogue (the build runs far from the database). The sync keeps product ids and stock counts and
 never touches carts, orders, customers or enquiries. Products removed from the seed files are
 archived. The seed files are the source of truth: catalogue rows edited directly in the database are
 overwritten by the next sync. Run it by hand with `pnpm db:sync`.

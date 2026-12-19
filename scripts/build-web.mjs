@@ -2,13 +2,15 @@
 /**
  * Builds the storefront for Vercel.
  *  - DATABASE_URL set (production): applies new migrations, syncs the catalogue (see
- *    packages/db/prisma/catalog/sync.ts) and lets the pages read the real database.
+ *    packages/db/prisma/catalog/sync.ts) and prerenders from a local copy of it. The deployed
+ *    functions read the real database.
  *  - not set (preview deployments, local previews): packs a throwaway in-memory database instead.
  */
 import { spawnSync } from 'node:child_process';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+const snapshot = 'demo-db.tar.gz';
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
 function run(command, env = {}) {
@@ -28,9 +30,11 @@ if (process.env.DATABASE_URL) {
   const direct = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
   run('pnpm --filter @karpan/db exec prisma migrate deploy', { DATABASE_URL: direct });
   run('pnpm --filter @karpan/db exec tsx prisma/catalog/sync.ts');
+  run(`pnpm --filter @karpan/db exec tsx prisma/catalog/build-copy.ts ../../apps/web/${snapshot}`);
+  run('pnpm --filter @karpan/web build', {
+    BUILD_DB_SNAPSHOT: resolve(root, 'apps/web', snapshot),
+  });
 } else {
-  run(
-    'pnpm --filter @karpan/db exec tsx prisma/demo/build-snapshot.ts ../../apps/web/demo-db.tar.gz',
-  );
+  run(`pnpm --filter @karpan/db exec tsx prisma/demo/build-snapshot.ts ../../apps/web/${snapshot}`);
+  run('pnpm --filter @karpan/web build');
 }
-run('pnpm --filter @karpan/web build');

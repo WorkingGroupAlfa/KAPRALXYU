@@ -7,6 +7,7 @@ import { PrismaPGlite } from 'pglite-prisma-adapter';
 
 function findSnapshot(): string {
   const candidates = [
+    process.env.BUILD_DB_SNAPSHOT,
     process.env.DEMO_DB_SNAPSHOT,
     join(process.cwd(), 'demo-db.tar.gz'),
     join(process.cwd(), 'apps/web/demo-db.tar.gz'),

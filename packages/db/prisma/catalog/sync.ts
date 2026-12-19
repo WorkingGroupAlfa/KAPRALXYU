@@ -5,7 +5,7 @@
  * How: the current catalogue is copied into an in-process PostgreSQL, the regular seed runs there,
  * and only the rows that differ are written back, in one transaction. So
  *  - ids are kept: carts, orders and compare lists keep pointing at the same products;
- *  - only the tables listed below are ever written. Carts, orders, customers, enquiries and consents
+ *  - only the tables listed in tables.ts are ever written. Carts, orders, customers, enquiries and consents
  *    are not read, changed or deleted;
  *  - stock counts are set when a product is first added and never touched again;
  *  - a product that left the seed files is archived, not deleted (deleting would empty carts).
@@ -21,42 +21,14 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { PGlite } from '@electric-sql/pglite';
-import pg from 'pg';
+import type pg from 'pg';
 import { createMemoryDb, seedMemoryDb } from '../demo/memory-db.js';
 import { categories } from '../seed/data/categories.js';
 import { otherProducts } from '../seed/data/products-other.js';
 import { catalogProducts } from '../seed/data/products-catalog.js';
+import { connect, copyToMemory, selectAll, TABLES, type Table } from './tables.js';
 
 type Row = Record<string, unknown>;
-
-/** Every table the seed fills (except AdminUser), parents before children. */
-const TABLES = [
-  'Media',
-  'Category',
-  'CategoryTranslation',
-  'Brand',
-  'BrandTranslation',
-  'Product',
-  'ProductTranslation',
-  'ProductVariant',
-  'PriceHistory',
-  'VariantOptionValue',
-  'Inventory',
-  'ProductAttribute',
-  'ProductMedia',
-  'ProductRelation',
-  'ProductDocument',
-  'VatRate',
-  'ShippingMethod',
-  'ShippingRate',
-  'Page',
-  'PageTranslation',
-  'FaqItem',
-  'LandingFacet',
-  'LandingFacetTranslation',
-  'Setting',
-] as const;
-type Table = (typeof TABLES)[number];
 
 /**
  * Lists that belong to a parent row. The seed only adds to them, so they are rebuilt from scratch;
@@ -99,9 +71,6 @@ function sourceHash(): string {
     hash.update(readFileSync(file, 'utf8').replaceAll('\r\n', '\n')).update('\0');
   return hash.digest('hex');
 }
-
-const selectAll = (table: Table) =>
-  `SELECT coalesce(json_agg(t), '[]')::text AS rows FROM "${table}" t`;
 
 async function readMemory(memory: PGlite): Promise<Map<Table, Row[]>> {
   const out = new Map<Table, Row[]>();
@@ -175,14 +144,7 @@ async function sync(db: pg.Client): Promise<void> {
   }
 
   const memory = await createMemoryDb();
-  for (const table of TABLES) {
-    const { rows } = await db.query<{ rows: string }>(selectAll(table));
-    await memory.query(
-      `INSERT INTO "${table}" SELECT * FROM json_populate_recordset(NULL::"${table}", $1::json)
-       ON CONFLICT DO NOTHING`,
-      [rows[0]?.rows ?? '[]'],
-    );
-  }
+  await copyToMemory(db, memory, TABLES);
   await memory.query('DELETE FROM "Setting" WHERE key = $1', [HASH_KEY]);
   const before = await readMemory(memory);
 
@@ -237,17 +199,7 @@ async function sync(db: pg.Client): Promise<void> {
   );
 }
 
-const connectionString = process.env.DATABASE_URL_UNPOOLED || process.env.DATABASE_URL;
-if (!connectionString) throw new Error('catalog sync: DATABASE_URL is not set');
-const address = new URL(connectionString);
-// Check the certificate, see withVerifiedTls() in src/postgres.ts.
-if (address.searchParams.get('sslmode') === 'require')
-  address.searchParams.set('sslmode', 'verify-full');
-const db = new pg.Client({
-  connectionString: address.toString(),
-  connectionTimeoutMillis: 30_000,
-});
-await db.connect();
+const db = await connect();
 try {
   await sync(db);
 } finally {

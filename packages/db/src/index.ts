@@ -5,6 +5,9 @@ import { PrismaClient } from '@prisma/client';
  * previews and preview deployments fall back to an in-process throwaway copy of the catalogue. Only
  * the module that is needed gets loaded: the fallback carries a whole PostgreSQL in WASM.
  *
+ * BUILD_DB_SNAPSHOT is set only while the production build prerenders pages: a local copy of the
+ * real catalogue (see prisma/catalog/build-copy.ts).
+ *
  * Single PrismaClient per process, cached on globalThis (Next dev hot reload).
  */
 type AdapterOption = NonNullable<ConstructorParameters<typeof PrismaClient>[0]>['adapter'];
@@ -12,7 +15,7 @@ type AdapterOption = NonNullable<ConstructorParameters<typeof PrismaClient>[0]>[
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 
 async function createClient(): Promise<PrismaClient> {
-  const url = process.env.DATABASE_URL?.trim();
+  const url = process.env.BUILD_DB_SNAPSHOT ? undefined : process.env.DATABASE_URL?.trim();
   const adapter = url
     ? (await import('./postgres.js')).createAdapter(url)
     : (await import('./pglite.js')).createAdapter();
