@@ -13,7 +13,14 @@ export async function nextOrderNumber(
 ): Promise<string> {
   const year = now.getFullYear();
   const seq = `order_seq_${year}`; // identifier built from an integer only
-  await tx.$executeRawUnsafe(`CREATE SEQUENCE IF NOT EXISTS "${seq}" START 1`);
+  const [known] = await tx.$queryRawUnsafe<Array<{ exists: boolean }>>(
+    `SELECT to_regclass('"${seq}"') IS NOT NULL AS exists`,
+  );
+  if (!known?.exists) {
+    // First order of the year: simultaneous orders would both try to create the sequence and fail.
+    await tx.$executeRawUnsafe(`SELECT pg_advisory_xact_lock(hashtext('${seq}'))`);
+    await tx.$executeRawUnsafe(`CREATE SEQUENCE IF NOT EXISTS "${seq}" START 1`);
+  }
   const rows = await tx.$queryRawUnsafe<Array<{ n: bigint }>>(`SELECT nextval('"${seq}"') AS n`);
   const n = Number(rows[0]?.n ?? 1);
   return `${String(year).slice(-2)}-${String(n).padStart(6, '0')}`;

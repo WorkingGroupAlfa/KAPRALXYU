@@ -1,6 +1,6 @@
 import 'server-only';
 import { buildVatBreakdown, toDbLocale, type AppLocale, type VatLine } from '@karpan/shared';
-import { prisma } from '@/lib/db';
+import { type Prisma, prisma } from '@/lib/db';
 import { evaluateCoupon } from '@/lib/checkout/coupons';
 import { productHref, type ImageDto } from '@/lib/catalog/products';
 import { findCartId } from './session';
@@ -59,6 +59,8 @@ export interface CartDto {
   discountCents: number;
 }
 
+/** Products withdrawn from sale while they sat in a cart are neither shown, counted nor ordered. */
+const onSale = { variant: { product: { status: 'ACTIVE' } } } satisfies Prisma.CartItemWhereInput;
 
 export async function getCart(locale: AppLocale): Promise<CartDto | null> {
   const cartId = await findCartId();
@@ -72,6 +74,7 @@ export async function getCartById(cartId: string, locale: AppLocale): Promise<Ca
     where: { id: cartId },
     include: {
       items: {
+        where: onSale,
         orderBy: { createdAt: 'asc' },
         include: {
           variant: {
@@ -94,7 +97,7 @@ export async function getCartById(cartId: string, locale: AppLocale): Promise<Ca
     if (!t) return [];
     const media = p.primaryMedia;
     const alt =
-      ({ sk: media?.altSk, en: media?.altEn, de: media?.altDe, uk: media?.altUk })[locale] ??
+      { sk: media?.altSk, en: media?.altEn, de: media?.altDe, uk: media?.altUk }[locale] ??
       media?.altSk ??
       t.name;
     const optionLabel = v.optionValues
@@ -195,6 +198,9 @@ export async function getCartById(cartId: string, locale: AppLocale): Promise<Ca
 export async function getCartCount(): Promise<number> {
   const cartId = await findCartId();
   if (!cartId) return 0;
-  const agg = await prisma.cartItem.aggregate({ where: { cartId }, _sum: { quantity: true } });
+  const agg = await prisma.cartItem.aggregate({
+    where: { cartId, ...onSale },
+    _sum: { quantity: true },
+  });
   return agg._sum.quantity ?? 0;
 }

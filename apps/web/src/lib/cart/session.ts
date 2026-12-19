@@ -63,6 +63,8 @@ export async function ensureCartId(locale: AppLocale): Promise<string> {
         where: { id: cart.id },
         data: { expiresAt: expiresAt(), locale: toDbLocale(locale) },
       });
+      // The cookie lives as long as the cart, or an active cart would be lost after 30 days.
+      await writeCartToken(token);
       return cart.id;
     }
   }

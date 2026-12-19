@@ -20,11 +20,12 @@
     "db:migrate:diff": "pnpm --filter @karpan/db migrate:diff",
     "db:deploy": "pnpm --filter @karpan/db migrate:deploy",
     "db:seed": "pnpm --filter @karpan/db seed",
+    "db:sync": "pnpm --filter @karpan/db sync",
     "db:studio": "pnpm --filter @karpan/db studio",
     "db:backup": "node scripts/backup-db.mjs",
     "infra:up": "docker compose up -d",
     "infra:down": "docker compose down",
-    "build:demo": "pnpm -r --filter './packages/*' build && pnpm --filter @karpan/db exec tsx prisma/demo/build-snapshot.ts ../../apps/web/demo-db.tar.gz && pnpm --filter @karpan/web build"
+    "build:demo": "node scripts/build-web.mjs"
   },
   "devDependencies": {
     "prettier": "3.9.6",

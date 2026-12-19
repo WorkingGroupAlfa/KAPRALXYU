@@ -43,6 +43,19 @@ CREATE EXTENSION IF NOT EXISTS pg_trgm;
 CREATE EXTENSION IF NOT EXISTS unaccent;
 ```
 
+## Database on Vercel
+
+Production uses a free Neon database in Frankfurt, connected through the Vercel Marketplace
+(resource `terra-energia-db`). Vercel sets `DATABASE_URL` (pooled, used by the pages) and
+`DATABASE_URL_UNPOOLED` (direct, used by migrations) for production only. Preview deployments and
+local builds without `DATABASE_URL` pack a throwaway in-memory copy instead.
+
+`pnpm build:demo` (`scripts/build-web.mjs`) applies new migrations, then syncs the catalogue from
+`packages/db/prisma/seed` if those files changed. The sync keeps product ids and stock counts and
+never touches carts, orders, customers or enquiries. Products removed from the seed files are
+archived. The seed files are the source of truth: catalogue rows edited directly in the database are
+overwritten by the next sync. Run it by hand with `pnpm db:sync`.
+
 ## Everyday commands
 
 | Command                                         | What it does                                                                              |

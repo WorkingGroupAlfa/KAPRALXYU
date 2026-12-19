@@ -85,6 +85,8 @@ export async function addToCart(raw: AddToCartInput): Promise<ActionResult<{ ite
   }
 
   await prisma.$transaction(async (tx) => {
+    // Two quick clicks may run at the same time on different servers: one waits for the other.
+    await tx.$queryRaw`SELECT id FROM "Cart" WHERE id = ${cartId} FOR UPDATE`;
     const existing = await tx.cartItem.findUnique({
       where: { cartId_variantId: { cartId, variantId: input.variantId } },
     });

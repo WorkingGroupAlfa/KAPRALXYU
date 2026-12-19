@@ -22,17 +22,22 @@
     "migrate:status": "node ../../scripts/with-env.mjs prisma migrate status",
     "migrate:diff": "prisma migrate diff --from-migrations prisma/migrations --to-schema-datamodel prisma/schema.prisma --script",
     "seed": "node ../../scripts/with-env.mjs tsx prisma/seed/index.ts",
+    "sync": "node ../../scripts/with-env.mjs tsx prisma/catalog/sync.ts",
     "studio": "node ../../scripts/with-env.mjs prisma studio"
   },
   "dependencies": {
     "@electric-sql/pglite": "0.3.15",
     "@karpan/shared": "workspace:*",
+    "@prisma/adapter-pg": "6.19.3",
     "@prisma/client": "6.19.3",
+    "@vercel/functions": "4.0.4",
+    "pg": "8.23.1",
     "pglite-prisma-adapter": "0.6.1"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",
     "@types/node": "26.2.0",
+    "@types/pg": "8.23.1",
     "argon2": "0.45.1",
     "eslint": "9.39.5",
     "prisma": "6.19.3",

@@ -1,15 +1,9 @@
-import { existsSync, readFileSync } from 'node:fs';
-import { join } from 'node:path';
-import { PGlite } from '@electric-sql/pglite';
-import { pg_trgm } from '@electric-sql/pglite/contrib/pg_trgm';
-import { unaccent } from '@electric-sql/pglite/contrib/unaccent';
-import { PrismaPGlite } from 'pglite-prisma-adapter';
 import { PrismaClient } from '@prisma/client';
 
 /**
- * DEMO BUILD: the database is an in-process PostgreSQL (PGlite, WASM) restored from the
- * seeded snapshot `demo-db.tar.gz` (built by `prisma/demo/build-snapshot.ts`). Nothing is
- * persisted: carts and orders live in memory of the running server instance only.
+ * With DATABASE_URL the client talks to a real PostgreSQL (Neon in production). Without it, local
+ * previews and preview deployments fall back to an in-process throwaway copy of the catalogue. Only
+ * the module that is needed gets loaded: the fallback carries a whole PostgreSQL in WASM.
  *
  * Single PrismaClient per process, cached on globalThis (Next dev hot reload).
  */
@@ -17,31 +11,22 @@ type AdapterOption = NonNullable<ConstructorParameters<typeof PrismaClient>[0]>[
 
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 
-function findSnapshot(): string {
-  const candidates = [
-    process.env.DEMO_DB_SNAPSHOT,
-    join(process.cwd(), 'demo-db.tar.gz'),
-    join(process.cwd(), 'apps/web/demo-db.tar.gz'),
-  ].filter((p): p is string => Boolean(p));
-  const found = candidates.find((p) => existsSync(p));
-  if (!found) throw new Error(`Demo DB snapshot not found (looked in ${candidates.join(', ')})`);
-  return found;
-}
-
-function createClient(): PrismaClient {
-  const snapshot = readFileSync(findSnapshot());
-  const pg = new PGlite({
-    loadDataDir: new Blob([snapshot]),
-    extensions: { pg_trgm, unaccent },
-  });
+async function createClient(): Promise<PrismaClient> {
+  const url = process.env.DATABASE_URL?.trim();
+  const adapter = url
+    ? (await import('./postgres.js')).createAdapter(url)
+    : (await import('./pglite.js')).createAdapter();
   return new PrismaClient({
     // pglite-prisma-adapter ships older @prisma/driver-adapter-utils typings; runtime-compatible.
-    adapter: new PrismaPGlite(pg) as unknown as AdapterOption,
+    adapter: adapter as unknown as AdapterOption,
     log: process.env.NODE_ENV === 'development' ? ['warn', 'error'] : ['error'],
+    // The defaults (2 s to get a connection, 5 s to finish) are too tight for a database that may
+    // still be waking up when the customer presses "order".
+    transactionOptions: { maxWait: 10_000, timeout: 15_000 },
   });
 }
 
-export const prisma: PrismaClient = globalForPrisma.prisma ?? createClient();
+export const prisma: PrismaClient = globalForPrisma.prisma ?? (await createClient());
 globalForPrisma.prisma = prisma;
 
 export * from '@prisma/client';

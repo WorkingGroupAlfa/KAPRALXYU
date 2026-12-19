@@ -7,7 +7,7 @@
 generator client {
   provider        = "prisma-client-js"
   previewFeatures = ["postgresqlExtensions"]
-  // Demo build: no native query engine, queries run through the PGlite driver adapter.
+  // No native query engine: queries run through a driver adapter (see src/index.ts).
   engineType      = "client"
 }
 
